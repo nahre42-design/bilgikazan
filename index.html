@@ -1,259 +1,108 @@
+
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BilgiKazan</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      user-select: none;
-    }
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      padding: 24px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      text-align: center;
-    }
-    .logo {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #38bdf8, #f472b6, #facc15);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
-    .subtitle { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 24px; }
-    .stats-bar {
-      display: flex;
-      justify-content: space-between;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 12px 16px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .stat-score { color: #facc15; }
-    .stat-lives { color: #fb7185; }
-    .stat-level { color: #38bdf8; }
-    .timer-wrap {
-      width: 100%;
-      height: 8px;
-      background: rgba(255,255,255,0.12);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .timer-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
-      transition: width 0.25s linear;
-    }
-    .category-badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.2);
-      color: #7dd3fc;
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .question-text {
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 22px;
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .options { display: flex; flex-direction: column; gap: 12px; }
-    .opt-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 14px 16px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.2s, border-color 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .opt-btn:active { transform: scale(0.98); }
-    .opt-letter {
-      background: rgba(255,255,255,0.15);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .opt-btn.correct { background: rgba(34, 197, 94, 0.35); border-color: #22c55e; }
-    .opt-btn.wrong { background: rgba(239, 68, 68, 0.35); border-color: #ef4444; }
-    .main-btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 16px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #0f172a;
-      background: linear-gradient(90deg, #38bdf8, #facc15);
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
-      margin-top: 10px;
-    }
-    .main-btn:active { transform: scale(0.98); }
-    .joker-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .joker-btn {
-      flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      background: rgba(250, 204, 21, 0.12);
-      color: #fde047;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .joker-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .hidden { display: none !important; }
-    .high-score {
-      background: rgba(250, 204, 21, 0.15);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      padding: 10px;
-      border-radius: 12px;
-      color: #fde047;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BilgiKazan</title>
+<style>
+:root{--bg:#090d16;--gold:#d4af37;--gold2:#f3e5ab;--ok:#10b981;--no:#e11d48;--txt:#f8fafc;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Georgia',serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#172033 0%,var(--bg) 75%);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 14px 66px;user-select:none}
+.sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.frame{width:100%;max-width:430px;background:linear-gradient(180deg,rgba(23,32,51,.96),rgba(11,16,27,.99));border:1px solid rgba(212,175,55,.28);border-radius:26px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.08);margin:auto 0}
+.orn{text-align:center;color:var(--gold);font-size:.85rem;letter-spacing:6px;margin-bottom:10px;opacity:.85}
+.title{text-align:center;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,#fff6d6,var(--gold),#aa8220);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.sub{text-align:center;color:var(--mut);font-size:.92rem;line-height:1.5;margin-bottom:22px}
+.rec{display:flex;justify-content:space-around;background:rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.2);border-radius:16px;padding:14px 10px;margin-bottom:22px;text-align:center}
+.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut);margin-bottom:4px}
+.val{font-size:1.25rem;font-weight:700;color:var(--gold2)}
+.btn-main{width:100%;padding:16px;border-radius:16px;border:1px solid rgba(255,246,214,.4);background:linear-gradient(135deg,#e5c158,#b88a1e);color:#0b0f19;font-size:1.05rem;font-weight:800;letter-spacing:1px;box-shadow:0 10px 25px rgba(212,175,55,.25)}
+.btn-main:active{transform:scale(.98)}
+.hud{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:14px}
+.pill{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.08);padding:6px 12px;border-radius:12px;font-size:.85rem;font-weight:600}
+.pill-g{color:var(--gold2);border-color:rgba(212,175,55,.3)}
+.track{width:100%;height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,var(--gold),#f59e0b);transition:width .25s linear}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,175,55,.35);padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.qbox{font-size:1.18rem;line-height:1.5;font-weight:600;color:#fff;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:15px;padding:13px 15px;color:var(--txt);font-size:.98rem;text-align:left;display:flex;align-items:center;gap:12px;transition:all .18s}
+.key{width:30px;height:30px;border-radius:9px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);color:var(--gold2);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt.correct{background:rgba(16,185,129,.22);border-color:var(--ok)}
+.opt.correct .key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:rgba(225,29,72,.22);border-color:var(--no)}
+.opt.wrong .key{background:var(--no);color:#fff;border-color:var(--no)}
+.jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.jk{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.28);color:var(--gold2);padding:9px 6px;border-radius:12px;font-size:.78rem;font-weight:600}
+.jk:disabled{opacity:.3}
+.sig{text-align:center;margin-top:18px;font-size:.7rem;letter-spacing:1.5px;color:rgba(212,175,55,.6)}
+.ad{position:fixed;bottom:0;left:0;right:0;height:50px;background:rgba(9,13,22,.94);border-top:1px solid rgba(212,175,55,.18);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--mut);letter-spacing:1px}
+.hide{display:none!important}
+</style>
 </head>
 <body>
-
-  <!-- BAŞLANGIÇ EKRANI -->
-  <div id="start-screen" class="card">
-    <div class="logo">🏆 BilgiKazan</div>
-    <p class="subtitle">Bilgini test et, yüksek puanları topla ve zirveye çık!</p>
-    <div class="high-score">👑 En Yüksek Puan: <span id="best-score">0</span></div>
-    <button class="main-btn" onclick="startGame()">OYUNA BAŞLA</button>
+<div id="v-home" class="frame">
+  <div class="orn">✦ ❖ ✦</div>
+  <h1 class="title">BilgiKazan</h1>
+  <p class="sub sans">Özenle seçilmiş sorularla bilgini sına, ustalığını kanıtla.</p>
+  <div class="rec sans">
+    <div><div class="lbl">En Yüksek Puan</div><div class="val" id="s-best">0</div></div>
+    <div><div class="lbl">Toplam Oyun</div><div class="val" id="s-games">0</div></div>
   </div>
-
-  <!-- OYUN EKRANI -->
-  <div id="game-screen" class="card hidden">
-    <div class="stats-bar">
-      <span class="stat-level">Soru: <span id="q-num">1</span>/15</span>
-      <span class="stat-score">⭐ <span id="score">0</span></span>
-      <span class="stat-lives" id="lives">❤️❤️❤️</span>
-    </div>
-    <div class="timer-wrap"><div id="timer-bar" class="timer-bar"></div></div>
-    <div id="category" class="category-badge">Genel Kültür</div>
-    <div id="question" class="question-text">Soru yükleniyor...</div>
-    <div id="options" class="options"></div>
-    <div class="joker-row">
-      <button id="joker-50" class="joker-btn" onclick="useFiftyFifty()">⚡ %50 Joker</button>
-      <button id="joker-time" class="joker-btn" onclick="useExtraTime()">⏳ +10 Sn</button>
-    </div>
+  <button class="btn-main sans" onclick="startQuiz()">YARIŞMAYA BAŞLA</button>
+  <div class="sig sans">EL İŞÇİLİĞİYLE TASARLANDI • NAHRE42 STUDIO</div>
+</div>
+<div id="v-quiz" class="frame hide">
+  <div class="hud sans">
+    <span class="pill">Soru <strong id="h-step">1</strong>/12</span>
+    <span class="pill pill-g">✦ <strong id="h-score">0</strong></span>
+    <span class="pill" id="h-lives">❤️❤️❤️</span>
   </div>
-
-  <!-- BİTİŞ EKRANI -->
-  <div id="end-screen" class="card hidden">
-    <div class="logo" id="end-title">Oyun Bitti!</div>
-    <p class="subtitle" id="end-msg">Harika yarıştın!</p>
-    <div class="high-score" style="font-size:1.2rem;">Toplam Puanın: <span id="final-score">0</span></div>
-    <button class="main-btn" onclick="startGame()">TEKRAR OYNA</button>
+  <div class="track"><div id="t-bar" class="fill"></div></div>
+  <div style="text-align:center"><span class="tag sans" id="q-cat">Genel Kültür</span></div>
+  <div class="qbox" id="q-text"></div>
+  <div class="opts sans" id="q-opts"></div>
+  <div class="jokers sans">
+    <button id="jk1" class="jk" onclick="jkFifty()">%50 Eleme</button>
+    <button id="jk2" class="jk" onclick="jkTime()">+15 Saniye</button>
+    <button id="jk3" class="jk" onclick="jkSkip()">Soruyu Geç</button>
   </div>
-
-  <script>
-    const allQuestions = [
-      { cat: "Coğrafya", q: "Türkiye'nin yüzölçümü bakımından en büyük ili hangisidir?", opts: ["Ankara", "Konya", "Sivas", "Erzurum"], ans: 1 },
-      { cat: "Bilim", q: "Güneş sistemindeki en büyük gezegen hangisidir?", opts: ["Satürn", "Neptün", "Jüpiter", "Uranüs"], ans: 2 },
-      { cat: "Tarih", q: "İstanbul hangi yılda fethedilmiştir?", opts: ["1071", "1299", "1453", "1923"], ans: 2 },
-      { cat: "Genel Kültür", q: "İstiklal Marşı'nın şairi kimdir?", opts: ["Yahya Kemal", "Mehmet Akif Ersoy", "Namık Kemal", "Ziya Gökalp"], ans: 1 },
-      { cat: "Bilim", q: "Suyun kimyasal formülü nedir?", opts: ["CO2", "O2", "H2O", "NaCl"], ans: 2 },
-      { cat: "Coğrafya", q: "Dünyanın en uzun nehri hangisidir?", opts: ["Amazon", "Nil", "Fırat", "Tuna"], ans: 1 },
-      { cat: "Sanat", q: "Mona Lisa tablosu hangi ünlü ressama aittir?", opts: ["Van Gogh", "Picasso", "Leonardo da Vinci", "Michelangelo"], ans: 2 },
-      { cat: "Spor", q: "Bir futbol takımında sahada kaç oyuncu bulunur?", opts: ["9", "10", "11", "12"], ans: 2 },
-      { cat: "Teknoloji", q: "Bilgisayarın beyni olarak bilinen parça hangisidir?", opts: ["RAM", "Hard Disk", "İşlemci (CPU)", "Ekran Kartı"], ans: 2 },
-      { cat: "Genel Kültür", q: "Bir yılda kaç hafta vardır?", opts: ["48", "50", "52", "54"], ans: 2 },
-      { cat: "Coğrafya", q: "Japonya'nın başkenti neresidir?", opts: ["Seul", "Pekin", "Tokyo", "Bangkok"], ans: 2 },
-      { cat: "Bilim", q: "İnsan vücudundaki en sert madde nedir?", opts: ["Kemik", "Diş minesi", "Tırnak", "Kıkırdak"], ans: 1 },
-      { cat: "Edebiyat", q: "Küçük Prens kitabının yazarı kimdir?", opts: ["Victor Hugo", "Antoine de Saint-Exupéry", "Jules Verne", "Dostoyevski"], ans: 1 },
-      { cat: "Genel Kültür", q: "Satrançta kaç kare vardır?", opts: ["32", "48", "64", "81"], ans: 2 },
-      { cat: "Bilim", q: "Işık hızı saniyede yaklaşık kaç kilometredir?", opts: ["30.000 km", "150.000 km", "300.000 km", "1.000.000 km"], ans: 2 },
-      { cat: "Coğrafya", q: "Türkiye'nin en yüksek dağı hangisidir?", opts: ["Erciyes", "Uludağ", "Ağrı Dağı", "Kaçkar"], ans: 2 },
-      { cat: "Tarih", q: "Türkiye Cumhuriyeti hangi tarihte ilan edildi?", opts: ["19 Mayıs 1919", "23 Nisan 1920", "30 Ağustos 1922", "29 Ekim 1923"], ans: 3 },
-      { cat: "Genel Kültür", q: "Olimpiyat halkaları kaç tanedir?", opts: ["4", "5", "6", "7"], ans: 1 }
-    ];
-
-    let questions = [];
-    let currentIdx = 0;
-    let score = 0;
-    let lives = 3;
-    let timeLeft = 15;
-    let timerInterval = null;
-    let locked = false;
-
-    const bestEl = document.getElementById('best-score');
-    bestEl.textContent = localStorage.getItem('bk_best') || 0;
-
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
-    }
-
-    function startGame() {
-      questions = shuffle(allQuestions).slice(0, 15);
-      currentIdx = 0;
-      score = 0;
-      lives = 3;
-      document.getElementById('joker-50').disabled = false;
-      document.getElementById('joker-time').disabled = false;
-      document.getElementById('start-screen').classList.add('hidden');
-      document.getElementById('end-screen').classList.add('hidden');
-      document.getElementById('game-screen').classList.remove('hidden');
-      loadQuestion();
-    }
-
-    function loadQuestion() {
-      if (currentIdx >= questions.length || lives <= 0) {
-        return endGame();
-      }
-      locked = false;
-      const item = questions[currentIdx];
-      document.getElementById('q-num').textContent = currentIdx + 1;
-      document.getElementById('score').textContent = score;
-      document.getElementById('lives').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
-      document.getElementById('category').textContent = item.cat;
-      document.getElementById('question').textContent = item.q;
-
+</div>
+<div id="v-end" class="frame hide">
+  <div class="orn">✦ ❖ ✦</div>
+  <h2 class="title" id="e-head">Tebrikler!</h2>
+  <p class="sub sans" id="e-sub">Yarışmayı tamamladın.</p>
+  <div class="rec sans">
+    <div><div class="lbl">Kazanılan Puan</div><div class="val" id="e-score">0</div></div>
+    <div><div class="lbl">Doğru Sayısı</div><div class="val" id="e-ok">0</div></div>
+  </div>
+  <button class="btn-main sans" onclick="startQuiz()">YENİDEN YARIŞ</button>
+  <div class="sig sans">NAHRE42 STUDIO • ÖZEL SÜRÜM</div>
+</div>
+<div class="ad sans">BİLGİKAZAN • KÜLTÜR VE BİLGİ PLATFORMU</div>
+<script>
+const BANK=[
+{c:"Tarih",q:"Mimar Sinan'ın 'ustalık eserim' diye nitelendirdiği cami hangisidir?",o:["Süleymaniye Camii","Selimiye Camii","Şehzade Camii","Mihrimah Sultan Camii"],a:1},
+{c:"Edebiyat",q:"Safahat adlı şiir kitabının yazarı olan milli şairimiz kimdir?",o:["Yahya Kemal Beyatlı","Necip Fazıl Kısakürek","Mehmet Akif Ersoy","Ahmet Hamdi Tanpınar"],a:2},
+{c:"Coğrafya",q:"Türkiye'nin en büyük gölü olan Van Gölü hangi iki ilimizin sınırları içindedir?",o:["Van ve Ağrı","Van ve Bitlis","Van ve Hakkari","Bitlis ve Muş"],a:1},
+{c:"Bilim",q:"Işığın boşluktaki yayılma hızı saniyede yaklaşık kaç kilometredir?",o:["30.000 km","150.000 km","300.000 km","450.000 km"],a:2},
+{c:"Kültür & Sanat",q:"Kaplumbağa Terbiyecisi tablosu hangi ünlü Türk ressama aittir?",o:["İbrahim Çallı","Osman Hamdi Bey","Şeker Ahmet Paşa","Fikret Mualla"],a:1},
+{c:"Tarih",q:"Anadolu'nun kapılarını Türklere açan Malazgirt Zaferi hangi yılda kazanılmıştır?",o:["1040","1071","1176","1299"],a:1},
+{c:"Coğrafya",q:"Dünyanın en derin noktası olan Mariana Çukuru hangi okyanustadır?",o:["Atlas Okyanusu","Hint Okyanusu","Büyük Okyanus","Arktik Okyanusu"],a:2},
+{c:"Bilim",q:"Periyodik tabloda 'Au' simgesi hangi elementi temsil eder?",o:["Gümüş","Bakır","Altın","Alüminyum"],a:2},
+{c:"Edebiyat",q:"Suç ve Ceza romanının dünyaca ünlü Rus yazarı kimdir?",o:["Lev Tolstoy","Fyodor Dostoyevski","Anton Çehov","Maksim Gorki"],a:1},
+{c:"Genel Kültür",q:"Satranç oyununda her iki oyuncunun başlangıçta toplam kaç taşı vardır?",o:["16","24","32","36"],a:2},
+{c:"Bilim",q:"İnsan vücudunda kanı vücuda pompalayan organ hangisidir?",o:["Akciğer","Karaciğer","Kalp","Böbrek"],a:2},
+{c:"Coğrafya",q:"Türkiye'nin en yüksek dağı olan Ağrı Dağı'nın yüksekliği kaç metredir?",o:["3.917 m","4.058 m","5.137 m","4.435 m"],a:2},
+{c:"Tarih",q:"İstanbul hangi padişah döneminde fethedilmiştir?",o:["Yıldırım Bayezid","II. Murad","Fatih Sultan Mehmed","Yavuz Sultan Selim"],a:2},
+{c:"Sanat",q:"İstiklal Marşı'nın günümüzde okunan bestesi kime aittir?",o:["Osman Zeki Üngör","Ali Rıfat Çağatay","Cemal Reşit Rey","Adnan Saygun"],a:0},
+{c:"Teknoloji",q:"Bilgisayarların temel çalışma mantığında kullanılan ikili sayı sistemi hangisidir?",o:["0 ve 1","1 ve 2","0 ve 9","A ve B"],a:0}
+];
+let deck=[],idx=0,score=0,okCnt=0,lives=3,sec=20,timer=null,busy=false,ac=null;
+function tone(f,d,t='sine'){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,ac.currentTime);g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function stats(){document.getElementById('s-best').textContent=localStorage.getItem('bk_p_best')||0;document.getElementById('s-games').textContent=localStorage.getItem('bk_p_games')||0}
+stats();
+function startQuiz(){tone(523.25,.15);deck=[...BANK].sort(()=>Math.random()-.5).slice(0,12);idx=0;score=0;okCnt=0;lives=3;['jk1','jk2','jk3'].forEach(id=>document.getElementById(id).disabled=false);document.getElementById('v-home').classList.add('hide');document.getElementById('v-end').classList.add('hide');document.getElementById('v-quiz').classList.remove('hide');renderQ()}
 
