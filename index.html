@@ -1,145 +1,58 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BilgiKazan</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-  body{background:#070b19;color:#f8fafc;min-height:100vh;display:flex;flex-direction:column}
-  .screen{display:none;flex-direction:column;flex:1;padding:18px;max-width:500px;width:100%;margin:0 auto}
-  .screen.active{display:flex}
-  .header{text-align:center;margin:24px 0}
-  .studio{font-size:12px;letter-spacing:4px;color:#f5c542;font-weight:700}
-  .title{font-size:36px;font-weight:900;color:#f5c542;margin-top:6px}
-  .stats{background:#101830;border:1px solid #f5c542;border-radius:14px;padding:14px;display:flex;justify-content:space-around;margin-bottom:20px;text-align:center}
-  .stats span{display:block;font-size:11px;color:#94a3b8}
-  .stats strong{font-size:19px;color:#f5c542}
-  .btn-gold{background:#f5c542;color:#090d16;border:none;border-radius:12px;padding:16px;font-size:18px;font-weight:800;width:100%;margin-bottom:10px}
-  .btn-out{background:#101830;color:#ffe082;border:1px solid #f5c542;border-radius:12px;padding:12px;font-size:14px;width:100%;margin-bottom:10px}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-  .pill{background:#101830;border:1px solid #f5c542;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:700;color:#f5c542}
-  .timer{width:44px;height:44px;border-radius:50%;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-weight:800}
-  .jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-  .joker{background:#162244;border:1px solid #f5c542;color:#ffe082;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700}
-  .joker:disabled{opacity:0.3}
-  .qcard{background:#111b36;border:2px solid #f5c542;border-radius:16px;padding:20px 14px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;margin-bottom:16px}
-  .qcat{font-size:11px;color:#f5c542;margin-bottom:6px;font-weight:700}
-  .qtxt{font-size:17px;font-weight:600;line-height:1.4}
-  .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{background:#101830;border:1.5px solid #f5c542;border-radius:12px;padding:14px;color:#fff;font-size:15px;font-weight:600;text-align:left}
-  .opt.ok{background:#16a34a}
-  .opt.no{background:#dc2626}
-  .opt.hide{opacity:0.2;pointer-events:none}
-</style>
-</head>
-<body>
-<div id="m-scr" class="screen active">
-  <div class="header"><div class="studio">NAHRE42 STUDIO</div><div class="title">BilgiKazan</div></div>
-  <div class="stats"><div><span>TOPLAM KAZANÇ</span><strong id="t-sc">0 ₺</strong></div><div><span>EN YÜKSEK</span><strong id="h-sc">0 ₺</strong></div></div>
-  <button class="btn-gold" onclick="start()">▶ YARIŞMAYA BAŞLA</button>
-  <button class="btn-out" onclick="alert('1: 1.000₺ | 3: 5.000₺ (Baraj) | 7: 100.000₺ (Baraj) | 10: 1.000.000₺')">🏆 Ödül Merdiveni</button>
-  <div style="margin-top:auto;text-align:center;font-size:11px;color:#64748b">NAHRE42 STUDIO • v2.0</div>
-</div>
-<div id="g-scr" class="screen">
-  <div class="top"><div class="pill" id="st-ind">Soru 1/10</div><div class="timer" id="tm">20</div><div class="pill" id="pr-ind">1.000 ₺</div></div>
-  <div class="jokers">
-    <button class="joker" id="j50" onclick="use50()">🌓 %50</button>
-    <button class="joker" id="jau" onclick="useAu()">📊 Seyirci</button>
-    <button class="joker" id="jdb" onclick="useDb()">🛡️ Çift Cevap</button>
-  </div>
-  <div class="qcard"><div class="qcat" id="qc">KATEGORİ</div><div class="qtxt" id="qt">Soru</div></div>
-  <div class="opts" id="op-box"></div>
-  <button class="btn-out" style="margin-top:14px" onclick="quit()">💰 Ödülü Al ve Çekil</button>
-</div>
-<div id="r-scr" class="screen">
-  <div class="header" style="margin-top:40px"><div class="studio">SONUÇ</div><div class="title" id="r-tit">Tebrikler!</div><p id="r-dsc" style="margin-top:8px;color:#cbd5e1"></p></div>
-  <div class="stats"><div><span>KAZANILAN ÖDÜL</span><strong id="e-pr" style="font-size:28px">0 ₺</strong></div></div>
-  <button class="btn-gold" onclick="start()">🔄 TEKRAR OYNA</button>
-  <button class="btn-out" onclick="go('m-scr')">🏠 Ana Menü</button>
-</div>
-<script>
-var PR=[1000,2000,5000,10000,20000,50000,100000,250000,500000,1000000];
-var QS=[
-  {c:"COĞRAFYA",q:"Türkiye'nin yüzölçümü en büyük ili hangisidir?",a:["Ankara","Konya","Sivas","Erzurum"],k:1},
-  {c:"TARİH",q:"İstanbul hangi yılda fethedilmiştir?",a:["1071","1299","1453","1517"],k:2},
-  {c:"BİLİM",q:"Güneş sistemindeki en büyük gezegen hangisidir?",a:["Satürn","Mars","Jüpiter","Neptün"],k:2},
-  {c:"KÜLTÜR",q:"İstiklal Marşı'nın bestecisi kimdir?",a:["Osman Zeki Üngör","Mehmet Akif Ersoy","Cemal Reşit Rey","Itri"],k:0},
-  {c:"EDEBİYAT",q:"Suç ve Ceza romanının yazarı kimdir?",a:["Tolstoy","Dostoyevski","Çehov","Gogol"],k:1},
-  {c:"BİLİM",q:"Periyodik tabloda Au simgesi hangi elementtir?",a:["Gümüş","Bakır","Altın","Alüminyum"],k:2},
-  {c:"COĞRAFYA",q:"Dünyanın en uzun nehri hangisidir?",a:["Amazon","Nil","Mississipi","Yangtze"],k:1},
-  {c:"SPOR",q:"Modern olimpiyatlar ilk kez nerede düzenlendi?",a:["Roma","Paris","Atina","Londra"],k:2},
-  {c:"SANAT",q:"Mona Lisa tablosu hangi müzededir?",a:["British Museum","Louvre Müzesi","Prado","Vatikan"],k:1},
-  {c:"TARİH",q:"TBMM hangi tarihte açılmıştır?",a:["19 Mayıs 1919","23 Nisan 1920","30 Ağustos 1922","29 Ekim 1923"],k:1},
-  {c:"BİLİM",q:"İnsan vücudundaki en sert madde hangisidir?",a:["Uyluk kemiği","Diş minesi","Kafatası","Kıkırdak"],k:1},
-  {c:"COĞRAFYA",q:"Türkiye'nin en yüksek dağı hangisidir?",a:["Erciyes","Uludağ","Ağrı Dağı","Kaçkar"],k:2}
-];
-var gq=[],step=0,tm=20,iv=null,lk=false,db=false;
-function upd(){
-  document.getElementById('t-sc').innerText=(Number(localStorage.getItem('t')||0)).toLocaleString('tr-TR')+' ₺';
-  document.getElementById('h-sc').innerText=(Number(localStorage.getItem('h')||0)).toLocaleString('tr-TR')+' ₺';
-}
-upd();
-function go(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active')}
-function start(){
-  gq=QS.slice().sort(function(){return Math.random()-0.5}).slice(0,10);
-  step=0;
-  document.getElementById('j50').disabled=false;
-  document.getElementById('jau').disabled=false;
-  document.getElementById('jdb').disabled=false;
-  go('g-scr');load();
-}
-function load(){
-  lk=false;db=false;
-  var o=gq[step];
-  document.getElementById('st-ind').innerText='Soru '+(step+1)+'/10';
-  document.getElementById('pr-ind').innerText=PR[step].toLocaleString('tr-TR')+' ₺';
-  document.getElementById('qc').innerText=o.c;
-  document.getElementById('qt').innerText=o.q;
-  var bx=document.getElementById('op-box');bx.innerHTML='';
-  var L=['A','B','C','D'];
-  o.a.forEach(function(tx,i){
-    var b=document.createElement('button');b.className='opt';b.innerText=L[i]+': '+tx;
-    b.onclick=function(){ans(i,b)};bx.appendChild(b);
-  });
-  clearInterval(iv);tm=20;document.getElementById('tm').innerText=tm;
-  iv=setInterval(function(){tm--;document.getElementById('tm').innerText=tm;if(tm<=0){clearInterval(iv);end(false,'Süre doldu!')}},1000);
-}
-function ans(i,b){
-  if(lk)return;
-  var o=gq[step];
-  if(i===o.k){
-    lk=true;clearInterval(iv);b.classList.add('ok');
-    setTimeout(function(){if(step===9)end(true,'Büyük ödülü kazandın!');else{step++;load()}},800);
-  }else{
-    if(db){db=false;b.classList.add('no');b.style.pointerEvents='none';return}
-    lk=true;clearInterval(iv);b.classList.add('no');
-    document.querySelectorAll('.opt')[o.k].classList.add('ok');
-    setTimeout(function(){end(false,'Doğru cevap: '+o.a[o.k])},1100);
-  }
-}
-function use50(){
-  if(lk)return;document.getElementById('j50').disabled=true;
-  var k=gq[step].k;
-  var w=[0,1,2,3].filter(function(x){return x!==k}).sort(function(){return Math.random()-0.5}).slice(0,2);
-  var bs=document.querySelectorAll('.opt');w.forEach(function(x){bs[x].classList.add('hide')});
-}
-function useAu(){
-  if(lk)return;document.getElementById('jau').disabled=true;
-  var L=['A','B','C','D'];alert('Seyircilerin %68\'i '+L[gq[step].k]+' şıkkını seçti!');
-}
-function useDb(){if(lk)return;document.getElementById('jdb').disabled=true;db=true;alert('Çift Cevap aktif!');}
-function quit(){if(lk)return;clearInterval(iv);save(step===0?0:PR[step-1],'Çekildin','Ödülünü korudun.');}
-function end(w,m){var e=w?PR[9]:(step>6?PR[6]:(step>2?PR[2]:0));save(e,w?'ŞAMPİYON!':'Oyun Bitti',m);}
-function save(e,t,d){
-  localStorage.setItem('t',Number(localStorage.getItem('t')||0)+e);
-  if(e>Number(localStorage.getItem('h')||0))localStorage.setItem('h',e);
-  upd();
-  document.getElementById('r-tit').innerText=t;
-  document.getElementById('r-dsc').innerText=d;
-  document.getElementById('e-pr').innerText=e.toLocaleString('tr-TR')+' ₺';
-  go('r-scr');
-}
-</script>
-</body>
-</html>
+var UI_DATA = {
+  tr: { flag: "🇹🇷 TR", cur: "₺", sub: "Küresel Bilgi Yarışması", tot: "TOPLAM KAZANÇ", hi: "REKOR", play: "▶ YARIŞMAYA BAŞLA", sndOn: "🔊 Ses: AÇIK", sndOff: "🔇 Ses: KAPALI", lad: "🏆 Ödül Merdiveni", au: "📊 Seyirci", db: "🛡️ Çift Cevap", quit: "💰 Ödülü Al ve Çekil", resTop: "YARIŞMA SONUCU", earn: "KAZANILAN ÖDÜL", again: "🔄 TEKRAR OYNA", home: "🏠 Ana Menü", ok: "Tamam", win: "ŞAMPİYON!", over: "Oyun Bitti", withdrew: "Çekildin", qLbl: "Soru", ansLbl: "Doğru cevap:", timeLbl: "Süre doldu!", dbMsg: "İlk cevabın yanlışsa ikinci bir hakkın var." },
+  en: { flag: "🇬🇧 EN", cur: "€", sub: "Global Trivia Challenge", tot: "TOTAL WINNINGS", hi: "HIGH SCORE", play: "▶ START QUIZ", sndOn: "🔊 Sound: ON", sndOff: "🔇 Sound: OFF", lad: "🏆 Prize Ladder", au: "📊 Audience", db: "🛡️ Double Dip", quit: "💰 Walk Away", resTop: "RESULT", earn: "PRIZE WON", again: "🔄 PLAY AGAIN", home: "🏠 Main Menu", ok: "OK", win: "CHAMPION!", over: "Game Over", withdrew: "Walked Away", qLbl: "Question", ansLbl: "Correct answer:", timeLbl: "Time is up!", dbMsg: "Second chance if your first choice is wrong." },
+  de: { flag: "🇩🇪 DE", cur: "€", sub: "Globales Wissensquiz", tot: "GESAMTGEWINN", hi: "REKORD", play: "▶ QUIZ STARTEN", sndOn: "🔊 Ton: AN", sndOff: "🔇 Ton: AUS", lad: "🏆 Gewinnleiter", au: "📊 Publikum", db: "🛡️ 2x Chance", quit: "💰 Gewinn nehmen", resTop: "ERGEBNIS", earn: "GEWINN", again: "🔄 NOCHMAL", home: "🏠 Hauptmenü", ok: "OK", win: "CHAMPION!", over: "Spiel vorbei", withdrew: "Ausgestiegen", qLbl: "Frage", ansLbl: "Richtige Antwort:", timeLbl: "Zeit abgelaufen!", dbMsg: "Zweite Chance bei falscher erster Wahl." },
+  fr: { flag: "🇫🇷 FR", cur: "€", sub: "Quiz Mondial", tot: "GAINS TOTAUX", hi: "RECORD", play: "▶ JOUER", sndOn: "🔊 Son : OUI", sndOff: "🔇 Son : NON", lad: "🏆 Échelle des gains", au: "📊 Public", db: "🛡️ 2x Chance", quit: "💰 Encaisser", resTop: "RÉSULTAT", earn: "GAIN", again: "🔄 REJOUER", home: "🏠 Accueil", ok: "OK", win: "CHAMPION !", over: "Terminé", withdrew: "Abandon", qLbl: "Question", ansLbl: "Bonne réponse :", timeLbl: "Temps écoulé !", dbMsg: "Seconde chance si le premier choix est faux." },
+  es: { flag: "🇪🇸 ES", cur: "€", sub: "Concurso Global", tot: "GANANCIAS", hi: "RÉCORD", play: "▶ EMPEZAR", sndOn: "🔊 Sonido: SÍ", sndOff: "🔇 Sonido: NO", lad: "🏆 Premios", au: "📊 Público", db: "🛡️ Doble Oport.", quit: "💰 Retirarse", resTop: "RESULTADO", earn: "PREMIO", again: "🔄 JUGAR DE NUEVO", home: "🏠 Inicio", ok: "OK", win: "¡CAMPEÓN!", over: "Fin del juego", withdrew: "Retirado", qLbl: "Pregunta", ansLbl: "Correcta:", timeLbl: "¡Tiempo agotado!", dbMsg: "Segunda oportunidad si fallas la primera." },
+  ar: { flag: "🇸🇦 AR", cur: "$", rtl: true, sub: "مسابقة المعلومات العالمية", tot: "إجمالي الأرباح", hi: "أعلى نتيجة", play: "▶ ابدأ المسابقة", sndOn: "🔊 الصوت: مفعل", sndOff: "🔇 الصوت: صامت", lad: "🏆 سلم الجوائز", au: "📊 الجمهور", db: "🛡️ إجابتان", quit: "💰 انسحب بالربح", resTop: "النتيجة", earn: "الجائزة", again: "🔄 العب مجدداً", home: "🏠 الرئيسية", ok: "حسناً", win: "بطل!", over: "انتهت اللعبة", withdrew: "انسحاب", qLbl: "سؤال", ansLbl: "الصحيحة:", timeLbl: "انتهى الوقت!", dbMsg: "فرصة ثانية إذا أخطأت الأولى." },
+  zh: { flag: "🇨🇳 ZH", cur: "$", sub: "全球知识竞赛", tot: "总奖金", hi: "最高纪录", play: "▶ 开始挑战", sndOn: "🔊 音效: 开", sndOff: "🔇 音效: 关", lad: "🏆 奖金阶梯", au: "📊 观众", db: "🛡️ 双倍机会", quit: "💰 携带奖金退出", resTop: "结果", earn: "奖金", again: "🔄 再玩一次", home: "🏠 主页", ok: "确定", win: "总冠军！", over: "游戏结束", withdrew: "已退出", qLbl: "题", ansLbl: "正确答案：", timeLbl: "时间到！", dbMsg: "首次选错可获得第二次机会。" }
+};
+
+var QS_DATA = {
+  tr: [
+    { c: "TARİH", q: "Piri Reis'in ünlü dünya haritasını çizdiği yıl hangisidir?", a: ["1492", "1513", "1517", "1571"], k: 1 },
+    { c: "BİLİM", q: "İki farklı bilim dalında Nobel Ödülü alan tek bilim insanı kimdir?", a: ["Lise Meitner", "Marie Curie", "Rosalind Franklin", "Ada Lovelace"], k: 1 },
+    { c: "COĞRAFYA", q: "Dünyanın yüzölçümü bakımından en küçük devleti hangisidir?", a: ["San Marino", "Monako", "Vatikan", "Lihtenştayn"], k: 2 },
+    { c: "SANAT", q: "İşitme yetisini kaybettikten sonra 9. Senfoni'yi besteleyen kimdir?", a: ["Mozart", "Bach", "Beethoven", "Schubert"], k: 2 },
+    { c: "EDEBİYAT", q: "Dante'nin İlahi Komedya eserinde ona rehberlik eden Romalı şair kimdir?", a: ["Homeros", "Vergilius", "Ovidius", "Horatius"], k: 1 },
+    { c: "FİZİK", q: "Kuantum mekaniğinde Belirsizlik İlkesi'ni kim ortaya koymuştur?", a: ["Niels Bohr", "Werner Heisenberg", "Max Planck", "Erwin Schrödinger"], k: 1 },
+    { c: "TARİH", q: "1215 yılında İngiltere Kralı'na imzalatılan tarihi haklar belgesi nedir?", a: ["Bill of Rights", "Magna Carta", "Habeas Corpus", "Westphalia"], k: 1 },
+    { c: "MİTOLOJİ", q: "Ateşi tanrılardan çalıp insanlara verdiği için cezalandırılan titan kimdir?", a: ["Atlas", "Kronos", "Prometheus", "Hyperion"], k: 2 },
+    { c: "COĞRAFYA", q: "Denize kıyısı olmayan ülkeler arasında en büyük olanı hangisidir?", a: ["Moğolistan", "Kazakistan", "Çad", "Bolivya"], k: 1 },
+    { c: "FELSEFE", q: "'Düşünüyorum, öyleyse varım' sözüyle bilinen filozof kimdir?", a: ["Kant", "Descartes", "Spinoza", "Locke"], k: 1 },
+    { c: "TARİH", q: "Orhun Yazıtları'nı 1893 yılında çözen Danimarkalı dilbilimci kimdir?", a: ["Radlov", "Vilhelm Thomsen", "Champollion", "Rawlinson"], k: 1 },
+    { c: "BİLİM", q: "Mutlak sıfır noktası olan -273,15 °C Kelvin ölçeğinde kaça eşittir?", a: ["-273 K", "0 K", "100 K", "273 K"], k: 1 },
+    { c: "ASTRONOMİ", q: "Güneş sisteminde saat yönünde (ters) dönen gezegen hangisidir?", a: ["Merkür", "Venüs", "Mars", "Jüpiter"], k: 1 },
+    { c: "EDEBİYAT", q: "'Saatleri Ayarlama Enstitüsü' romanının yazarı kimdir?", a: ["Peyami Safa", "Ahmet Hamdi Tanpınar", "Oğuz Atay", "Yaşar Kemal"], k: 1 },
+    { c: "TARİH", q: "Tarihte bilinen ilk yazılı antlaşma olan Kadeş kimler arasında imzalandı?", a: ["Sümer-Babil", "Hitit-Mısır", "Asur-Pers", "Roma-Kartaca"], k: 1 },
+    { c: "SANAT", q: "Mimar Sinan'ın 'ustalık eserim' dediği cami hangisidir?", a: ["Şehzade", "Süleymaniye", "Selimiye", "Mihrimah"], k: 2 },
+    { c: "BİLİM", q: "Evrenin genişlediğini galaksilerin kırmızıya kaymasıyla kanıtlayan astronom kimdir?", a: ["Carl Sagan", "Edwin Hubble", "Stephen Hawking", "Kepler"], k: 1 },
+    { c: "KÜLTÜR", q: "Satrançta piyonun son yataya ulaştığında dönüşemeyeceği tek taş hangisidir?", a: ["Vezir", "Kale", "Fil", "Şah"], k: 3 },
+    { c: "COĞRAFYA", q: "İskandinav Yarımadası'nda olup Avrupa Birliği üyesi olmayan ülke hangisidir?", a: ["İsveç", "Finlandiya", "Norveç", "Danimarka"], k: 2 },
+    { c: "TARİH", q: "Osmanlı'da Lale Devri hangi antlaşma ile başlayıp hangi isyanla bitmiştir?", a: ["Karlofça-Kabakçı", "Pasarofça-Patrona Halil", "Belgrad-31 Mart", "Kaynarca-Buçuktepe"], k: 1 }
+  ],
+  en: [
+    { c: "SCIENCE", q: "Who won Nobel Prizes in both Physics and Chemistry?", a: ["Albert Einstein", "Marie Curie", "Linus Pauling", "Niels Bohr"], k: 1 },
+    { c: "HISTORY", q: "In which year was the Magna Carta signed in England?", a: ["1066", "1215", "1453", "1492"], k: 1 },
+    { c: "GEOGRAPHY", q: "Which is the largest landlocked country in the world?", a: ["Mongolia", "Kazakhstan", "Chad", "Bolivia"], k: 1 },
+    { c: "MUSIC", q: "Which composer wrote his 9th Symphony after becoming deaf?", a: ["Mozart", "Bach", "Beethoven", "Schubert"], k: 2 },
+    { c: "PHYSICS", q: "What does -273.15 °C equal on the Kelvin scale?", a: ["-273 K", "0 K", "100 K", "273 K"], k: 1 },
+    { c: "LITERATURE", q: "Which Roman poet guides Dante in The Divine Comedy?", a: ["Homer", "Virgil", "Ovid", "Horace"], k: 1 },
+    { c: "MYTHOLOGY", q: "Which Titan stole fire from the gods for humanity?", a: ["Atlas", "Cronus", "Prometheus", "Hyperion"], k: 2 },
+    { c: "PHILOSOPHY", q: "Who coined the phrase 'Cogito, ergo sum'?", a: ["Immanuel Kant", "René Descartes", "Baruch Spinoza", "John Locke"], k: 1 },
+    { c: "ASTRONOMY", q: "Which planet rotates clockwise on its axis?", a: ["Mercury", "Venus", "Mars", "Jupiter"], k: 1 },
+    { c: "GEOGRAPHY", q: "Which strait separates Europe and Africa?", a: ["Hormuz", "Gibraltar", "Bering", "Bosporus"], k: 1 },
+    { c: "QUANTUM", q: "Who formulated the Uncertainty Principle in quantum mechanics?", a: ["Max Planck", "Werner Heisenberg", "Schrödinger", "Paul Dirac"], k: 1 },
+    { c: "HISTORY", q: "Which ancient treaty is the earliest known surviving peace accord?", a: ["Versailles", "Treaty of Kadesh", "Westphalia", "Tordesillas"], k: 1 },
+    { c: "ASTRONOMY", q: "Who proved the expansion of the universe via redshift?", a: ["Carl Sagan", "Edwin Hubble", "Hawking", "Kepler"], k: 1 },
+    { c: "GEOGRAPHY", q: "Which Scandinavian country is NOT a member of the European Union?", a: ["Sweden", "Finland", "Norway", "Denmark"], k: 2 },
+    { c: "ART", q: "Who painted 'The School of Athens' in the Vatican?", a: ["Michelangelo", "Raphael", "Da Vinci", "Botticelli"], k: 1 }
+  ],
+  de: [
+    { c: "WISSENSCHAFT", q: "Wer erhielt Nobelpreise in Physik und Chemie?", a: ["Einstein", "Marie Curie", "Max Planck", "Otto Hahn"], k: 1 },
+    { c: "GESCHICHTE", q: "In welchem Jahr wurde die Magna Carta unterzeichnet?", a: ["1066", "1215", "1453", "1517"], k: 1 },
+    { c: "GEOGRAFIE", q: "Welches ist der größte Binnenstaat der Erde?", a: ["Mongolei", "Kasachstan", "Tschad", "Bolivien"], k: 1 },
+    { c: "MUSIK", q: "Wer komponierte die 9. Sinfonie trotz völliger Taubheit?", a: ["Mozart", "Bach", "Beethoven", "Schubert"], k: 2 },
+    { c: "PHYSIK", q: "Welchem Wert entspricht -273,15 °C in Kelvin?", a: ["-273 K", "0 K", "100 K", "273 K"], k: 1 },
+    { c: "MYTHOLOGIE", q: "Welcher Titan brachte den Menschen das Feuer?", a: ["Atlas", "Kronos", "Prometheus", "Hyperion"], k: 2 },
+    { c: "PHILOSOPHIE", q: "Von wem stammt 'Cogito, ergo sum'?", a: ["Kant", "René Descartes", "Nietzsche", "Schopenhauer"], k: 1 },
