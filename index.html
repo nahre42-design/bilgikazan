@@ -37,24 +37,24 @@ body{background:radial-gradient(circle at top,#14224a,#060914 90%);color:#f8fafc
 <body>
 <div id="s1" class="scr act">
   <div class="lbar" id="lbar"></div>
-  <div class="hd"><div class="st">NAHRE42 STUDIO</div><div class="tt">BilgiKazan</div><p id="u-sub" style="font-size:13px;color:#cbd5e1;margin-top:4px"></p></div>
-  <div class="bx"><div><span id="u-tl"></span><strong id="t-sc">0</strong></div><div><span id="u-hl"></span><strong id="h-sc">0</strong></div></div>
-  <button class="bg" id="u-pl" onclick="start()"></button>
-  <button class="bo" id="u-ld" onclick="lad()"></button>
-  <div style="margin-top:auto;text-align:center;font-size:11px;color:#64748b">NAHRE42 STUDIO • v6.1 GLOBAL</div>
+  <div class="hd"><div class="st">NAHRE42 STUDIO</div><div class="tt">BilgiKazan</div><p id="u-sub" style="font-size:13px;color:#cbd5e1;margin-top:4px">Küresel Bilgi Yarışması</p></div>
+  <div class="bx"><div><span id="u-tl">TOPLAM</span><strong id="t-sc">0 ₺</strong></div><div><span id="u-hl">REKOR</span><strong id="h-sc">0 ₺</strong></div></div>
+  <button class="bg" id="u-pl" onclick="start()">▶ YARIŞMAYA BAŞLA</button>
+  <button class="bo" id="u-ld" onclick="lad()">🏆 Ödül Merdiveni</button>
+  <div style="margin-top:auto;text-align:center;font-size:11px;color:#64748b">NAHRE42 STUDIO • v7.1 GLOBAL</div>
 </div>
 <div id="s2" class="scr">
   <div class="tp"><div class="pl" id="st-i">1/10</div><div class="tm" id="tm">25</div><div class="pl" id="pr-i">1.000</div></div>
-  <div class="jk"><button class="jb" id="j5" onclick="u50()">🌓 50:50</button><button class="jb" id="ja" onclick="uAu()"></button><button class="jb" id="jd" onclick="uDb()"></button></div>
+  <div class="jk"><button class="jb" id="j5" onclick="u50()">🌓 50:50</button><button class="jb" id="ja" onclick="uAu()">📊 Seyirci</button><button class="jb" id="jd" onclick="uDb()">🛡️ Çift Cevap</button></div>
   <div class="qc"><div style="font-size:11px;color:#f5c542;margin-bottom:6px;font-weight:700" id="qc"></div><div class="qt" id="qt"></div></div>
   <div id="ob"></div>
-  <button class="bo" style="margin-top:8px" id="u-qt" onclick="quit()"></button>
+  <button class="bo" style="margin-top:8px" id="u-qt" onclick="quit()">💰 Çekil</button>
 </div>
 <div id="s3" class="scr">
-  <div class="hd" style="margin-top:36px"><div class="st" id="u-rt"></div><div class="tt" id="r-t"></div><p id="r-d" style="margin-top:10px;color:#cbd5e1"></p></div>
-  <div class="bx"><div><span id="u-el"></span><strong id="e-p" style="font-size:28px">0</strong></div></div>
-  <button class="bg" id="u-ag" onclick="start()"></button>
-  <button class="bo" id="u-hm" onclick="go('s1')"></button>
+  <div class="hd" style="margin-top:36px"><div class="st" id="u-rt">SONUÇ</div><div class="tt" id="r-t"></div><p id="r-d" style="margin-top:10px;color:#cbd5e1"></p></div>
+  <div class="bx"><div><span id="u-el">KAZANÇ</span><strong id="e-p" style="font-size:28px">0</strong></div></div>
+  <button class="bg" id="u-ag" onclick="start()">🔄 TEKRAR OYNA</button>
+  <button class="bo" id="u-hm" onclick="go('s1')">🏠 Ana Menü</button>
 </div>
 <script>
 var UI={
@@ -67,6 +67,143 @@ ar:{f:"🇸🇦 AR",c:"$",r:1,s:"مسابقة المعلومات العالمي�
 zh:{f:"🇨🇳 ZH",c:"$",s:"全球知识竞赛",t:"总奖金",h:"最高",p:"▶ 开始挑战",l:"🏆 奖金",a:"📊 观众",d:"🛡️ 双倍",q:"💰 退出",rt:"结果",e:"奖金",ag:"🔄 再玩",hm:"🏠 主页",w:"总冠军！",ov:"结束",wd:"退出",ql:"题",al:"答案:",tl:"时间到!",dm:"双倍机会!"}
 };
 var QS={
-tr:[{c:"TARİH",q:"Piri Reis dünya haritasını hangi yıl çizdi?",a:["1492","1513","1517","1571"],k:1},{c:"BİLİM",q:"İki farklı dalda Nobel alan tek bilim insanı kimdir?",a:["Meitner","Marie Curie","Franklin","Lovelace"],k:1},{c:"COĞRAFYA",q:"Dünyanın en küçük yüzölçümlü devleti hangisidir?",a:["San Marino","Monako","Vatikan","Lihtenştayn"],k:2},{c:"SANAT",q:"Sağır olduktan sonra 9. Senfoni'yi besteleyen kimdir?",a:["Mozart","Bach","Beethoven","Schubert"],k:2},{c:"EDEBİYAT",q:"İlahi Komedya'da Dante'ye rehberlik eden şair kimdir?",a:["Homeros","Vergilius","Ovidius","Horatius"],k:1},{c:"FİZİK",q:"Belirsizlik İlkesi'ni ortaya koyan fizikçi kimdir?",a:["Bohr","Heisenberg","Planck","Schrödinger"],k:1},{c:"TARİH",q:"1215'te İngiltere Kralı'na imzalatılan belge nedir?",a:["Bill of Rights","Magna Carta","Habeas Corpus","Westphalia"],k:1},{c:"MİTOLOJİ",q:"Ateşi çalıp insanlara veren titan kimdir?",a:["Atlas","Kronos","Prometheus","Hyperion"],k:2},{c:"COĞRAFYA",q:"Denize kıyısı olmayan en büyük ülke hangisidir?",a:["Moğolistan","Kazakistan","Çad","Bolivya"],k:1},{c:"FELSEFE",q:"'Düşünüyorum, öyleyse varım' sözü kime aittir?",a:["Kant","Descartes","Spinoza","Locke"],k:1},{c:"TARİH",q:"Orhun Yazıtları'nı 1893'te çözen dilbilimci kimdir?",a:["Radlov","Thomsen","Champollion","Rawlinson"],k:1},{c:"BİLİM",q:"Mutlak sıfır (-273,15 °C) kaç Kelvin'dir?",a:["-273 K","0 K","100 K","273 K"],k:1}],
-en:[{c:"SCIENCE",q:"Who won Nobel Prizes in both Physics and Chemistry?",a:["Einstein","Marie Curie","Pauling","Bohr"],k:1},{c:"HISTORY",q:"In which year was the Magna Carta signed?",a:["1066","1215","1453","1492"],k:1},{c:"GEOGRAPHY",q:"Which is the largest landlocked country?",a:["Mongolia","Kazakhstan","Chad","Bolivia"],k:1},{c:"MUSIC",q:"Who wrote the 9th Symphony after becoming deaf?",a:["Mozart","Bach","Beethoven","Schubert"],k:2},{c:"PHYSICS",q:"What does -273.15 °C equal in Kelvin?",a:["-273 K","0 K","100 K","273 K"],k:1},{c:"MYTHOLOGY",q:"Which Titan stole fire from the gods?",a:["Atlas","Cronus","Prometheus","Hyperion"],k:2},{c:"PHILOSOPHY",q:"Who coined 'Cogito, ergo sum'?",a:["Kant","Descartes","Spinoza","Locke"],k:1},{c:"ASTRONOMY",q:"Which planet rotates clockwise?",a:["Mercury","Venus","Mars","Jupiter"],k:1},{c:"GEOGRAPHY",q:"Which strait separates Europe and Africa?",a:["Hormuz","Gibraltar","Bering","Bosporus"],k:1},{c:"QUANTUM",q:"Who formulated the Uncertainty Principle?",a:["Planck","Heisenberg","Schrödinger","Dirac"],k:1}],
-de:[{c:"WISSEN",q:"Wer erhielt Nobelpreise in Physik und Chemie?",a:["Einstein","Marie Curie","Planck","Hahn"],k:1},{c:"GESCHICHTE",q:"Wann wurde die Magna Carta unterzeichnet?",a:["1066","1215","1453","1517"],k:1},{c:"GEOGRAFIE",q:"Größter Binnenstaat der Erde?",a:["Mongolei","Kasachstan","Tschad","Bolivien"],k:1},{c:"MUSIK",q:"Wer schrieb die 9. Sinfonie trotz Taubheit?",a:["Mozart","Bach","Beethoven","Schubert"],k:2},{c:"PHYSIK",q:"Was ist -273,15 °C in Kelvin?",a:["-273 K","0 K","100 K","273 K"],k:1},{c:"MYTHOS",q:"Welcher Titan stahl das Feuer?",a:["Atlas","Kronos","Prometheus","Hyperion"],k:2},{c:"PHILOSOPHIE",q:"Von wem stammt 'Cogito, ergo sum'?",a:["Kant","Descartes","Nietzsche","Hegel"],k:1},{c:"ASTRONOMIE",q:"Welcher Planet dreht sich im Uhrzeigersinn?",a:["Merkur","Venus","Mars","Saturn"],k:1},{c:"GEOGRAFIE",q:"Welche Meerenge trennt Europa und Afrika?",a:["Hormus","Gibraltar","Bering","Bosporus"],k:1},{c:"PHYSIK",q:"Wer formulierte die Unschärferelation?",a:["Planck","Heisenberg","Bohr","Dirac"],k:1}],
+tr:new Array(
+{c:"TARİH",q:"Piri Reis dünya haritasını hangi yıl çizdi?",a:new Array("1492","1513","1517","1571"),k:1},
+{c:"BİLİM",q:"İki farklı dalda Nobel alan tek bilim insanı kimdir?",a:new Array("Meitner","Marie Curie","Franklin","Lovelace"),k:1},
+{c:"COĞRAFYA",q:"Dünyanın en küçük yüzölçümlü devleti hangisidir?",a:new Array("San Marino","Monako","Vatikan","Lihtenştayn"),k:2},
+{c:"SANAT",q:"Sağır olduktan sonra 9. Senfoni'yi besteleyen kimdir?",a:new Array("Mozart","Bach","Beethoven","Schubert"),k:2},
+{c:"EDEBİYAT",q:"İlahi Komedya'da Dante'ye rehberlik eden şair kimdir?",a:new Array("Homeros","Vergilius","Ovidius","Horatius"),k:1},
+{c:"FİZİK",q:"Belirsizlik İlkesi'ni ortaya koyan fizikçi kimdir?",a:new Array("Bohr","Heisenberg","Planck","Schrödinger"),k:1},
+{c:"TARİH",q:"1215'te İngiltere Kralı'na imzalatılan belge nedir?",a:new Array("Bill of Rights","Magna Carta","Habeas Corpus","Westphalia"),k:1},
+{c:"MİTOLOJİ",q:"Ateşi çalıp insanlara veren titan kimdir?",a:new Array("Atlas","Kronos","Prometheus","Hyperion"),k:2},
+{c:"COĞRAFYA",q:"Denize kıyısı olmayan en büyük ülke hangisidir?",a:new Array("Moğolistan","Kazakistan","Çad","Bolivya"),k:1},
+{c:"FELSEFE",q:"'Düşünüyorum, öyleyse varım' sözü kime aittir?",a:new Array("Kant","Descartes","Spinoza","Locke"),k:1},
+{c:"TARİH",q:"Orhun Yazıtları'nı 1893'te çözen dilbilimci kimdir?",a:new Array("Radlov","Thomsen","Champollion","Rawlinson"),k:1},
+{c:"BİLİM",q:"Mutlak sıfır (-273,15 °C) kaç Kelvin'dir?",a:new Array("-273 K","0 K","100 K","273 K"),k:1}
+),
+en:new Array(
+{c:"SCIENCE",q:"Who won Nobel Prizes in Physics and Chemistry?",a:new Array("Einstein","Marie Curie","Pauling","Bohr"),k:1},
+{c:"HISTORY",q:"In which year was the Magna Carta signed?",a:new Array("1066","1215","1453","1492"),k:1},
+{c:"GEOGRAPHY",q:"Which is the largest landlocked country?",a:new Array("Mongolia","Kazakhstan","Chad","Bolivia"),k:1},
+{c:"MUSIC",q:"Who wrote the 9th Symphony after becoming deaf?",a:new Array("Mozart","Bach","Beethoven","Schubert"),k:2},
+{c:"PHYSICS",q:"What does -273.15 °C equal in Kelvin?",a:new Array("-273 K","0 K","100 K","273 K"),k:1},
+{c:"MYTHOLOGY",q:"Which Titan stole fire from the gods?",a:new Array("Atlas","Cronus","Prometheus","Hyperion"),k:2},
+{c:"PHILOSOPHY",q:"Who coined 'Cogito, ergo sum'?",a:new Array("Kant","Descartes","Spinoza","Locke"),k:1},
+{c:"ASTRONOMY",q:"Which planet rotates clockwise?",a:new Array("Mercury","Venus","Mars","Jupiter"),k:1},
+{c:"GEOGRAPHY",q:"Which strait separates Europe and Africa?",a:new Array("Hormuz","Gibraltar","Bering","Bosporus"),k:1},
+{c:"QUANTUM",q:"Who formulated the Uncertainty Principle?",a:new Array("Planck","Heisenberg","Schrödinger","Dirac"),k:1}
+),
+de:new Array(
+{c:"WISSEN",q:"Wer erhielt Nobelpreise in Physik und Chemie?",a:new Array("Einstein","Marie Curie","Planck","Hahn"),k:1},
+{c:"GESCHICHTE",q:"Wann wurde die Magna Carta unterzeichnet?",a:new Array("1066","1215","1453","1517"),k:1},
+{c:"GEOGRAFIE",q:"Größter Binnenstaat der Erde?",a:new Array("Mongolei","Kasachstan","Tschad","Bolivien"),k:1},
+{c:"MUSIK",q:"Wer schrieb die 9. Sinfonie trotz Taubheit?",a:new Array("Mozart","Bach","Beethoven","Schubert"),k:2},
+{c:"PHYSIK",q:"Was ist -273,15 °C in Kelvin?",a:new Array("-273 K","0 K","100 K","273 K"),k:1},
+{c:"MYTHOS",q:"Welcher Titan stahl das Feuer?",a:new Array("Atlas","Kronos","Prometheus","Hyperion"),k:2},
+{c:"PHILOSOPHIE",q:"Von wem stammt 'Cogito, ergo sum'?",a:new Array("Kant","Descartes","Nietzsche","Hegel"),k:1},
+{c:"ASTRONOMIE",q:"Welcher Planet dreht sich im Uhrzeigersinn?",a:new Array("Merkur","Venus","Mars","Saturn"),k:1},
+{c:"GEOGRAFIE",q:"Welche Meerenge trennt Europa und Afrika?",a:new Array("Hormus","Gibraltar","Bering","Bosporus"),k:1},
+{c:"PHYSIK",q:"Wer formulierte die Unschärferelation?",a:new Array("Planck","Heisenberg","Bohr","Dirac"),k:1}
+),
+fr:new Array(
+{c:"SCIENCE",q:"Qui a eu deux Nobel en physique et chimie ?",a:new Array("Curie-Joliot","Marie Curie","Franklin","Meitner"),k:1},
+{c:"HISTOIRE",q:"En quelle année la Magna Carta fut-elle signée ?",a:new Array("1066","1215","1453","1789"),k:1},
+{c:"GÉO",q:"Plus grand pays enclavé du monde ?",a:new Array("Mongolie","Kazakhstan","Tchad","Bolivie"),k:1},
+{c:"MUSIQUE",q:"Qui composa la 9e Symphonie sourd ?",a:new Array("Mozart","Bach","Beethoven","Chopin"),k:2},
+{c:"PHYSIQUE",q:"Combien vaut -273,15 °C en Kelvin ?",a:new Array("-273 K","0 K","100 K","273 K"),k:1},
+{c:"MYTHE",q:"Quel Titan vola le feu aux dieux ?",a:new Array("Atlas","Cronos","Prométhée","Hypérion"),k:2},
+{c:"PHILO",q:"Qui a écrit 'Je pense, donc je suis' ?",a:new Array("Voltaire","Descartes","Rousseau","Pascal"),k:1},
+{c:"ASTRO",q:"Quelle planète tourne dans le sens horaire ?",a:new Array("Mercure","Vénus","Mars","Jupiter"),k:1},
+{c:"GÉO",q:"Quel détroit sépare l'Europe et l'Afrique ?",a:new Array("Ormuz","Gibraltar","Béring","Bosphore"),k:1},
+{c:"PHYSIQUE",q:"Qui formula le principe d'incertitude ?",a:new Array("Planck","Heisenberg","Bohr","Dirac"),k:1}
+),
+es:new Array(
+{c:"CIENCIA",q:"¿Quién ganó Nobel en Física y Química?",a:new Array("Einstein","Marie Curie","Pauling","Bohr"),k:1},
+{c:"HISTORIA",q:"¿En qué año se firmó la Carta Magna?",a:new Array("1066","1215","1453","1492"),k:1},
+{c:"GEO",q:"¿País sin salida al mar más grande?",a:new Array("Mongolia","Kazajistán","Chad","Bolivia"),k:1},
+{c:"MÚSICA",q:"¿Quién escribió la 9ª Sinfonía sordo?",a:new Array("Mozart","Bach","Beethoven","Schubert"),k:2},
+{c:"FÍSICA",q:"¿Cuánto es -273,15 °C en Kelvin?",a:new Array("-273 K","0 K","100 K","273 K"),k:1},
+{c:"MITO",q:"¿Qué titán robó el fuego a los dioses?",a:new Array("Atlas","Cronos","Prometeo","Hiperión"),k:2},
+{c:"FILO",q:"¿Quién dijo 'Pienso, luego existo'?",a:new Array("Kant","Descartes","Spinoza","Locke"),k:1},
+{c:"ASTRO",q:"¿Qué planeta gira en sentido horario?",a:new Array("Mercurio","Venus","Marte","Júpiter"),k:1},
+{c:"GEO",q:"¿Qué estrecho separa Europa y África?",a:new Array("Ormuz","Gibraltar","Bering","Bósforo"),k:1},
+{c:"FÍSICA",q:"¿Quién formuló el principio de incertidumbre?",a:new Array("Planck","Heisenberg","Bohr","Dirac"),k:1}
+),
+ar:new Array(
+{c:"علوم",q:"من فازت بنوبل في الفيزياء والكيمياء معاً؟",a:new Array("مايتنر","ماري كوري","فرانكلين","لوفلايس"),k:1},
+{c:"تاريخ",q:"في أي عام وُقّعت الماغنا كارتا؟",a:new Array("1066","1215","1453","1492"),k:1},
+{c:"جغرافيا",q:"أكبر دولة غير ساحلية في العالم؟",a:new Array("منغوليا","كازاخستان","تشاد","بوليفيا"),k:1},
+{c:"فنون",q:"من ألف السيمفونية التاسعة وهو أصم؟",a:new Array("موزارت","باخ","بيتهوفن","شوبرت"),k:2},
+{c:"فيزياء",q:"كم يساوي -273.15 °C بالكلفن؟",a:new Array("-273 K","0 K","100 K","273 K"),k:1},
+{c:"أساطير",q:"من سرق النار وأعطاها للبشر؟",a:new Array("أطلس","كرونوس","بروميثيوس","هايبريون"),k:2},
+{c:"فلسفة",q:"من قائل 'أنا أفكر، إذن أنا موجود'؟",a:new Array("كانط","ديكارت","سبينوزا","لوك"),k:1},
+{c:"فلك",q:"أي كوكب يدور مع عقارب الساعة؟",a:new Array("عطارد","الزهرة","المريخ","المشتري"),k:1},
+{c:"جغرافيا",q:"مضيق يفصل أوروبا عن أفريقيا؟",a:new Array("هرمز","جبل طارق","بيرنغ","البوسفور"),k:1},
+{c:"تاريخ",q:"أقدم معاهدة سلام مكتوبة؟",a:new Array("فرساي","قادش","وستفاليا","توردسيلاس"),k:1}
+),
+zh:new Array(
+{c:"科学",q:"谁在物理和化学两领域均获诺贝尔奖？",a:new Array("爱因斯坦","居里夫人","鲍林","玻尔"),k:1},
+{c:"历史",q:"英国《大宪章》哪一年签署？",a:new Array("1066","1215","1453","1492"),k:1},
+{c:"地理",q:"世界上最大的内陆国？",a:new Array("蒙古","哈萨克斯坦","乍得","玻利维亚"),k:1},
+{c:"艺术",q:"谁在失聪后创作了《第九交响曲》？",a:new Array("莫扎特","巴赫","贝多芬","舒伯特"),k:2},
+{c:"物理",q:"绝对零度(-273.15°C)等于多少开尔文？",a:new Array("-273 K","0 K","100 K","273 K"),k:1},
+{c:"神话",q:"希腊神话中谁盗取天火？",a:new Array("阿特拉斯","克洛诺斯","普罗米修斯","许珀里翁"),k:2},
+{c:"哲学",q:"“我思故我在”是谁提出的？",a:new Array("康德","笛卡尔","斯宾诺莎","洛克"),k:1},
+{c:"天文",q:"太阳系哪颗行星顺时针自转？",a:new Array("水星","金星","火星","木星"),k:1},
+{c:"地理",q:"分隔欧洲和非洲的海峡？",a:new Array("霍尔木兹","直布罗陀","白令","博斯普鲁斯"),k:1},
+{c:"文学",q:"《神曲》中引导但丁的诗人是谁？",a:new Array("荷马","维吉尔","奥维德","贺拉斯"),k:1}
+)
+};
+var PR=new Array(1000,2000,5000,10000,20000,50000,100000,250000,500000,1000000);
+var sys=(navigator.language||'tr').slice(0,2).toLowerCase();
+var L=localStorage.getItem('bk_l')||(UI[sys]?sys:'en');
+function shf(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=r[i];r[i]=r[j];r[j]=x}return r}
+function setL(k){
+L=k;localStorage.setItem('bk_l',k);var D=UI[L];document.body.dir=D.r?'rtl':'ltr';
+var b=document.getElementById('lbar');b.innerHTML='';
+Object.keys(UI).forEach(function(x){var e=document.createElement('button');e.className='lb'+(x===L?' on':'');e.innerText=UI[x].f;e.onclick=function(){setL(x)};b.appendChild(e)});
+document.getElementById('u-sub').innerText=D.s;document.getElementById('u-tl').innerText=D.t;document.getElementById('u-hl').innerText=D.h;
+document.getElementById('u-pl').innerText=D.p;document.getElementById('u-ld').innerText=D.l;document.getElementById('ja').innerText=D.a;
+document.getElementById('jd').innerText=D.d;document.getElementById('u-qt').innerText=D.q;document.getElementById('u-rt').innerText=D.rt;
+document.getElementById('u-el').innerText=D.e;document.getElementById('u-ag').innerText=D.ag;document.getElementById('u-hm').innerText=D.hm;
+document.getElementById('t-sc').innerText=(Number(localStorage.getItem('bk_t')||0)).toLocaleString()+' '+D.c;
+document.getElementById('h-sc').innerText=(Number(localStorage.getItem('bk_h')||0)).toLocaleString()+' '+D.c;
+}
+function go(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('act')});document.getElementById(id).classList.add('act')}
+var gq=new Array(),st=0,tm=25,iv=null,lk=false,db=false;
+function start(){
+var all=QS[L],sk='bk_s_'+L,sn=JSON.parse(localStorage.getItem(sk)||'[]'),av=new Array();
+for(var i=0;i<all.length;i++)if(sn.indexOf(i)===-1)av.push(i);
+if(av.length<10){sn=new Array();av=new Array();for(var j=0;j<all.length;j++)av.push(j)}
+var pk=shf(av).slice(0,10);pk.forEach(function(x){if(sn.indexOf(x)===-1)sn.push(x)});localStorage.setItem(sk,JSON.stringify(sn));
+gq=pk.map(function(idx){var o=all[idx],od=shf(new Array(0,1,2,3));return{c:o.c,q:o.q,a:od.map(function(z){return o.a[z]}),k:od.indexOf(o.k)}});
+st=0;document.getElementById('j5').disabled=false;document.getElementById('ja').disabled=false;document.getElementById('jd').disabled=false;go('s2');load();
+}
+function load(){
+lk=false;db=false;var D=UI[L],o=gq[st];
+document.getElementById('st-i').innerText=D.ql+' '+(st+1)+'/10';document.getElementById('pr-i').innerText=PR[st].toLocaleString()+' '+D.c;
+document.getElementById('qc').innerText=o.c;document.getElementById('qt').innerText=o.q;
+var bx=document.getElementById('ob');bx.innerHTML='';var C=new Array('A','B','C','D');
+o.a.forEach(function(tx,i){var b=document.createElement('button');b.className='op';b.innerText=C[i]+': '+tx;b.onclick=function(){ans(i,b)};bx.appendChild(b)});
+clearInterval(iv);tm=25;document.getElementById('tm').innerText=tm;
+iv=setInterval(function(){tm--;document.getElementById('tm').innerText=tm;if(tm<=0){clearInterval(iv);end(false,D.tl+' '+D.al+' '+o.a[o.k])}},1000);
+}
+function ans(i,b){
+if(lk)return;var D=UI[L],o=gq[st];
+if(i===o.k){lk=true;clearInterval(iv);b.classList.add('ok');setTimeout(function(){if(st===9)end(true,PR[9].toLocaleString()+' '+D.c);else{st++;load()}},800)}
+else{if(db){db=false;b.classList.add('no');b.style.pointerEvents='none';return}lk=true;clearInterval(iv);b.classList.add('no');document.querySelectorAll('.op')[o.k].classList.add('ok');setTimeout(function(){end(false,D.al+' '+o.a[o.k])},1100)}
+}
+function u50(){if(lk)return;document.getElementById('j5').disabled=true;var k=gq[st].k;var w=shf(new Array(0,1,2,3).filter(function(x){return x!==k})).slice(0,2);var bs=document.querySelectorAll('.op');w.forEach(function(x){bs[x].classList.add('hd')})}
+function uAu(){if(lk)return;document.getElementById('ja').disabled=true;var C=new Array('A','B','C','D');alert(UI[L].a+': %68 '+C[gq[st].k])}
+function uDb(){if(lk)return;document.getElementById('jd').disabled=true;db=true;alert(UI[L].dm)}
+function quit(){if(lk)return;clearInterval(iv);save(st===0?0:PR[st-1],UI[L].wd,'')}
+function end(w,m){var D=UI[L],e=w?PR[9]:(st>6?PR[6]:(st>2?PR[2]:0));save(e,w?D.w:D.ov,m)}
+function save(e,t,d){
+localStorage.setItem('bk_t',Number(localStorage.getItem('bk_t')||0)+e);if(e>Number(localStorage.getItem('bk_h')||0))localStorage.setItem('bk_h',e);setL(L);
+document.getElementById('r-t').innerText=t;document.getElementById('r-d').innerText=d;document.getElementById('e-p').innerText=e.toLocaleString()+' '+UI[L].c;go('s3');
+}
+function lad(){var c=UI[L].c;alert('1: 1.000'+c+' | 3: 5.000'+c+' (🛡️) | 7: 100.000'+c+' (🛡️) | 10: 1.000.000'+c)}
+setL(L);
+</script>
+</body>
+</html>
