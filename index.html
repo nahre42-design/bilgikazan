@@ -122,20 +122,18 @@
     </div>
     <div class="stats">
       <div><span id="ui-tot-lbl"></span><strong id="t-sc">0</strong></div>
+      <div><span id="ui-hi-lbl"></span><strong id="h-sc">0</strong></div>
     </div>
-
     <button class="btn-gold" id="ui-play" onclick="start()"></button>
     <button class="btn-out" id="ui-lad" onclick="showLadder()"></button>
     <button class="btn-out" id="ui-set" onclick="showSettings()"></button>
-
     <div style="margin-top:auto;padding-top:10px;text-align:center;font-size:11px;color:#94a3b8">
       <span id="pool-info">70 Soru • 6 Tur Koruma</span><br>
-      <span style="color:#64748b">NAHRE42 STUDIO • v6.2 SELÇUKLU</span>
+      <span style="color:#64748b">NAHRE42 STUDIO • v6.5 SELÇUKLU</span>
     </div>
   </div>
 </div>
 
-<!-- OYUN EKRANI -->
 <div id="g-scr" class="screen">
   <div class="top">
     <div class="pill" id="st-ind">1/10</div>
@@ -147,40 +145,25 @@
     <button class="joker" id="jau" onclick="useAu()"></button>
     <button class="joker" id="jdb" onclick="useDb()"></button>
   </div>
-  <div class="qcard">
-    <div class="qcat" id="qc"></div>
-    <div class="qtxt" id="qt"></div>
-  </div>
+  <div class="qcard"><div class="qcat" id="qc"></div><div class="qtxt" id="qt"></div></div>
   <div class="opts" id="op-box"></div>
   <button class="btn-out" style="margin-top:14px" id="ui-quit" onclick="quit()"></button>
 </div>
 
-<!-- SONUÇ EKRANI -->
 <div id="r-scr" class="screen">
   <div class="seljuk-frame" style="justify-content:center">
-    <svg class="corner c-tl" viewBox="0 0 40 40"><path d="M2,2 L24,2 L16,10 L34,10 L10,34 L10,16 L2,24 Z" fill="none" stroke="#f5c542" stroke-width="1.8"/><circle cx="8" cy="8" r="2.5" fill="#f5c542"/></svg>
-    <svg class="corner c-tr" viewBox="0 0 40 40"><path d="M2,2 L24,2 L16,10 L34,10 L10,34 L10,16 L2,24 Z" fill="none" stroke="#f5c542" stroke-width="1.8"/><circle cx="8" cy="8" r="2.5" fill="#f5c542"/></svg>
-    <svg class="corner c-bl" viewBox="0 0 40 40"><path d="M2,2 L24,2 L16,10 L34,10 L10,34 L10,16 L2,24 Z" fill="none" stroke="#f5c542" stroke-width="1.8"/><circle cx="8" cy="8" r="2.5" fill="#f5c542"/></svg>
-    <svg class="corner c-br" viewBox="0 0 40 40"><path d="M2,2 L24,2 L16,10 L34,10 L10,34 L10,16 L2,24 Z" fill="none" stroke="#f5c542" stroke-width="1.8"/><circle cx="8" cy="8" r="2.5" fill="#f5c542"/></svg>
-
     <div class="header" style="margin-top:10px">
       <div class="studio" id="ui-res-top"></div>
       <div class="title" id="r-tit" style="font-size:28px"></div>
       <p id="r-dsc" style="margin-top:10px;color:#cbd5e1;font-size:15px"></p>
     </div>
-
     <div id="champ-box" class="champ-badge"></div>
-
-    <div class="stats single">
-      <div><span id="ui-earn-lbl"></span><strong id="e-pr" style="font-size:30px">0</strong></div>
-    </div>
-
+    <div class="stats single"><div><span id="ui-earn-lbl"></span><strong id="e-pr" style="font-size:30px">0</strong></div></div>
     <button class="btn-gold" id="ui-again" onclick="start()"></button>
     <button class="btn-out" id="ui-home" onclick="go('m-scr')"></button>
   </div>
 </div>
 
-<!-- MODAL -->
 <div id="mdl" class="modal" onclick="closeMdl()">
   <div class="mbox" onclick="event.stopPropagation()">
     <h3 id="m-tit" style="color:#f5c542;margin-bottom:10px"></h3>
@@ -199,98 +182,99 @@ es:{f:"🇪🇸 ES",c:"€",s:"Concurso Global",t:"GANANCIAS",h:"RÉCORD",p:"▶
 ar:{f:"🇸🇦 AR",c:"$",rtl:1,s:"مسابقة المعلومات العالمية",t:"إجمالي الأرباح",h:"أعلى نتيجة",p:"▶ ابدأ المسابقة",l:"🏆 سلم الجوائز",st:"⚙️ الإعدادات",a:"📊 الجمهور",d:"🛡️ إجابتان",q:"💰 انسحب بالربح",rt:"النتيجة",e:"الجائزة",ag:"🔄 العب مجدداً",hm:"🏠 الرئيسية",o:"حسناً",w:"👑 بطل المسابقة! 👑",ov:"انتهت اللعبة",wd:"انسحاب",ql:"سؤال",al:"الإجابة الصحيحة:",tl:"انتهى الوقت!",dm:"فرصة ثانية إذا أخطأت.",snd:"🔊 الصوت",vib:"📳 الاهتزاز",dur:"⏱️ الوقت",rst:"🗑️ مسح السجل",on:"مفعل",off:"صامت",pool:"حماية 6 جولات",c3t:"🎉 بداية رائعة!",c3d:"أجبت على 3 أسئلة!",c6t:"🎊 سلسلة مذهلة!",c6d:"تجاوزت 6 أسئلة بنجاح!",c10:"🏆 تهانينا! أجبت على جميع الأسئلة العشرة بنجاح!"}
 };
 
-var Q_TR=[
-{c:"TARİH",q:"Anadolu Selçuklu Devleti'nin en parlak dönemini yaşatan ünlü hükümdar kimdir?",o:["I. Alaeddin Keykubad","I. Kılıçarslan","Süleyman Şah","II. Gıyaseddin Keyhüsrev"],a:0},
-{c:"TARİH",q:"Anadolu'nun kapılarını Türklere açan Malazgirt Meydan Muharebesi hangi yılda yapılmıştır?",o:["1040","1071","1176","1243"],a:1},
-{c:"COĞRAFYA",q:"Yüzölçümü bakımından Türkiye'nin en büyük ili hangisidir?",o:["Ankara","Erzurum","Konya","Sivas"],a:2},
-{c:"BİLİM",q:"Güneş sistemindeki en büyük gezegen hangisidir?",o:["Satürn","Jüpiter","Neptün","Uranüs"],a:1},
-{c:"GENEL KÜLTÜR",q:"İstiklal Marşı'mızın bestecisi kimdir?",o:["Mehmet Akif Ersoy","Osman Zeki Üngör","Cemal Reşit Rey","Adnan Saygun"],a:1},
-{c:"COĞRAFYA",q:"Türkiye'nin en yüksek dağı olan Ağrı Dağı hangi iki ilimizin sınırları içindedir?",o:["Ağrı - Iğdır","Ağrı - Van","Kars - Ardahan","Erzurum - Ağrı"],a:0},
-{c:"BİLİM",q:"Periyodik tabloda 'Au' sembolü hangi elementi temsil eder?",o:["Gümüş","Alüminyum","Altın","Bakır"],a:2},
-{c:"TARİH",q:"İstanbul'un fethi hangi tarihte gerçekleşmiştir?",o:["29 Mayıs 1453","23 Nisan 1920","30 Ağustos 1922","19 Mayıs 1919"],a:0},
-{c:"KÜLTÜR & SANAT",q:"Ünlü 'Mona Lisa' tablosu hangi ressama aittir?",o:["Vincent van Gogh","Pablo Picasso","Leonardo da Vinci","Michelangelo"],a:2},
-{c:"SPOR",q:"FIFA Dünya Kupası'nı en çok kazanan ülke hangisidir?",o:["Almanya","Arjantin","İtalya","Brezilya"],a:3},
-{c:"BİLİM",q:"İnsan vücudundaki en sert madde aşağıdakilerden hangisidir?",o:["Uyluk kemiği","Diş minesi","Kafatası","Tırnak"],a:1},
-{c:"COĞRAFYA",q:"Dünyanın en uzun nehri hangisidir?",o:["Amazon","Nil","Mississippi","Yangtze"],a:1},
-{c:"TARİH",q:"Büyük Selçuklu Devleti'nin kurucusu kimdir?",o:["Alparslan","Melikşah","Tuğrul Bey","Nizamülmülk"],a:2},
-{c:"EDEBİYAT",q:"'Suç ve Ceza' romanının yazarı kimdir?",o:["Lev Tolstoy","Fyodor Dostoyevski","Anton Çehov","Nikolay Gogol"],a:1},
-{c:"BİLİM",q:"Işık hızı boşlukta saniyede yaklaşık kaç kilometre yol alır?",o:["150.000 km","300.000 km","450.000 km","1.000.000 km"],a:1},
-{c:"COĞRAFYA",q:"Asya ve Avrupa kıtalarını birbirinden ayıran boğazlarımızdan biri hangisidir?",o:["Cebelitarık","Hürmüz","Çanakkale","Babülmendep"],a:2},
-{c:"TARİH",q:"Türkiye Cumhuriyeti'nin ilk Başbakanı kimdir?",o:["İsmet İnönü","Fevzi Çakmak","Celal Bayar","Adnan Menderes"],a:0},
-{c:"GENEL KÜLTÜR",q:"Satranç tahtasında toplam kaç kare bulunur?",o:["36","48","64","81"],a:2},
-{c:"BİLİM",q:"Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne ad verilir?",o:["Osmoz","Fotosentez","Mitotik bölünme","Solunum"],a:1},
-{c:"COĞRAFYA",q:"Japonya'nın başkenti neresidir?",o:["Seul","Pekin","Kyoto","Tokyo"],a:3},
-{c:"TARİH",q:"Konya'daki ünlü Karatay Medresesi hangi devlet döneminde inşa edilmiştir?",o:["Osmanlı","Anadolu Selçuklu","Karamanoğulları","Büyük Selçuklu"],a:1},
-{c:"EDEBİYAT",q:"'Çalıkuşu' romanının yazarı kimdir?",o:["Halide Edip Adıvar","Reşat Nuri Güntekin","Yakup Kadri Karaosmanoğlu","Peyami Safa"],a:1},
-{c:"BİLİM",q:"Suyun deniz seviyesindeki kaynama sıcaklığı kaç Santigrat derecedir?",o:["80°C","90°C","100°C","120°C"],a:2},
-{c:"SPOR",q:"Bir basketbol maçında sahada her iki takımdan toplam kaç oyuncu bulunur?",o:["10","11","12","14"],a:0},
-{c:"COĞRAFYA",q:"Dünyanın en büyük okyanusu hangisidir?",o:["Atlas Okyanusu","Hint Okyanusu","Büyük (Pasifik) Okyanus","Kuzey Buz Denizi"],a:2},
-{c:"TARİH",q:"Yazıyı icat eden ilk uygarlık hangisidir?",o:["Mısırlılar","Sümerler","Hititler","Fenikeliler"],a:1},
-{c:"GENEL KÜLTÜR",q:"Bir yılda en fazla kaç gün bulunabilir?",o:["364","365","366","367"],a:2},
-{c:"BİLİM",q:"Telefonun icadı genellikle hangi bilim insanına atfedilir?",o:["Nikola Tesla","Thomas Edison","Alexander Graham Bell","Guglielmo Marconi"],a:2},
-{c:"KÜLTÜR & SANAT",q:"Selimiye Camii hangi ünlü mimarımızın ustalık eseridir?",o:["Mimar Hayrettin","Mimar Sinan","Sedefkar Mehmed Ağa","Mimar Kemaleddin"],a:1},
-{c:"COĞRAFYA",q:"Türkiye'nin en büyük gölü hangisidir?",o:["Tuz Gölü","Beyşehir Gölü","Van Gölü","Eğirdir Gölü"],a:2},
-{c:"TARİH",q:"Çanakkale Deniz Zaferi hangi tarihte kazanılmıştır?",o:["18 Mart 1915","25 Nisan 1915","19 Mayıs 1919","29 Ekim 1923"],a:0},
-{c:"BİLİM",q:"İnsan kalbi kaç odacıktan oluşur?",o:["2","3","4","5"],a:2},
-{c:"EDEBİYAT",q:"'Mesnevi' adlı ünlü eserin sahibi olan düşünür ve şair kimdir?",o:["Yunus Emre","Mevlana Celaleddin Rumi","Hacı Bektaş-ı Veli","Aşık Veysel"],a:1},
-{c:"COĞRAFYA",q:"Eyfel Kulesi hangi şehirde yer almaktadır?",o:["Londra","Roma","Paris","Madrid"],a:2},
-{c:"GENEL KÜLTÜR",q:"Romen rakamlarında 'L' harfi hangi sayıyı ifade eder?",o:["10","50","100","500"],a:1},
-{c:"BİLİM",q:"Dünya'ya en yakın yıldız hangisidir?",o:["Sirius","Kutup Yıldızı","Güneş","Alpha Centauri"],a:2},
-{c:"TARİH",q:"Osmanlı Devleti'nin kurucusu kimdir?",o:["Orhan Bey","Osman Bey","Ertuğrul Gazi","I. Murad"],a:1},
-{c:"SPOR",q:"Olimpiyat bayrağında iç içe geçmiş kaç halka vardır?",o:["4","5","6","7"],a:1},
-{c:"COĞRAFYA",q:"Avustralya kıtasının başkenti neresidir?",o:["Sidney","Melbourne","Canberra","Perth"],a:2},
-{c:"BİLİM",q:"Kuduz aşısını geliştiren ünlü bilim insanı kimdir?",o:["Louis Pasteur","Robert Koch","Alexander Fleming","Marie Curie"],a:0},
-{c:"KÜLTÜR & SANAT",q:"'9. Senfoni' adlı eseri sağırlık yaşadığı dönemde besteleyen müzisyen kimdir?",o:["Mozart","Beethoven","Bach","Chopin"],a:1},
-{c:"TARİH",q:"Türk tarihinde 'Kızıl Elma' ülküsü neyi ifade eder?",o:["Sadece bir meyveyi","Ulaşılması hedeflenen kutsal ülküyü","Bir para birimini","Saray mimarisini"],a:1},
-{c:"COĞRAFYA",q:"Mısır piramitleri hangi nehir kıyısına yakın konumlanmıştır?",o:["Fırat","Dicle","Nil","Ganj"],a:2},
-{c:"GENEL KÜLTÜR",q:"Bir pusulada 'W' harfi hangi yönü gösterir?",o:["Doğu","Batı","Kuzey","Güney"],a:1},
-{c:"BİLİM",q:"Atmosferde en yüksek oranda bulunan gaz hangisidir?",o:["Oksijen","Karbondioksit","Azot","Hidrojen"],a:2},
-{c:"EDEBİYAT",q:"'Küçük Prens' kitabının yazarı kimdir?",o:["Jules Verne","Antoine de Saint-Exupéry","Victor Hugo","Albert Camus"],a:1},
-{c:"TARİH",q:"Anadolu'da kurulan ilk Türk beyliklerinden biri hangisidir?",o:["Saltuklular","Karamanoğulları","Candaroğulları","Osmanoğulları"],a:0},
-{c:"COĞRAFYA",q:"Dünyanın en yüksek zirvesi olan Everest Tepesi hangi sıradağlardadır?",o:["Alp Dağları","And Dağları","Himalayalar","Kayalık Dağları"],a:2},
-{c:"BİLİM",q:"Penisilini keşfederek tıp tarihinde çığır açan bilim insanı kimdir?",o:["Alexander Fleming","Edward Jenner","İbn-i Sina","Gregor Mendel"],a:0},
-{c:"SPOR",q:"Voleybolda bir takım sahaya kaç oyuncu ile çıkar?",o:["5","6","7","8"],a:1},
-{c:"GENEL KÜLTÜR",q:"Türk kahvesinin yanında ikram edilen suyun geleneksel amacı nedir?",o:["Kahveyi soğutmak","Ağız tadını temizleyip kahvenin tadını almak","Bardağı doldurmak","Sadece süs"],a:1},
-{c:"TARİH",q:"TBMM hangi tarihte açılmıştır?",o:["19 Mayıs 1919","23 Nisan 1920","29 Ekim 1923","10 Kasım 1938"],a:1},
-{c:"COĞRAFYA",q:"Hem Avrupa hem Asya kıtasında toprağı bulunan ülke hangisidir?",o:["Yunanistan","Bulgaristan","Türkiye","İtalya"],a:2},
-{c:"BİLİM",q:"Gökkuşağında kaç ana renk sayılır?",o:["5","6","7","8"],a:2},
-{c:"KÜLTÜR & SANAT",q:"Geleneksel Türk gölge oyununun iki başkahramanı kimdir?",o:["Kavuklu ve Pişekar","Karagöz ve Hacivat","Nasreddin Hoca ve İbiş","Meddah ve Keloğlan"],a:1},
-{c:"EDEBİYAT",q:"'İnce Memed' roman serisinin yazarı kimdir?",o:["Orhan Kemal","Yaşar Kemal","Kemal Tahir","Sabahattin Ali"],a:1},
-{c:"TARİH",q:"Tarihte bilinen ilk yazılı antlaşma olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",o:["Mısır ve Hitit","Roma ve Kartaca","Sümer ve Babil","Yunan ve Pers"],a:0},
-{c:"COĞRAFYA",q:"Kanada'nın başkenti neresidir?",o:["Toronto","Vancouver","Montreal","Ottawa"],a:3},
-{c:"BİLİM",q:"Ses dalgaları aşağıdaki ortamlardan hangisinde yayılamaz?",o:["Su","Demir","Hava","Uzay boşluğu"],a:3},
-{c:"GENEL KÜLTÜR",q:"Bir düzine kaç adetten oluşur?",o:["10","12","20","24"],a:1},
-{c:"TARİH",q:"Büyük Taarruz hangi yılın Ağustos ayında gerçekleşmiştir?",o:["1919","1920","1921","1922"],a:3},
-{c:"COĞRAFYA",q:"Türkiye'nin en uzun kara sınırı hangi komşu ülkeyledir?",o:["Yunanistan","İran","Irak","Suriye"],a:3},
-{c:"BİLİM",q:"Dünya'nın uydusu olan Ay'a ilk ayak basan astronot kimdir?",o:["Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Michael Collins"],a:1},
-{c:"KÜLTÜR & SANAT",q:"Sivas'ın Divriği ilçesindeki ünlü Ulu Camii ve Darüşşifası hangi listede yer alır?",o:["UNESCO Dünya Mirası","Dünyanın Yeni 7 Harikası","Nobel Ödülleri","Avrupa Müze Ödülü"],a:0},
-{c:"SPOR",q:"Teniste '0' (sıfır) puan hangi terimle ifade edilir?",o:["Ace","Deuce","Love","Set"],a:2},
-{c:"EDEBİYAT",q:"'Sefiller' romanının ünlü Fransız yazarı kimdir?",o:["Victor Hugo","Alexandre Dumas","Honoré de Balzac","Gustave Flaubert"],a:0},
-{c:"TARİH",q:"İpek Yolu hangi kıtaları birbirine bağlayan tarihi ticaret ağıdır?",o:["Avrupa ve Amerika","Asya ve Avrupa","Afrika ve Avustralya","Kuzey ve Güney Amerika"],a:1},
-{c:"COĞRAFYA",q:"Brezilya'nın resmi dili nedir?",o:["İspanyolca","İngilizce","Portekizce","Fransızca"],a:2},
-{c:"BİLİM",q:"Elmas hangi elementin kristalize olmuş halidir?",o:["Silisyum","Karbon","Kuvars","Magnezyum"],a:1},
-{c:"GENEL KÜLTÜR",q:"Anadolu Selçuklu sanatında sıkça görülen 8 köşeli yıldız motifi neyi simgeler?",o:["Sadece 8 şehri","Sekiz cennet kapısı ve erdemi","Haftanın günlerini","Mevsimleri"],a:1}
-];
-var Q_EN=[
-{c:"HISTORY",q:"In which year did the Battle of Manzikert take place?",o:["1040","1071","1176","1453"],a:1},
-{c:"SCIENCE",q:"What is the largest planet in our Solar System?",o:["Saturn","Jupiter","Neptune","Mars"],a:1},
-{c:"GEOGRAPHY",q:"What is the capital city of Japan?",o:["Seoul","Beijing","Kyoto","Tokyo"],a:3},
-{c:"ART",q:"Who painted the famous 'Mona Lisa'?",o:["Van Gogh","Picasso","Leonardo da Vinci","Michelangelo"],a:2},
-{c:"SCIENCE",q:"What is the chemical symbol for Gold?",o:["Ag","Au","Fe","Pb"],a:1},
-{c:"GEOGRAPHY",q:"Which is the longest river in the world?",o:["Amazon","Nile","Danube","Volga"],a:1},
-{c:"SPORTS",q:"How many rings are on the Olympic flag?",o:["4","5","6","7"],a:1},
-{c:"SCIENCE",q:"At what temperature does water boil at sea level?",o:["80°C","90°C","100°C","110°C"],a:2},
-{c:"GEOGRAPHY",q:"Which is the largest ocean on Earth?",o:["Atlantic","Indian","Pacific","Arctic"],a:2},
-{c:"GENERAL",q:"How many squares are on a standard chessboard?",o:["36","48","64","81"],a:2},
-{c:"SCIENCE",q:"Which gas makes up most of Earth's atmosphere?",o:["Oxygen","Carbon Dioxide","Nitrogen","Hydrogen"],a:2},
-{c:"LITERATURE",q:"Who wrote 'The Little Prince'?",o:["Jules Verne","Saint-Exupéry","Victor Hugo","Camus"],a:1},
-{c:"SCIENCE",q:"Who was the first human to walk on the Moon?",o:["Yuri Gagarin","Neil Armstrong","Buzz Aldrin","John Glenn"],a:1},
-{c:"GEOGRAPHY",q:"What is the official language of Brazil?",o:["Spanish","English","Portuguese","French"],a:2},
-{c:"SCIENCE",q:"Diamonds are made entirely of which element?",o:["Silicon","Carbon","Quartz","Silver"],a:1}
-];
+var Q_TR=new Array(
+{c:"TARİH",q:"Anadolu Selçuklu Devleti'nin en parlak dönemini yaşatan ünlü hükümdar kimdir?",o:new Array("I. Alaeddin Keykubad","I. Kılıçarslan","Süleyman Şah","II. Gıyaseddin Keyhüsrev"),a:0},
+{c:"TARİH",q:"Anadolu'nun kapılarını Türklere açan Malazgirt Meydan Muharebesi hangi yılda yapılmıştır?",o:new Array("1040","1071","1176","1243"),a:1},
+{c:"COĞRAFYA",q:"Yüzölçümü bakımından Türkiye'nin en büyük ili hangisidir?",o:new Array("Ankara","Erzurum","Konya","Sivas"),a:2},
+{c:"BİLİM",q:"Güneş sistemindeki en büyük gezegen hangisidir?",o:new Array("Satürn","Jüpiter","Neptün","Uranüs"),a:1},
+{c:"GENEL KÜLTÜR",q:"İstiklal Marşı'mızın bestecisi kimdir?",o:new Array("Mehmet Akif Ersoy","Osman Zeki Üngör","Cemal Reşit Rey","Adnan Saygun"),a:1},
+{c:"COĞRAFYA",q:"Türkiye'nin en yüksek dağı olan Ağrı Dağı hangi iki ilimizin sınırları içindedir?",o:new Array("Ağrı - Iğdır","Ağrı - Van","Kars - Ardahan","Erzurum - Ağrı"),a:0},
+{c:"BİLİM",q:"Periyodik tabloda 'Au' sembolü hangi elementi temsil eder?",o:new Array("Gümüş","Alüminyum","Altın","Bakır"),a:2},
+{c:"TARİH",q:"İstanbul'un fethi hangi tarihte gerçekleşmiştir?",o:new Array("29 Mayıs 1453","23 Nisan 1920","30 Ağustos 1922","19 Mayıs 1919"),a:0},
+{c:"KÜLTÜR & SANAT",q:"Ünlü 'Mona Lisa' tablosu hangi ressama aittir?",o:new Array("Vincent van Gogh","Pablo Picasso","Leonardo da Vinci","Michelangelo"),a:2},
+{c:"SPOR",q:"FIFA Dünya Kupası'nı en çok kazanan ülke hangisidir?",o:new Array("Almanya","Arjantin","İtalya","Brezilya"),a:3},
+{c:"BİLİM",q:"İnsan vücudundaki en sert madde aşağıdakilerden hangisidir?",o:new Array("Uyluk kemiği","Diş minesi","Kafatası","Tırnak"),a:1},
+{c:"COĞRAFYA",q:"Dünyanın en uzun nehri hangisidir?",o:new Array("Amazon","Nil","Mississippi","Yangtze"),a:1},
+{c:"TARİH",q:"Büyük Selçuklu Devleti'nin kurucusu kimdir?",o:new Array("Alparslan","Melikşah","Tuğrul Bey","Nizamülmülk"),a:2},
+{c:"EDEBİYAT",q:"'Suç ve Ceza' romanının yazarı kimdir?",o:new Array("Lev Tolstoy","Fyodor Dostoyevski","Anton Çehov","Nikolay Gogol"),a:1},
+{c:"BİLİM",q:"Işık hızı boşlukta saniyede yaklaşık kaç kilometre yol alır?",o:new Array("150.000 km","300.000 km","450.000 km","1.000.000 km"),a:1},
+{c:"COĞRAFYA",q:"Asya ve Avrupa kıtalarını birbirinden ayıran boğazlarımızdan biri hangisidir?",o:new Array("Cebelitarık","Hürmüz","Çanakkale","Babülmendep"),a:2},
+{c:"TARİH",q:"Türkiye Cumhuriyeti'nin ilk Başbakanı kimdir?",o:new Array("İsmet İnönü","Fevzi Çakmak","Celal Bayar","Adnan Menderes"),a:0},
+{c:"GENEL KÜLTÜR",q:"Satranç tahtasında toplam kaç kare bulunur?",o:new Array("36","48","64","81"),a:2},
+{c:"BİLİM",q:"Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne ad verilir?",o:new Array("Osmoz","Fotosentez","Mitotik bölünme","Solunum"),a:1},
+{c:"COĞRAFYA",q:"Japonya'nın başkenti neresidir?",o:new Array("Seul","Pekin","Kyoto","Tokyo"),a:3},
+{c:"TARİH",q:"Konya'daki ünlü Karatay Medresesi hangi devlet döneminde inşa edilmiştir?",o:new Array("Osmanlı","Anadolu Selçuklu","Karamanoğulları","Büyük Selçuklu"),a:1},
+{c:"EDEBİYAT",q:"'Çalıkuşu' romanının yazarı kimdir?",o:new Array("Halide Edip Adıvar","Reşat Nuri Güntekin","Yakup Kadri Karaosmanoğlu","Peyami Safa"),a:1},
+{c:"BİLİM",q:"Suyun deniz seviyesindeki kaynama sıcaklığı kaç Santigrat derecedir?",o:new Array("80°C","90°C","100°C","120°C"),a:2},
+{c:"SPOR",q:"Bir basketbol maçında sahada her iki takımdan toplam kaç oyuncu bulunur?",o:new Array("10","11","12","14"),a:0},
+{c:"COĞRAFYA",q:"Dünyanın en büyük okyanusu hangisidir?",o:new Array("Atlas Okyanusu","Hint Okyanusu","Büyük (Pasifik) Okyanus","Kuzey Buz Denizi"),a:2},
+{c:"TARİH",q:"Yazıyı icat eden ilk uygarlık hangisidir?",o:new Array("Mısırlılar","Sümerler","Hititler","Fenikeliler"),a:1},
+{c:"GENEL KÜLTÜR",q:"Bir yılda en fazla kaç gün bulunabilir?",o:new Array("364","365","366","367"),a:2},
+{c:"BİLİM",q:"Telefonun icadı genellikle hangi bilim insanına atfedilir?",o:new Array("Nikola Tesla","Thomas Edison","Alexander Graham Bell","Guglielmo Marconi"),a:2},
+{c:"KÜLTÜR & SANAT",q:"Selimiye Camii hangi ünlü mimarımızın ustalık eseridir?",o:new Array("Mimar Hayrettin","Mimar Sinan","Sedefkar Mehmed Ağa","Mimar Kemaleddin"),a:1},
+{c:"COĞRAFYA",q:"Türkiye'nin en büyük gölü hangisidir?",o:new Array("Tuz Gölü","Beyşehir Gölü","Van Gölü","Eğirdir Gölü"),a:2},
+{c:"TARİH",q:"Çanakkale Deniz Zaferi hangi tarihte kazanılmıştır?",o:new Array("18 Mart 1915","25 Nisan 1915","19 Mayıs 1919","29 Ekim 1923"),a:0},
+{c:"BİLİM",q:"İnsan kalbi kaç odacıktan oluşur?",o:new Array("2","3","4","5"),a:2},
+{c:"EDEBİYAT",q:"'Mesnevi' adlı ünlü eserin sahibi olan düşünür ve şair kimdir?",o:new Array("Yunus Emre","Mevlana Celaleddin Rumi","Hacı Bektaş-ı Veli","Aşık Veysel"),a:1},
+{c:"COĞRAFYA",q:"Eyfel Kulesi hangi şehirde yer almaktadır?",o:new Array("Londra","Roma","Paris","Madrid"),a:2},
+{c:"GENEL KÜLTÜR",q:"Romen rakamlarında 'L' harfi hangi sayıyı ifade eder?",o:new Array("10","50","100","500"),a:1},
+{c:"BİLİM",q:"Dünya'ya en yakın yıldız hangisidir?",o:new Array("Sirius","Kutup Yıldızı","Güneş","Alpha Centauri"),a:2},
+{c:"TARİH",q:"Osmanlı Devleti'nin kurucusu kimdir?",o:new Array("Orhan Bey","Osman Bey","Ertuğrul Gazi","I. Murad"),a:1},
+{c:"SPOR",q:"Olimpiyat bayrağında iç içe geçmiş kaç halka vardır?",o:new Array("4","5","6","7"),a:1},
+{c:"COĞRAFYA",q:"Avustralya kıtasının başkenti neresidir?",o:new Array("Sidney","Melbourne","Canberra","Perth"),a:2},
+{c:"BİLİM",q:"Kuduz aşısını geliştiren ünlü bilim insanı kimdir?",o:new Array("Louis Pasteur","Robert Koch","Alexander Fleming","Marie Curie"),a:0},
+{c:"KÜLTÜR & SANAT",q:"'9. Senfoni' adlı eseri sağırlık yaşadığı dönemde besteleyen müzisyen kimdir?",o:new Array("Mozart","Beethoven","Bach","Chopin"),a:1},
+{c:"TARİH",q:"Türk tarihinde 'Kızıl Elma' ülküsü neyi ifade eder?",o:new Array("Sadece bir meyveyi","Ulaşılması hedeflenen kutsal ülküyü","Bir para birimini","Saray mimarisini"),a:1},
+{c:"COĞRAFYA",q:"Mısır piramitleri hangi nehir kıyısına yakın konumlanmıştır?",o:new Array("Fırat","Dicle","Nil","Ganj"),a:2},
+{c:"GENEL KÜLTÜR",q:"Bir pusulada 'W' harfi hangi yönü gösterir?",o:new Array("Doğu","Batı","Kuzey","Güney"),a:1},
+{c:"BİLİM",q:"Atmosferde en yüksek oranda bulunan gaz hangisidir?",o:new Array("Oksijen","Karbondioksit","Azot","Hidrojen"),a:2},
+{c:"EDEBİYAT",q:"'Küçük Prens' kitabının yazarı kimdir?",o:new Array("Jules Verne","Antoine de Saint-Exupéry","Victor Hugo","Albert Camus"),a:1},
+{c:"TARİH",q:"Anadolu'da kurulan ilk Türk beyliklerinden biri hangisidir?",o:new Array("Saltuklular","Karamanoğulları","Candaroğulları","Osmanoğulları"),a:0},
+{c:"COĞRAFYA",q:"Dünyanın en yüksek zirvesi olan Everest Tepesi hangi sıradağlardadır?",o:new Array("Alp Dağları","And Dağları","Himalayalar","Kayalık Dağları"),a:2},
+{c:"BİLİM",q:"Penisilini keşfederek tıp tarihinde çığır açan bilim insanı kimdir?",o:new Array("Alexander Fleming","Edward Jenner","İbn-i Sina","Gregor Mendel"),a:0},
+{c:"SPOR",q:"Voleybolda bir takım sahaya kaç oyuncu ile çıkar?",o:new Array("5","6","7","8"),a:1},
+{c:"GENEL KÜLTÜR",q:"Türk kahvesinin yanında ikram edilen suyun geleneksel amacı nedir?",o:new Array("Kahveyi soğutmak","Ağız tadını temizleyip kahvenin tadını almak","Bardağı doldurmak","Sadece süs"),a:1},
+{c:"TARİH",q:"TBMM hangi tarihte açılmıştır?",o:new Array("19 Mayıs 1919","23 Nisan 1920","29 Ekim 1923","10 Kasım 1938"),a:1},
+{c:"COĞRAFYA",q:"Hem Avrupa hem Asya kıtasında toprağı bulunan ülke hangisidir?",o:new Array("Yunanistan","Bulgaristan","Türkiye","İtalya"),a:2},
+{c:"BİLİM",q:"Gökkuşağında kaç ana renk sayılır?",o:new Array("5","6","7","8"),a:2},
+{c:"KÜLTÜR & SANAT",q:"Geleneksel Türk gölge oyununun iki başkahramanı kimdir?",o:new Array("Kavuklu ve Pişekar","Karagöz ve Hacivat","Nasreddin Hoca ve İbiş","Meddah ve Keloğlan"),a:1},
+{c:"EDEBİYAT",q:"'İnce Memed' roman serisinin yazarı kimdir?",o:new Array("Orhan Kemal","Yaşar Kemal","Kemal Tahir","Sabahattin Ali"),a:1},
+{c:"TARİH",q:"Tarihte bilinen ilk yazılı antlaşma olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",o:new Array("Mısır ve Hitit","Roma ve Kartaca","Sümer ve Babil","Yunan ve Pers"),a:0},
+{c:"COĞRAFYA",q:"Kanada'nın başkenti neresidir?",o:new Array("Toronto","Vancouver","Montreal","Ottawa"),a:3},
+{c:"BİLİM",q:"Ses dalgaları aşağıdaki ortamlardan hangisinde yayılamaz?",o:new Array("Su","Demir","Hava","Uzay boşluğu"),a:3},
+{c:"GENEL KÜLTÜR",q:"Bir düzine kaç adetten oluşur?",o:new Array("10","12","20","24"),a:1},
+{c:"TARİH",q:"Büyük Taarruz hangi yılın Ağustos ayında gerçekleşmiştir?",o:new Array("1919","1920","1921","1922"),a:3},
+{c:"COĞRAFYA",q:"Türkiye'nin en uzun kara sınırı hangi komşu ülkeyledir?",o:new Array("Yunanistan","İran","Irak","Suriye"),a:3},
+{c:"BİLİM",q:"Dünya'nın uydusu olan Ay'a ilk ayak basan astronot kimdir?",o:new Array("Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Michael Collins"),a:1},
+{c:"KÜLTÜR & SANAT",q:"Sivas'ın Divriği ilçesindeki ünlü Ulu Camii ve Darüşşifası hangi listede yer alır?",o:new Array("UNESCO Dünya Mirası","Dünyanın Yeni 7 Harikası","Nobel Ödülleri","Avrupa Müze Ödülü"),a:0},
+{c:"SPOR",q:"Teniste '0' (sıfır) puan hangi terimle ifade edilir?",o:new Array("Ace","Deuce","Love","Set"),a:2},
+{c:"EDEBİYAT",q:"'Sefiller' romanının ünlü Fransız yazarı kimdir?",o:new Array("Victor Hugo","Alexandre Dumas","Honoré de Balzac","Gustave Flaubert"),a:0},
+{c:"TARİH",q:"İpek Yolu hangi kıtaları birbirine bağlayan tarihi ticaret ağıdır?",o:new Array("Avrupa ve Amerika","Asya ve Avrupa","Afrika ve Avustralya","Kuzey ve Güney Amerika"),a:1},
+{c:"COĞRAFYA",q:"Brezilya'nın resmi dili nedir?",o:new Array("İspanyolca","İngilizce","Portekizce","Fransızca"),a:2},
+{c:"BİLİM",q:"Elmas hangi elementin kristalize olmuş halidir?",o:new Array("Silisyum","Karbon","Kuvars","Magnezyum"),a:1},
+{c:"GENEL KÜLTÜR",q:"Anadolu Selçuklu sanatında sıkça görülen 8 köşeli yıldız motifi neyi simgeler?",o:new Array("Sadece 8 şehri","Sekiz cennet kapısı ve erdemi","Haftanın günlerini","Mevsimleri"),a:1}
+);
 
-var LADDER=[1000,2000,3000,5000,10000,20000,50000,100000,250000,1000000];
-var SAFE_STEPS=[1,5];
+var Q_EN=new Array(
+{c:"HISTORY",q:"In which year did the Battle of Manzikert take place?",o:new Array("1040","1071","1176","1453"),a:1},
+{c:"SCIENCE",q:"What is the largest planet in our Solar System?",o:new Array("Saturn","Jupiter","Neptune","Mars"),a:1},
+{c:"GEOGRAPHY",q:"What is the capital city of Japan?",o:new Array("Seoul","Beijing","Kyoto","Tokyo"),a:3},
+{c:"ART",q:"Who painted the famous 'Mona Lisa'?",o:new Array("Van Gogh","Picasso","Leonardo da Vinci","Michelangelo"),a:2},
+{c:"SCIENCE",q:"What is the chemical symbol for Gold?",o:new Array("Ag","Au","Fe","Pb"),a:1},
+{c:"GEOGRAPHY",q:"Which is the longest river in the world?",o:new Array("Amazon","Nile","Danube","Volga"),a:1},
+{c:"SPORTS",q:"How many rings are on the Olympic flag?",o:new Array("4","5","6","7"),a:1},
+{c:"SCIENCE",q:"At what temperature does water boil at sea level?",o:new Array("80°C","90°C","100°C","110°C"),a:2},
+{c:"GEOGRAPHY",q:"Which is the largest ocean on Earth?",o:new Array("Atlantic","Indian","Pacific","Arctic"),a:2},
+{c:"GENERAL",q:"How many squares are on a standard chessboard?",o:new Array("36","48","64","81"),a:2},
+{c:"SCIENCE",q:"Which gas makes up most of Earth's atmosphere?",o:new Array("Oxygen","Carbon Dioxide","Nitrogen","Hydrogen"),a:2},
+{c:"LITERATURE",q:"Who wrote 'The Little Prince'?",o:new Array("Jules Verne","Saint-Exupéry","Victor Hugo","Camus"),a:1},
+{c:"SCIENCE",q:"Who was the first human to walk on the Moon?",o:new Array("Yuri Gagarin","Neil Armstrong","Buzz Aldrin","John Glenn"),a:1},
+{c:"GEOGRAPHY",q:"What is the official language of Brazil?",o:new Array("Spanish","English","Portuguese","French"),a:2},
+{c:"SCIENCE",q:"Diamonds are made entirely of which element?",o:new Array("Silicon","Carbon","Quartz","Silver"),a:1}
+);
+
+var LADDER=new Array(1000,2000,3000,5000,10000,20000,50000,100000,250000,1000000);
+var SAFE_STEPS=new Array(1,5);
 
 var cfg={
 lang:localStorage.getItem('bk_lang')||'tr',
@@ -303,11 +287,11 @@ round:parseInt(localStorage.getItem('bk_round')||'0'),
 hist:JSON.parse(localStorage.getItem('bk_hist')||'{}')
 };
 
-var game={qList:[],idx:0,timer:null,left:25,locked:false,dbActive:false,used:{j50:0,jau:0,jdb:0}};
+var game={qList:new Array(),idx:0,timer:null,left:25,locked:false,dbActive:false,used:{j50:0,jau:0,jdb:0}};
 var actx=null;
 var fxCanvas=document.getElementById('fx-canvas');
 var fxCtx=fxCanvas.getContext('2d');
-var particles=[];
+var particles=new Array();
 var fxAnimId=null;
 var fwInterval=null;
 
@@ -315,7 +299,7 @@ function resizeFx(){fxCanvas.width=window.innerWidth;fxCanvas.height=window.inne
 window.addEventListener('resize',resizeFx);
 resizeFx();
 
-var FX_COLORS=['#f5c542','#fde047','#38bdf8','#f43f5e','#4ade80','#a855f7','#fb923c','#ffffff'];
+var FX_COLORS=new Array('#f5c542','#fde047','#38bdf8','#f43f5e','#4ade80','#a855f7','#fb923c','#ffffff');
 
 function launchConfetti(intensity){
 var count=(intensity===2)?140:65;
@@ -329,7 +313,7 @@ if(intensity===2){
 setTimeout(function(){
 for(var j=0;j<90;j++){
 var sideX=(j%2===0)?fxCanvas.width*0.2:fxCanvas.width*0.8;
-particles.push({type:'confetti',x:sideX,y:fxCanvas.height*0.45,vx:(j%2===0?1:-1)*(2+Math.random()*7),vy:-6-Math.random()*8,size:7+Math.random()*6,color:FX_COLORS[Math.floor(Math.random()*FX_COLORS.length)],rot:Math.random()*360,vrot:(Math.random()-0.5)*16,gravity:0.26,drag:0.97,alpha:1,decay:0.011});
+particles.push({type:'confetti',x:sideX,y:fxCanvas.height*0.45,vx:(j%2===0?1:-1)*(2+Math.random()*7),vy:-6-Math.random()*8,size:7+Math.random()*6,color:FX_COLORS.at(Math.floor(Math.random()*FX_COLORS.length)),rot:Math.random()*360,vrot:(Math.random()-0.5)*16,gravity:0.26,drag:0.97,alpha:1,decay:0.011});
 }
 startFxLoop();
 },320);
@@ -338,7 +322,7 @@ startFxLoop();
 }
 
 function spawnFireworkBurst(x,y){
-var baseColor=FX_COLORS[Math.floor(Math.random()*FX_COLORS.length)];
+var baseColor=FX_COLORS.at(Math.floor(Math.random()*FX_COLORS.length));
 beep(320+Math.random()*260,0.18,'triangle');
 for(var i=0;i<75;i++){
 var angle=(Math.PI*2/75)*i+(Math.random()-0.5)*0.15;
@@ -369,7 +353,7 @@ if(fxAnimId)return;
 function tick(){
 fxCtx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
 for(var i=particles.length-1;i>=0;i--){
-var p=particles[i];
+var p=particles.at(i);
 p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.alpha-=p.decay;
 if(p.alpha<=0){particles.splice(i,1);continue;}
 fxCtx.save();fxCtx.globalAlpha=Math.max(0,p.alpha);
@@ -411,7 +395,10 @@ o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur);
 function playFanfare(level){
 if(level===1){beep(523,0.12);setTimeout(function(){beep(659,0.12)},110);setTimeout(function(){beep(784,0.25)},220);}
 else if(level===2){beep(523,0.1);setTimeout(function(){beep(659,0.1)},100);setTimeout(function(){beep(784,0.1)},200);setTimeout(function(){beep(1046,0.35)},300);}
-else if(level===3){[[523,0],[659,120],[784,240],[1046,360],[784,500],[1046,660]].forEach(function(n){setTimeout(function(){beep(n[0],0.22,'triangle');},n[1]);});}
+else if(level===3){
+var notes=new Array(new Array(523,0),new Array(659,120),new Array(784,240),new Array(1046,360),new Array(784,500),new Array(1046,660));
+notes.forEach(function(n){setTimeout(function(){beep(n.at(0),0.22,'triangle');},n.at(1));});
+}
 }
 
 function buzz(ms){if(cfg.vib&&navigator.vibrate)navigator.vibrate(ms);}
@@ -457,11 +444,11 @@ function pickQuestions(){
 var pool=(cfg.lang==='tr')?Q_TR:Q_EN;
 var keyPrefix=(cfg.lang==='tr')?'tr_':'en_';
 cfg.round+=1;
-var available=[],fallback=[];
+var available=new Array(),fallback=new Array();
 for(var i=0;i<pool.length;i++){
 var lastRound=cfg.hist[keyPrefix+i];
-if(lastRound===undefined||(cfg.round-lastRound)>=6){available.push({idx:i,item:pool[i]});}
-else{fallback.push({idx:i,item:pool[i],age:cfg.round-lastRound});}
+if(lastRound===undefined||(cfg.round-lastRound)>=6){available.push({idx:i,item:pool.at(i)});}
+else{fallback.push({idx:i,item:pool.at(i),age:cfg.round-lastRound});}
 }
 available.sort(function(){return Math.random()-0.5});
 if(available.length<10){fallback.sort(function(a,b){return b.age-a.age});available=available.concat(fallback);}
@@ -479,230 +466,140 @@ go('g-scr');loadQ();
 }
 
 function loadQ(){
-  clearInterval(game.timer);
-  game.locked = false;
-  game.dbActive = false;
-  var q = game.qList[game.idx];
-  document.getElementById('st-ind').textContent = (game.idx+1) + '/10';
-  document.getElementById('pr-ind').textContent = fmt(LADDER[game.idx]);
-  document.getElementById('qc').textContent = q.c;
-  document.getElementById('qt').textContent = q.q;
-  var box = document.getElementById('op-box');
-  box.innerHTML = '';
-  var letters = ['A','B','C','D'];
-  q.o.forEach(function(optText, i){
-    var b = document.createElement('button');
-    b.className = 'opt';
-    b.id = 'opt-' + i;
-    b.innerHTML = '<b>' + letters[i] + ':</b> <span>' + optText + '</span>';
-    b.onclick = function(){ checkAns(i); };
-    box.appendChild(b);
-  });
-  game.left = cfg.time;
-  var tm = document.getElementById('tm');
-  tm.textContent = game.left;
-  tm.classList.remove('danger');
-  game.timer = setInterval(function(){
-    game.left--;
-    tm.textContent = game.left;
-    if(game.left <= 5){ tm.classList.add('danger'); beep(880, 0.06); }
-    if(game.left <= 0){ clearInterval(game.timer); endGame('time'); }
-  }, 1000);
+clearInterval(game.timer);game.locked=false;game.dbActive=false;
+var q=game.qList.at(game.idx);
+document.getElementById('st-ind').textContent=(game.idx+1)+'/10';
+document.getElementById('pr-ind').textContent=fmt(LADDER.at(game.idx));
+document.getElementById('qc').textContent=q.c;document.getElementById('qt').textContent=q.q;
+var box=document.getElementById('op-box');box.innerHTML='';
+var letters=new Array('A','B','C','D');
+q.o.forEach(function(optText,i){
+var b=document.createElement('button');b.className='opt';b.id='opt-'+i;
+var bold=document.createElement('b');bold.textContent=letters.at(i)+':';
+var sp=document.createElement('span');sp.textContent=optText;
+b.appendChild(bold);b.appendChild(sp);
+b.onclick=function(){checkAns(i);};box.appendChild(b);
+});
+game.left=cfg.time;var tm=document.getElementById('tm');tm.textContent=game.left;tm.classList.remove('danger');
+game.timer=setInterval(function(){
+game.left--;tm.textContent=game.left;
+if(game.left<=5){tm.classList.add('danger');beep(880,0.06);}
+if(game.left<=0){clearInterval(game.timer);endGame('time');}
+},1000);
 }
 
 function checkAns(choice){
-  if(game.locked) return;
-  var u = UI[cfg.lang]||UI.tr;
-  var q = game.qList[game.idx];
-  var btn = document.getElementById('opt-' + choice);
-  if(choice === q.a){
-    game.locked = true;
-    clearInterval(game.timer);
-    btn.classList.add('ok');
-    buzz(45);
-    var solvedCount = game.idx + 1;
-    var delay = 950;
-    if(solvedCount === 3){
-      launchConfetti(1);
-      playFanfare(1);
-      showToast(u.c3t, u.c3d);
-      delay = 1650;
-    } else if(solvedCount === 6){
-      launchConfetti(2);
-      playFanfare(2);
-      showToast(u.c6t, u.c6d);
-      delay = 1850;
-    } else if(solvedCount === 10){
-      playFanfare(3);
-      buzz(180);
-      delay = 1100;
-    } else {
-      beep(660, 0.12);
-      setTimeout(function(){beep(880, 0.2)}, 120);
-    }
-    setTimeout(function(){
-      if(game.idx === 9){ endGame('win'); }
-      else { game.idx++; loadQ(); }
-    }, delay);
-  } else {
-    btn.classList.add('no');
-    beep(200, 0.25, 'sawtooth');
-    buzz(120);
-    if(game.dbActive){
-      game.dbActive = false;
-      btn.classList.add('hide');
-      return;
-    }
-    game.locked = true;
-    clearInterval(game.timer);
-    document.getElementById('opt-' + q.a).classList.add('ok');
-    setTimeout(function(){ endGame('wrong'); }, 1200);
-  }
+if(game.locked)return;
+var u=UI[cfg.lang]||UI.tr,q=game.qList.at(game.idx),btn=document.getElementById('opt-'+choice);
+if(choice===q.a){
+game.locked=true;clearInterval(game.timer);btn.classList.add('ok');buzz(45);
+var solvedCount=game.idx+1,delay=950;
+if(solvedCount===3){launchConfetti(1);playFanfare(1);showToast(u.c3t,u.c3d);delay=1650;}
+else if(solvedCount===6){launchConfetti(2);playFanfare(2);showToast(u.c6t,u.c6d);delay=1850;}
+else if(solvedCount===10){playFanfare(3);buzz(180);delay=1100;}
+else{beep(660,0.12);setTimeout(function(){beep(880,0.2)},120);}
+setTimeout(function(){if(game.idx===9){endGame('win');}else{game.idx++;loadQ();}},delay);
+}else{
+btn.classList.add('no');beep(200,0.25,'sawtooth');buzz(120);
+if(game.dbActive){game.dbActive=false;btn.classList.add('hide');return;}
+game.locked=true;clearInterval(game.timer);document.getElementById('opt-'+q.a).classList.add('ok');
+setTimeout(function(){endGame('wrong');},1200);
+}
 }
 
- use50(){
-  if(game.used.j50 || game.locked) return;
-  game.used.j50 = 1;
-  document.getElementById('j50').disabled = true;
-  beep(600, 0.1);
-  var q = game.qList[game.idx];
-  var wrongs = [0,1,2,3].filter(function(i){return i!==q.a});
-  wrongs.sort(function(){return Math.random()-0.5});
-  document.getElementById('opt-' + wrongs[0]).classList.add('hide');
-  document.getElementById('opt-' + wrongs[1]).classList.add('hide');
+function use50(){
+if(game.used.j50||game.locked)return;game.used.j50=1;document.getElementById('j50').disabled=true;beep(600,0.1);
+var q=game.qList.at(game.idx),wrongs=new Array(0,1,2,3).filter(function(i){return i!==q.a});
+wrongs.sort(function(){return Math.random()-0.5});
+document.getElementById('opt-'+wrongs.at(0)).classList.add('hide');
+document.getElementById('opt-'+wrongs.at(1)).classList.add('hide');
 }
 
 function useAu(){
-  if(game.used.jau || game.locked) return;
-  game.used.jau = 1;
-  document.getElementById('jau').disabled = true;
-  beep(600, 0.1);
-  var u = UI[cfg.lang]||UI.tr;
-  var q = game.qList[game.idx];
-  var pcts =;
-  var rem = 100;
-  pcts[q.a] = 52 + Math.floor(Math.random()*24);
-  rem -= pcts[q.a];
-  for(var i=0;i<4;i++){
-    if(i!==q.a){
-      var v = (i===3 || (q.a===3 && i===2)) ? rem : Math.floor(Math.random()*rem);
-      pcts[i] = v; rem -= v;
-    }
-  }
-  var letters=['A','B','C','D'];
-  var html='<div class="bars">';
-  for(var j=0;j<4;j++){
-    html+='<div class="bcol"><span style="font-size:12px;margin-bottom:4px">%'+pcts[j]+'</span><div class="bfill" style="height:'+Math.max(8,pcts[j])+'px"></div><b style="color:#f5c542;margin-top:4px">'+letters[j]+'</b></div>';
-  }
-  html+='</div>';
-  openMdl(u.a, html);
+if(game.used.jau||game.locked)return;game.used.jau=1;document.getElementById('jau').disabled=true;beep(600,0.1);
+var u=UI[cfg.lang]||UI.tr,q=game.qList.at(game.idx),pcts=new Array(0,0,0,0),rem=100;
+pcts[q.a]=52+Math.floor(Math.random()*24);rem-=pcts.at(q.a);
+for(var i=0;i<4;i++){if(i!==q.a){var v=(i===3||(q.a===3&&i===2))?rem:Math.floor(Math.random()*rem);pcts[i]=v;rem-=v;}}
+var letters=new Array('A','B','C','D');
+var wrap=document.createElement('div');wrap.className='bars';
+for(var j=0;j<4;j++){
+var col=document.createElement('div');col.className='bcol';
+var t1=document.createElement('span');t1.style.fontSize='12px';t1.style.marginBottom='4px';t1.textContent='%'+pcts.at(j);
+var fill=document.createElement('div');fill.className='bfill';fill.style.height=Math.max(8,pcts.at(j))+'px';
+var t2=document.createElement('b');t2.style.color='#f5c542';t2.style.marginTop='4px';t2.textContent=letters.at(j);
+col.appendChild(t1);col.appendChild(fill);col.appendChild(t2);wrap.appendChild(col);
+}
+openMdlNode(u.a,wrap);
 }
 
 function useDb(){
-  if(game.used.jdb || game.locked) return;
-  game.used.jdb = 1;
-  game.dbActive = true;
-  document.getElementById('jdb').disabled = true;
-  beep(600, 0.1);
-  var u = UI[cfg.lang]||UI.tr;
-  openMdl(u.d, '<p style="color:#cbd5e1;font-size:14px">'+u.dm+'</p>');
+if(game.used.jdb||game.locked)return;game.used.jdb=1;game.dbActive=true;document.getElementById('jdb').disabled=true;beep(600,0.1);
+var u=UI[cfg.lang]||UI.tr;
+var p=document.createElement('p');p.style.color='#cbd5e1';p.style.fontSize='14px';p.textContent=u.dm;
+openMdlNode(u.d,p);
 }
 
-function quit(){
-  if(game.locked) return;
-  clearInterval(game.timer);
-  endGame('quit');
-}
+function quit(){if(game.locked)return;clearInterval(game.timer);endGame('quit');}
 
 function endGame(reason){
-  var u = UI[cfg.lang]||UI.tr;
-  var prize = 0;
-  var title = u.ov;
-  var desc = '';
-  var champBox = document.getElementById('champ-box');
-  champBox.classList.remove('show');
-  if(reason === 'win'){
-    prize = LADDER[9];
-    title = u.w;
-    champBox.textContent = u.c10;
-    champBox.classList.add('show');
-    startGrandFireworks();
-  } else if(reason === 'quit'){
-    prize = (game.idx > 0) ? LADDER[game.idx - 1] : 0;
-    title = u.wd;
-  } else {
-    if(game.idx > 5) prize = LADDER[5];
-    else if(game.idx > 1) prize = LADDER[1];
-    else prize = 0;
-    var q = game.qList[game.idx];
-    desc = (reason==='time' ? u.tl + ' ' : '') + u.al + ' ' + q.o[q.a];
-  }
-  cfg.tot += prize;
-  if(prize > cfg.hi) cfg.hi = prize;
-  saveCfg();
-  document.getElementById('r-tit').textContent = title;
-  document.getElementById('r-dsc').textContent = desc;
-  document.getElementById('e-pr').textContent = fmt(prize);
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
-  document.getElementById('r-scr').classList.add('active');
+var u=UI[cfg.lang]||UI.tr,prize=0,title=u.ov,desc='',champBox=document.getElementById('champ-box');
+champBox.classList.remove('show');
+if(reason==='win'){prize=LADDER.at(9);title=u.w;champBox.textContent=u.c10;champBox.classList.add('show');startGrandFireworks();}
+else if(reason==='quit'){prize=(game.idx>0)?LADDER.at(game.idx-1):0;title=u.wd;}
+else{
+if(game.idx>5)prize=LADDER.at(5);else if(game.idx>1)prize=LADDER.at(1);else prize=0;
+var q=game.qList.at(game.idx);desc=(reason==='time'?u.tl+' ':'')+u.al+' '+q.o.at(q.a);
+}
+cfg.tot+=prize;if(prize>cfg.hi)cfg.hi=prize;saveCfg();
+document.getElementById('r-tit').textContent=title;document.getElementById('r-dsc').textContent=desc;document.getElementById('e-pr').textContent=fmt(prize);
+document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+document.getElementById('r-scr').classList.add('active');
 }
 
 function showLadder(){
-  var u = UI[cfg.lang]||UI.tr;
-  var html = '<div style="text-align:left;max-height:260px;overflow-y:auto">';
-  for(var i=9; i>=0; i--){
-    var isSafe = SAFE_STEPS.indexOf(i) !== -1;
-    html += '<div class="lad-item'+(isSafe?' safe':'')+'"><span>'+(i+1)+'. '+u.ql+(isSafe?' 🛡️':'')+'</span><span>'+fmt(LADDER[i])+'</span></div>';
-  }
-  html += '</div>';
-  openMdl(u.l, html);
+var u=UI[cfg.lang]||UI.tr;
+var box=document.createElement('div');box.style.textAlign='left';box.style.maxHeight='260px';box.style.overflowY='auto';
+for(var i=9;i>=0;i--){
+var isSafe=SAFE_STEPS.indexOf(i)!==-1;
+var row=document.createElement('div');row.className='lad-item'+(isSafe?' safe':'');
+var s1=document.createElement('span');s1.textContent=(i+1)+'. '+u.ql+(isSafe?' 🛡️':'');
+var s2=document.createElement('span');s2.textContent=fmt(LADDER.at(i));
+row.appendChild(s1);row.appendChild(s2);box.appendChild(row);
+}
+openMdlNode(u.l,box);
 }
 
 function showSettings(){
-  var u = UI[cfg.lang]||UI.tr;
-  var html = ''
-    + '<div class="set-row"><span>'+u.snd+'</span><div class="seg-btns">'
-    + '<button class="seg-btn'+(cfg.snd?' act':'')+'" onclick="setOpt(\'snd\',true)">'+u.on+'</button>'
-    + '<button class="seg-btn'+(!cfg.snd?' act':'')+'" onclick="setOpt(\'snd\',false)">'+u.off+'</button>'
-    + '</div></div>'
-    + '<div class="set-row"><span>'+u.vib+'</span><div class="seg-btns">'
-    + '<button class="seg-btn'+(cfg.vib?' act':'')+'" onclick="setOpt(\'vib\',true)">'+u.on+'</button>'
-    + '<button class="seg-btn'+(!cfg.vib?' act':'')+'" onclick="setOpt(\'vib\',false)">'+u.off+'</button>'
-    + '</div></div>'
-    + '<div class="set-row"><span>'+u.dur+'</span><div class="seg-btns">'
-    + '<button class="seg-btn'+(cfg.time===15?' act':'')+'" onclick="setOpt(\'time\',15)">15s</button>'
-    + '<button class="seg-btn'+(cfg.time===25?' act':'')+'" onclick="setOpt(\'time\',25)">25s</button>'
-    + '<button class="seg-btn'+(cfg.time===40?' act':'')+'" onclick="setOpt(\'time\',40)">40s</button>'
-    + '</div></div>'
-    + '<div style="margin-top:12px">'
-    + '<button class="btn-out" style="margin-bottom:0;border-color:#dc2626;color:#fca5a5" onclick="resetHist()">'+u.rst+'</button>'
-    + '</div>';
-  openMdl(u.st, html);
+var u=UI[cfg.lang]||UI.tr;
+var box=document.createElement('div');
+function addRow(lbl,btns){
+var r=document.createElement('div');r.className='set-row';
+var sp=document.createElement('span');sp.textContent=lbl;
+var g=document.createElement('div');g.className='seg-btns';
+btns.forEach(function(it){
+var b=document.createElement('button');b.className='seg-btn'+(it.act?' act':'');
+b.textContent=it.t;b.onclick=it.fn;g.appendChild(b);
+});
+r.appendChild(sp);r.appendChild(g);box.appendChild(r);
+}
+addRow(u.snd,new Array({t:u.on,act:cfg.snd,fn:function(){setOpt('snd',true)}},{t:u.off,act:!cfg.snd,fn:function(){setOpt('snd',false)}}));
+addRow(u.vib,new Array({t:u.on,act:cfg.vib,fn:function(){setOpt('vib',true)}},{t:u.off,act:!cfg.vib,fn:function(){setOpt('vib',false)}}));
+addRow(u.dur,new Array({t:'15s',act:cfg.time===15,fn:function(){setOpt('time',15)}},{t:'25s',act:cfg.time===25,fn:function(){setOpt('time',25)}},{t:'40s',act:cfg.time===40,fn:function(){setOpt('time',40)}}));
+var rb=document.createElement('button');rb.className='btn-out';rb.style.marginTop='12px';rb.style.marginBottom='0';rb.style.borderColor='#dc2626';rb.style.color='#fca5a5';
+rb.textContent=u.rst;rb.onclick=resetHist;box.appendChild(rb);
+openMdlNode(u.st,box);
 }
 
-function setOpt(k, v){
-  cfg[k] = v;
-  saveCfg();
-  beep(500, 0.08);
-  showSettings();
+function setOpt(k,v){cfg[k]=v;saveCfg();beep(500,0.08);showSettings();}
+function resetHist(){cfg.hist={};cfg.round=0;saveCfg();beep(300,0.15);closeMdl();}
+function openMdlNode(tit,node){
+document.getElementById('m-tit').textContent=tit;
+var b=document.getElementById('m-body');b.innerHTML='';b.appendChild(node);
+document.getElementById('mdl').classList.add('show');
 }
-
-function resetHist(){
-  cfg.hist = {};
-  cfg.round = 0;
-  saveCfg();
-  beep(300, 0.15);
-  closeMdl();
-}
-
-function openMdl(tit, html){
-  document.getElementById('m-tit').textContent = tit;
-  document.getElementById('m-body').innerHTML = html;
-  document.getElementById('mdl').classList.add('show');
-}
-function closeMdl(){ document.getElementById('mdl').classList.remove('show'); }
+function closeMdl(){document.getElementById('mdl').classList.remove('show');}
 
 applyUI();
-</script>
-</body>
-</html>
+< /script >
+< /body >
+< /html >
