@@ -3,148 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BilgiKazan - NAHRE42 STUDIO</title>
+<title>BilgiKazan Global</title>
 <style>
-  :root {
-    --bg-dark: #070b19;
-    --bg-card: #101830;
-    --gold: #f5c542;
-    --gold-light: #ffe082;
-    --green: #16a34a;
-    --red: #dc2626;
-    --text-main: #f8fafc;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
-  body { background: radial-gradient(circle at top, #131f42 0%, var(--bg-dark) 85%); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
-  .screen { display: none; flex-direction: column; flex: 1; padding: 18px; max-width: 520px; width: 100%; margin: 0 auto; }
-  .screen.active { display: flex; }
-  .menu-header { text-align: center; margin-top: 24px; margin-bottom: 24px; }
-  .studio-badge { font-size: 13px; letter-spacing: 4px; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
-  .logo-title { font-size: 38px; font-weight: 900; color: var(--gold); text-shadow: 0 4px 16px rgba(245, 197, 66, 0.35); }
-  .stats-box { background: rgba(16, 24, 48, 0.9); border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 16px; padding: 16px; display: flex; justify-content: space-around; margin-bottom: 24px; }
-  .stat-item { text-align: center; }
-  .stat-item span { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
-  .stat-item strong { font-size: 20px; color: var(--gold); }
-  .btn-gold { background: linear-gradient(135deg, #f5c542 0%, #d99b16 100%); color: #090d16; border: none; border-radius: 14px; padding: 18px; font-size: 19px; font-weight: 800; cursor: pointer; width: 100%; margin-bottom: 12px; }
-  .btn-outline { background: rgba(255,255,255,0.06); color: var(--gold-light); border: 1px solid rgba(245,197,66,0.45); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; margin-bottom: 10px; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .pill { background: var(--bg-card); border: 1px solid rgba(245,197,66,0.4); padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: 700; color: var(--gold); }
-  .timer-circle { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; background: var(--bg-card); }
-  .timer-circle.danger { border-color: var(--red); color: #fca5a5; }
-  .jokers-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .joker-btn { background: #162244; border: 1px solid var(--gold); color: var(--gold-light); border-radius: 10px; padding: 10px 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .joker-btn:disabled { opacity: 0.35; border-color: #475569; color: #94a3b8; }
-  .question-card { background: #111b36; border: 2px solid var(--gold); border-radius: 18px; padding: 22px 16px; text-align: center; min-height: 130px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 18px; }
-  .category-tag { font-size: 11px; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
-  .question-text { font-size: 18px; line-height: 1.45; font-weight: 600; }
-  .options-grid { display: flex; flex-direction: column; gap: 11px; }
-  .option-btn { background: var(--bg-card); border: 1.5px solid rgba(245, 197, 66, 0.55); border-radius: 14px; padding: 15px 16px; color: #fff; font-size: 16px; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-  .option-btn span.letter { color: var(--gold); font-weight: 800; min-width: 22px; }
-  .option-btn.correct { background: var(--green); border-color: #86efac; }
-  .option-btn.wrong { background: var(--red); border-color: #fca5a5; }
-  .option-btn.eliminated { opacity: 0.2; pointer-events: none; }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(3, 6, 15, 0.9); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 500; }
-  .modal-overlay.show { display: flex; }
-  .modal-box { background: #101830; border: 2px solid var(--gold); border-radius: 18px; padding: 20px; width: 100%; max-width: 380px; text-align: center; }
-  .ladder-list { display: flex; flex-direction: column-reverse; gap: 5px; margin: 12px 0; }
-  .ladder-step { padding: 7px 12px; border-radius: 8px; background: rgba(255,255,255,0.05); display: flex; justify-content: space-between; font-size: 13px; }
-  .ladder-step.safe { color: var(--gold); font-weight: 700; }
-  .audience-bars { display: flex; justify-content: space-around; align-items: flex-end; height: 110px; margin: 16px 0; gap: 10px; }
-  .bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
-  .bar-fill { width: 100%; background: var(--gold); border-radius: 6px 6px 0 0; }
-  .footer-sign { text-align: center; font-size: 11px; color: #64748b; margin-top: auto; padding-top: 14px; }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+  body{background:radial-gradient(circle at top,#14224a 0%,#060914 90%);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column}
+  .screen{display:none;flex-direction:column;flex:1;padding:16px;max-width:500px;width:100%;margin:0 auto}
+  .screen.active{display:flex}
+  .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+  .lbtn{background:#101830;border:1px solid rgba(245,197,66,.4);color:#cbd5e1;padding:6px 9px;border-radius:8px;font-size:12px;font-weight:700}
+  .lbtn.act{background:#f5c542;color:#090d16}
+  .header{text-align:center;margin:18px 0}
+  .studio{font-size:11px;letter-spacing:4px;color:#f5c542;font-weight:700}
+  .title{font-size:34px;font-weight:900;color:#f5c542;margin-top:4px}
+  .stats{background:#101830;border:1px solid #f5c542;border-radius:14px;padding:14px;display:flex;justify-content:space-around;margin-bottom:18px;text-align:center}
+  .stats span{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
+  .stats strong{font-size:19px;color:#f5c542}
+  .btn-gold{background:#f5c542;color:#090d16;border:none;border-radius:12px;padding:16px;font-size:18px;font-weight:800;width:100%;margin-bottom:10px}
+  .btn-out{background:#101830;color:#ffe082;border:1px solid #f5c542;border-radius:12px;padding:12px;font-size:14px;font-weight:600;width:100%;margin-bottom:10px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .pill{background:#101830;border:1px solid #f5c542;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:700;color:#f5c542}
+  .timer{width:44px;height:44px;border-radius:50%;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .timer.danger{border-color:#dc2626;color:#fca5a5}
+  .jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .joker{background:#162244;border:1px solid #f5c542;color:#ffe082;border-radius:10px;padding:10px 4px;font-size:12px;font-weight:700}
+  .joker:disabled{opacity:.3}
+  .qcard{background:#111b36;border:2px solid #f5c542;border-radius:16px;padding:20px 14px;text-align:center;min-height:125px;display:flex;flex-direction:column;justify-content:center;margin-bottom:16px}
+  .qcat{font-size:11px;letter-spacing:1.5px;color:#f5c542;margin-bottom:6px;font-weight:700}
+  .qtxt{font-size:17px;font-weight:600;line-height:1.45}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{background:#101830;border:1.5px solid #f5c542;border-radius:12px;padding:14px;color:#fff;font-size:15px;font-weight:600;text-align:start;display:flex;gap:10px}
+  .opt b{color:#f5c542}
+  .opt.ok{background:#16a34a}
+  .opt.no{background:#dc2626}
+  .opt.hide{opacity:.2;pointer-events:none}
+  .modal{position:fixed;inset:0;background:rgba(3,6,15,.9);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+  .modal.show{display:flex}
+  .mbox{background:#101830;border:2px solid #f5c542;border-radius:16px;padding:18px;width:100%;max-width:360px;text-align:center}
+  .bars{display:flex;justify-content:space-around;align-items:flex-end;height:110px;margin:14px 0;gap:10px}
+  .bcol{flex:1;display:flex;flex-direction:column;align-items:center}
+  .bfill{width:100%;background:#f5c542;border-radius:5px 5px 0 0}
 </style>
 </head>
 <body>
-<div id="menu-screen" class="screen active">
-  <div class="menu-header">
-    <div class="studio-badge">NAHRE42 STUDIO</div>
-    <div class="logo-title">BilgiKazan</div>
-    <p style="color:#cbd5e1; font-size:14px; margin-top:6px;">Bilgini Test Et, Büyük Ödüle Ulaş!</p>
-  </div>
-  <div class="stats-box">
-    <div class="stat-item"><span>TOPLAM KAZANÇ</span><strong id="total-score">0 ₺</strong></div>
-    <div class="stat-item"><span>EN YÜKSEK SKOR</span><strong id="high-score">0 ₺</strong></div>
-  </div>
-  <button class="btn-gold" onclick="startGame()">▶ YARIŞMAYA BAŞLA</button>
-  <button class="btn-outline" onclick="toggleSound()" id="sound-btn">🔊 Ses Efektleri: AÇIK</button>
-  <button class="btn-outline" onclick="openLadderModal()">🏆 Ödül Merdiveni</button>
-  <div class="footer-sign">NAHRE42 STUDIO • v1.7</div>
+<div id="m-scr" class="screen active">
+  <div class="langs" id="lang-bar"></div>
+  <div class="header"><div class="studio">NAHRE42 STUDIO</div><div class="title">BilgiKazan</div><p id="ui-sub" style="font-size:13px;color:#cbd5e1;margin-top:4px"></p></div>
+  <div class="stats"><div><span id="ui-tot-lbl"></span><strong id="t-sc">0</strong></div><div><span id="ui-hi-lbl"></span><strong id="h-sc">0</strong></div></div>
+  <button class="btn-gold" id="ui-play" onclick="start()"></button>
+  <button class="btn-out" id="snd-b" onclick="toggleSnd()"></button>
+  <button class="btn-out" id="ui-lad" onclick="showLadder()"></button>
+  <div style="margin-top:auto;text-align:center;font-size:11px;color:#64748b">NAHRE42 STUDIO • v5.2 GLOBAL</div>
 </div>
-
-<div id="game-screen" class="screen">
-  <div class="top-bar">
-    <div class="pill" id="step-indicator">Soru 1 / 10</div>
-    <div class="timer-circle" id="timer-display">20</div>
-    <div class="pill" id="prize-indicator">1.000 ₺</div>
-  </div>
-  <div class="jokers-bar">
-    <button class="joker-btn" id="joker-50" onclick="useFiftyFifty()">🌓 %50 Yarı Yarıya</button>
-    <button class="joker-btn" id="joker-audience" onclick="useAudience()">📊 Seyirciye Sor</button>
-    <button class="joker-btn" id="joker-double" onclick="useDoubleAnswer()">🛡️ Çift Cevap</button>
-  </div>
-  <div class="question-card">
-    <div class="category-tag" id="q-category">GENEL KÜLTÜR</div>
-    <div class="question-text" id="q-text">Soru yükleniyor...</div>
-  </div>
-  <div class="options-grid" id="options-container"></div>
-  <div style="margin-top:16px; text-align:center;">
-    <button class="btn-outline" style="padding:10px; font-size:13px;" onclick="withdrawGame()">💰 Ödülü Al ve Çekil</button>
-  </div>
+<div id="g-scr" class="screen">
+  <div class="top"><div class="pill" id="st-ind">1/10</div><div class="timer" id="tm">25</div><div class="pill" id="pr-ind">1.000</div></div>
+  <div class="jokers"><button class="joker" id="j50" onclick="use50()">🌓 50:50</button><button class="joker" id="jau" onclick="useAu()"></button><button class="joker" id="jdb" onclick="useDb()"></button></div>
+  <div class="qcard"><div class="qcat" id="qc"></div><div class="qtxt" id="qt"></div></div>
+  <div class="opts" id="op-box"></div>
+  <button class="btn-out" style="margin-top:14px" id="ui-quit" onclick="quit()"></button>
 </div>
-
-<div id="result-screen" class="screen">
-  <div class="menu-header" style="margin-top:40px;">
-    <div class="studio-badge">YARIŞMA TAMAMLANDI</div>
-    <div class="logo-title" id="result-title">Tebrikler!</div>
-    <p id="result-desc" style="color:#cbd5e1; margin-top:10px; font-size:16px;"></p>
-  </div>
-  <div class="stats-box" style="flex-direction:column; align-items:center; gap:6px;">
-    <span style="font-size:13px; color:#94a3b8;">KAZANILAN ÖDÜL</span>
-    <strong id="earned-prize" style="font-size:34px; color:var(--gold);">0 ₺</strong>
-  </div>
-  <button class="btn-gold" onclick="startGame()">🔄 TEKRAR OYNA</button>
-  <button class="btn-outline" onclick="showScreen('menu-screen')">🏠 Ana Menüye Dön</button>
+<div id="r-scr" class="screen">
+  <div class="header" style="margin-top:36px"><div class="studio" id="ui-res-top"></div><div class="title" id="r-tit"></div><p id="r-dsc" style="margin-top:10px;color:#cbd5e1;font-size:15px"></p></div>
+  <div class="stats"><div><span id="ui-earn-lbl"></span><strong id="e-pr" style="font-size:30px">0</strong></div></div>
+  <button class="btn-gold" id="ui-again" onclick="start()"></button>
+  <button class="btn-out" id="ui-home" onclick="go('m-scr')"></button>
 </div>
-
-<div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <h3 id="modal-title" style="color:var(--gold); margin-bottom:10px;">Bilgi</h3>
-    <div id="modal-body"></div>
-    <button class="btn-gold" style="margin-top:14px; padding:12px; font-size:15px;" onclick="closeModal()">Tamam</button>
-  </div>
+<div id="mdl" class="modal" onclick="closeMdl()">
+  <div class="mbox" onclick="event.stopPropagation()"><h3 id="m-tit" style="color:#f5c542;margin-bottom:8px"></h3><div id="m-body"></div><button class="btn-gold" style="margin-top:12px;padding:11px" id="ui-ok" onclick="closeMdl()"></button></div>
 </div>
-
 <script>
-var soundEnabled = true;
-var audioCtx = null;
-function playTone(freq, type, duration, delay) {
-  if (!soundEnabled) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    var osc = audioCtx.createOscillator();
-    var gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + (delay || 0));
-    gain.gain.setValueAtTime(0.12, audioCtx.currentTime + (delay || 0));
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (delay || 0) + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(audioCtx.currentTime + (delay || 0));
-    osc.stop(audioCtx.currentTime + (delay || 0) + duration);
-  } catch (e) {}
-}
-function sfxClick() { playTone(520, 'sine', 0.08, 0); }
-function sfxCorrect() { playTone(523, 'triangle', 0.15, 0); playTone(659, 'triangle', 0.15, 0.12); playTone(784, 'triangle', 0.3, 0.24); }
-function sfxWrong() { playTone(220, 'sawtooth', 0.25, 0); playTone(165, 'sawtooth', 0.4, 0.2); }
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-  document.getElementById('sound-btn').innerText = soundEnabled ? '🔊 Ses Efektleri: AÇIK' : '🔇 Ses Efektleri: KAPALI';
-  if (soundEnabled) sfxClick();
-}
-var PRIZES = new Array(1000, 2000, 5000, 10000, 20000, 50000, 100000, 250000, 500000, 1000000);
-var SAFE_STEPS = new Array(2, 6);
-var QUESTION_POOL = new Array(
-  { cat: "COĞRAFYA", q: "Türkiye'nin yüzölçümü bakımından en büyük ili hangisidir?", a: new Array("Ankara", "Konya", "Sivas", "Erzurum"), c: 1 },
-  { cat: "TARİH", q: "İstanbul hangi yılda fethedilmiştir?", a: new Array("1071", "1299", "1453", "1517"), c: 2 },
+var UI={
+tr:{f:"🇹🇷 TR",c:"₺",s:"Küresel Bilgi Yarışması",t:"TOPLAM KAZANÇ",h:"REKOR",p:"▶ YARIŞMAYA BAŞLA",s1:"🔊 Ses: AÇIK",s0:"🔇 Ses: KAPALI",l:"🏆 Ödül Merdiveni",a:"📊 Seyirci",d:"🛡️ Çift Cevap",q:"💰 Ödülü Al ve Çekil",rt:"YARIŞMA SONUCU",e:"KAZANILAN ÖDÜL",ag:"🔄 TEKRAR OYNA",hm:"🏠 Ana Menü",o:"Tamam",w:"ŞAMPİYON!",ov:"Oyun Bitti",wd:"Çekildin",ql:"Soru",al:"Doğru cevap:",tl:"Süre doldu!",dm:"İlk cevabın yanlışsa ikinci bir hakkın var."},
+en:{f:"🇬🇧 EN",c:"€",s:"Global Trivia Challenge",t:"TOTAL WINNINGS",h:"HIGH SCORE",p:"▶ START QUIZ",s1:"🔊 Sound: ON",s0:"🔇 Sound: OFF",l:"🏆 Prize Ladder",a:"📊 Audience",d:"🛡️ Double Dip",q:"💰 Walk Away",rt:"RESULT",e:"PRIZE WON",ag:"🔄 PLAY AGAIN",hm:"🏠 Main Menu",o:"OK",w:"CHAMPION!",ov:"Game Over",wd:"Walked Away",ql:"Question",al:"Correct answer:",tl:"Time is up!",dm:"Second chance if your first choice is wrong."},
+de:{f:"🇩🇪 DE",c:"€",s:"Globales Wissensquiz",t:"GESAMTGEWINN",h:"REKORD",p:"▶ QUIZ STARTEN",s1:"🔊 Ton: AN",s0:"🔇 Ton: AUS",l:"🏆 Gewinnleiter",a:"📊 Publikum",d:"🛡️ 2x Chance",q:"💰 Gewinn nehmen",rt:"ERGEBNIS",e:"GEWINN",ag:"🔄 NOCHMAL",hm:"🏠 Hauptmenü",o:"OK",w:"CHAMPION!",ov:"Spiel vorbei",wd:"Ausgestiegen",ql:"Frage",al:"Richtige Antwort:",tl:"Zeit abgelaufen!",dm:"Zweite Chance bei falscher erster Wahl."},
+fr:{f:"🇫🇷 FR",c:"€",s:"Quiz Mondial",t:"GAINS TOTAUX",h:"RECORD",p:"▶ JOUER",s1:"🔊 Son : OUI",s0:"🔇 Son : NON",l:"🏆 Échelle des gains",a:"📊 Public",d:"🛡️ 2x Chance",q:"💰 Encaisser",rt:"RÉSULTAT",e:"GAIN",ag:"🔄 REJOUER",hm:"🏠 Accueil",o:"OK",w:"CHAMPION !",ov:"Terminé",wd:"Abandon",ql:"Question",al:"Bonne réponse :",tl:"Temps écoulé !",dm:"Seconde chance si le premier choix est faux."},
+es:{f:"🇪🇸 ES",c:"€",s:"Concurso Global",t:"GANANCIAS",h:"RÉCORD",p:"▶ EMPEZAR",s1:"🔊 Sonido: SÍ",s0:"🔇 Sonido: NO",l:"🏆 Premios",a:"📊 Público",d:"🛡️ Doble Oport.",q:"💰 Retirarse",rt:"RESULTADO",e:"PREMIO",ag:"🔄 JUGAR DE NUEVO",hm:"🏠 Inicio",o:"OK",w:"¡CAMPEÓN!",ov:"Fin del juego",wd:"Retirado",ql:"Pregunta",al:"Correcta:",tl:"¡Tiempo agotado!",dm:"Segunda oportunidad si fallas la primera."},
+ar:{f:"🇸🇦 AR",c:"$",rtl:1,s:"مسابقة المعلومات العالمية",t:"إجمالي الأرباح",h:"أعلى نتيجة",p:"▶ ابدأ المسابقة",s1:"🔊 الصوت: مفعل",s0:"🔇 الصوت: صامت",l:"🏆 سلم الجوائز",a:"📊 الجمهور",d:"🛡️ إجابتان",q:"💰 انسحب بالربح",rt:"النتيجة",e:"الجائزة",ag:"🔄 العب مجدداً",hm:"🏠 الرئيسية",o:"حسناً",w:"بطل!",ov:"انتهت اللعبة",wd:"انسحاب",ql:"سؤال",al:"الصحيحة:",tl:"انتهى الوقت!",dm:"فرصة ثانية إذا أخطأت الأولى."},
+zh:{f:"🇨🇳 ZH",c:"$",s:"全球知识竞赛",t:"总奖金",h:"最高纪录",p:"▶ 开始挑战",s1:"🔊 音效: 开",s0:"🔇 音效: 关",l:"🏆 奖金阶梯",a:"📊 观众",d:"🛡️ 双倍机会",q:"💰 携带奖金退出",rt:"结果",e:"奖金",ag:"🔄 再玩一次",hm:"🏠 主页",o:"确定",w:"总冠军！",ov:"游戏结束",wd:"已退出",ql:"题",al:"正确答案：",tl:"时间到！",dm:"首次选错可获得第二次机会。"}
+};
+var QS={
+tr:new Array(
+{c:"TARİH",q:"Piri Reis'in ünlü dünya haritasını çizdiği yıl hangisidir?",a:new Array("1492","1513","1517","1571"),k:1},
+{c:"BİLİM",q:"İki farklı bilim dalında Nobel Ödülü alan tek bilim insanı kimdir?",a:new Array("Lise Meitner","Marie Curie","Rosalind Franklin","Ada Lovelace"),k:1},
+{c:"COĞRAFYA",q:"Dünyanın yüzölçümü bakımından en küçük devleti hangisidir?",a:new Array("San Marino","Monako","Vatikan","Lihtenştayn"),k:2},
+{c:"SANAT",q:"İşitme yetisini kaybettikten sonra 9. Senfoni'yi besteleyen kimdir?",a:new Array("Mozart","Bach","Beethoven","Schubert"),k:2},
+{c:"EDEBİYAT",q:"Dante'nin İlahi Komedya eserinde ona rehberlik eden Romalı şair kimdir?",a:new Array("Homeros","Vergilius","Ovidius","Horatius"),k:1},
+{c:"FİZİK",q:"Kuantum mekaniğinde Belirsizlik İlkesi'ni kim ortaya koymuştur?",a:new Array("Niels Bohr","Werner Heisenberg","Max Planck","Erwin Schrödinger"),k:1},
+{c:"TARİH",q:"1215 yılında İngiltere Kralı'na imzalatılan tarihi haklar belgesi nedir?",a:new Array("Bill of Rights","Magna Carta","Habeas Corpus","Westphalia"),k:1},
+{c:"MİTOLOJİ",q:"Ateşi tanrılardan çalıp insanlara verdiği için cezalandırılan titan kimdir?",a:new Array("Atlas","Kronos","Prometheus","Hyperion"),k:2},
+{c:"COĞRAFYA",q:"Denize kıyısı olmayan ülkeler arasında en büyük olanı hangisidir?",a:new Array("Moğolistan","Kazakistan","Çad","Bolivya"),k:1},
