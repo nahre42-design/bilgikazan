@@ -47,19 +47,11 @@
   .studio{font-size:10px;letter-spacing:4px;color:#f5c542;font-weight:800}
   .title{font-size:30px;font-weight:900;background:linear-gradient(180deg,#fff3b0 0%,#f5c542 60%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 
-  .prof-bar{
-    display:flex;justify-content:space-between;align-items:center;
-    background:rgba(15,23,42,0.9);border:1px solid rgba(245,197,66,0.45);
-    border-radius:11px;padding:7px 11px;margin-bottom:8px;z-index:2;cursor:pointer;
-  }
+  .prof-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(15,23,42,0.9);border:1px solid rgba(245,197,66,0.45);border-radius:11px;padding:7px 11px;margin-bottom:8px;z-index:2;cursor:pointer}
   .prof-info{font-size:12px;font-weight:700;color:#e2e8f0}
   .prof-rank{font-size:11px;font-weight:800;color:#fde047;background:rgba(245,197,66,0.15);padding:3px 8px;border-radius:8px;border:1px solid rgba(245,197,66,0.4)}
 
-  .live-strip{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
-    background:rgba(11,19,43,0.92);border:1px solid rgba(245,197,66,0.4);
-    border-radius:11px;padding:7px 4px;margin-bottom:8px;text-align:center;z-index:2;
-  }
+  .live-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:rgba(11,19,43,0.92);border:1px solid rgba(245,197,66,0.4);border-radius:11px;padding:7px 4px;margin-bottom:8px;text-align:center;z-index:2}
   .live-strip span{display:block;font-size:9px;color:#94a3b8;font-weight:700}
   .live-strip strong{font-size:12px;color:#38bdf8;font-weight:800}
 
@@ -155,61 +147,61 @@
   var h = lt+'canvas id="fx-canvas"'+gt+lt+'/canvas'+gt
     + lt+'div id="toast" class="toast-banner"'+gt+lt+'h4 id="toast-t"'+gt+lt+'/h4'+gt+lt+'p id="toast-d"'+gt+lt+'/p'+gt+lt+'/div'+gt
     + lt+'div id="fact-ov" class="fact-screen"'+gt+lt+'div class="fact-card"'+gt
-      + lt+'div class="fact-ico" id="fact-ico"'+gt+'💡'+lt+'/div'+gt
-      + lt+'div class="fact-tag" id="fact-tag"'+gt+'KISA BİLGİ'+lt+'/div'+gt
-      + lt+'div class="fact-title" id="fact-tit"'+gt+'Biliyor Muydunuz?'+lt+'/div'+gt
-      + lt+'div class="fact-text" id="fact-txt"'+gt+lt+'/div'+gt
-      + lt+'div class="fact-prog"'+gt+lt+'div class="fact-fill" id="fact-fill"'+gt+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'button class="btn-gold" style="margin:0;padding:11px;font-size:14px" id="fact-skip" onclick="skipFact()"'+gt+'Devam Et (10)'+lt+'/button'+gt
+    + lt+'div class="fact-ico" id="fact-ico"'+gt+'💡'+lt+'/div'+gt
+    + lt+'div class="fact-tag" id="fact-tag"'+gt+'KISA BİLGİ'+lt+'/div'+gt
+    + lt+'div class="fact-title" id="fact-tit"'+gt+'Biliyor Muydunuz?'+lt+'/div'+gt
+    + lt+'div class="fact-text" id="fact-txt"'+gt+lt+'/div'+gt
+    + lt+'div class="fact-prog"'+gt+lt+'div class="fact-fill" id="fact-fill"'+gt+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'button class="btn-gold" style="margin:0;padding:11px;font-size:14px" id="fact-skip" onclick="skipFact()"'+gt+'Devam Et (10)'+lt+'/button'+gt
     + lt+'/div'+gt+lt+'/div'+gt
 
     + lt+'div id="m-scr" class="screen active"'+gt+lt+'div class="seljuk-frame"'+gt+borders+lt+'div class="langs" id="lang-bar"'+gt+lt+'/div'+gt
-      + lt+'div class="header"'+gt+lt+'div class="emblem"'+gt+mainStar+lt+'/div'+gt+lt+'div class="studio"'+gt+'NAHRE42 STUDIO'+lt+'/div'+gt+lt+'div class="title"'+gt+'BilgiKazan'+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'div class="prof-bar" onclick="openProfileModal()"'+gt
-        + lt+'div class="prof-info" id="prof-lbl"'+gt+'👤 Yarışmacı • Konya ✏️'+lt+'/div'+gt
-        + lt+'div class="prof-rank" id="my-rank-lbl"'+gt+'👑 Sıra: #1'+lt+'/div'+gt
-      + lt+'/div'+gt
-      + lt+'div class="live-strip"'+gt
-        + lt+'div'+gt+lt+'span'+gt+'GİRİŞ SAYISI'+lt+'/span'+gt+lt+'strong id="st-visits"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
-        + lt+'div'+gt+lt+'span'+gt+'KATILIMCI'+lt+'/span'+gt+lt+'strong id="st-players"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
-        + lt+'div'+gt+lt+'span'+gt+'LİDER ÖDÜLÜ'+lt+'/span'+gt+lt+'strong id="st-leader" style="color:#fde047"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt
-      + lt+'/div'+gt
-      + lt+'div class="lvl-box"'+gt+lt+'div class="lvl-top"'+gt+lt+'span id="lvl-lbl"'+gt+'SEVİYE 1'+lt+'/span'+gt+lt+'span id="xp-lbl"'+gt+'0 / 500 XP'+lt+'/span'+gt+lt+'/div'+gt+lt+'div class="lvl-bar"'+gt+lt+'div class="lvl-fill" id="lvl-fill"'+gt+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'div class="stats"'+gt+lt+'div'+gt+lt+'span id="ui-tot-lbl"'+gt+'TOPLAM KAZANÇ'+lt+'/span'+gt+lt+'strong id="t-sc"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt+lt+'div'+gt+lt+'span id="ui-hi-lbl"'+gt+'REKOR'+lt+'/span'+gt+lt+'strong id="h-sc"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'button class="btn-gold" id="ui-play" onclick="openCats()"'+gt+'▶ BÖLÜM SEÇ VE BAŞLA'+lt+'/button'+gt
-      + lt+'button class="btn-ad" onclick="showRandomFact(null)"'+gt+'💡 10 Sn Kısa Bilgi Kartı Oku'+lt+'/button'+gt
-      + lt+'div class="row-2"'+gt
-        + lt+'button class="btn-out" onclick="showLeaderboard()"'+gt+'👑 Liderlik & Kayıtlar'+lt+'/button'+gt
-        + lt+'button class="btn-out" id="ui-lad" onclick="showLadder()"'+gt+'🏆 Ödül Merdiveni'+lt+'/button'+gt
-      + lt+'/div'+gt
-      + lt+'button class="btn-out" id="ui-set" onclick="showSettings()"'+gt+'⚙️ Ayarlar'+lt+'/button'+gt
-      + lt+'div style="margin-top:auto;padding-top:4px;text-align:center;font-size:10px;color:#64748b;z-index:2"'+gt+'NAHRE42 STUDIO • v9.4'+lt+'/div'+gt
+    + lt+'div class="header"'+gt+lt+'div class="emblem"'+gt+mainStar+lt+'/div'+gt+lt+'div class="studio"'+gt+'NAHRE42 STUDIO'+lt+'/div'+gt+lt+'div class="title"'+gt+'BilgiKazan'+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'div class="prof-bar" onclick="openProfileModal()"'+gt
+    + lt+'div class="prof-info" id="prof-lbl"'+gt+'👤 Yarışmacı • Konya ✏️'+lt+'/div'+gt
+    + lt+'div class="prof-rank" id="my-rank-lbl"'+gt+'👑 Sıra: #1'+lt+'/div'+gt
+    + lt+'/div'+gt
+    + lt+'div class="live-strip"'+gt
+    + lt+'div'+gt+lt+'span'+gt+'GİRİŞ SAYISI'+lt+'/span'+gt+lt+'strong id="st-visits"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
+    + lt+'div'+gt+lt+'span'+gt+'KATILIMCI'+lt+'/span'+gt+lt+'strong id="st-players"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
+    + lt+'div'+gt+lt+'span'+gt+'LİDER ÖDÜLÜ'+lt+'/span'+gt+lt+'strong id="st-leader" style="color:#fde047"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt
+    + lt+'/div'+gt
+    + lt+'div class="lvl-box"'+gt+lt+'div class="lvl-top"'+gt+lt+'span id="lvl-lbl"'+gt+'SEVİYE 1'+lt+'/span'+gt+lt+'span id="xp-lbl"'+gt+'0 / 500 XP'+lt+'/span'+gt+lt+'/div'+gt+lt+'div class="lvl-bar"'+gt+lt+'div class="lvl-fill" id="lvl-fill"'+gt+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'div class="stats"'+gt+lt+'div'+gt+lt+'span id="ui-tot-lbl"'+gt+'TOPLAM KAZANÇ'+lt+'/span'+gt+lt+'strong id="t-sc"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt+lt+'div'+gt+lt+'span id="ui-hi-lbl"'+gt+'REKOR'+lt+'/span'+gt+lt+'strong id="h-sc"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'button class="btn-gold" id="ui-play" onclick="openCats()"'+gt+'▶ BÖLÜM SEÇ VE BAŞLA'+lt+'/button'+gt
+    + lt+'button class="btn-ad" onclick="showRandomFact(null)"'+gt+'💡 10 Sn Kısa Bilgi Kartı Oku'+lt+'/button'+gt
+    + lt+'div class="row-2"'+gt
+    + lt+'button class="btn-out" onclick="showLeaderboard()"'+gt+'👑 Liderlik & Kayıtlar'+lt+'/button'+gt
+    + lt+'button class="btn-out" id="ui-lad" onclick="showLadder()"'+gt+'🏆 Ödül Merdiveni'+lt+'/button'+gt
+    + lt+'/div'+gt
+    + lt+'button class="btn-out" id="ui-set" onclick="showSettings()"'+gt+'⚙️ Ayarlar'+lt+'/button'+gt
+    + lt+'div style="margin-top:auto;padding-top:4px;text-align:center;font-size:10px;color:#64748b;z-index:2"'+gt+'NAHRE42 STUDIO • v9.5'+lt+'/div'+gt
     + lt+'/div'+gt+lt+'/div'+gt
 
     + lt+'div id="c-scr" class="screen"'+gt+lt+'div class="seljuk-frame"'+gt+borders
-      + lt+'div class="header" style="margin:6px 0"'+gt+lt+'div class="studio"'+gt+'TÜM BÖLÜMLER ÜCRETSİZ'+lt+'/div'+gt+lt+'div class="title" style="font-size:24px" id="ui-cat-tit"'+gt+'Bölüm Seç'+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'div class="cat-grid" id="cat-grid"'+gt+lt+'/div'+gt
-      + lt+'button class="btn-out" style="margin-top:auto" onclick="go(\'m-scr\')"'+gt+'⬅️ Ana Menü'+lt+'/button'+gt
+    + lt+'div class="header" style="margin:6px 0"'+gt+lt+'div class="studio"'+gt+'TÜM BÖLÜMLER ÜCRETSİZ'+lt+'/div'+gt+lt+'div class="title" style="font-size:24px" id="ui-cat-tit"'+gt+'Bölüm Seç'+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'div class="cat-grid" id="cat-grid"'+gt+lt+'/div'+gt
+    + lt+'button class="btn-out" style="margin-top:auto" onclick="go(\'m-scr\')"'+gt+'⬅️ Ana Menü'+lt+'/button'+gt
     + lt+'/div'+gt+lt+'/div'+gt
 
     + lt+'div id="lb-scr" class="screen"'+gt+lt+'div class="seljuk-frame"'+gt+borders
-      + lt+'div class="header" style="margin:4px 0 8px"'+gt+lt+'div class="studio"'+gt+'CANLI KAYIT VE SIRALAMA'+lt+'/div'+gt+lt+'div class="title" style="font-size:24px"'+gt+'Liderlik Tablosu'+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'div class="live-strip"'+gt
-        + lt+'div'+gt+lt+'span'+gt+'TOPLAM GİRİŞ'+lt+'/span'+gt+lt+'strong id="lb-visits"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
-        + lt+'div'+gt+lt+'span'+gt+'KAYITLI KİŞİ'+lt+'/span'+gt+lt+'strong id="lb-players"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
-        + lt+'div'+gt+lt+'span'+gt+'TOPLAM ÖDÜL'+lt+'/span'+gt+lt+'strong id="lb-sum" style="color:#fde047"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt
-      + lt+'/div'+gt
-      + lt+'div class="lb-list" id="lb-list"'+gt+lt+'/div'+gt
-      + lt+'div class="row-2" style="margin-top:auto"'+gt
-        + lt+'button class="btn-gold" style="margin:0;padding:11px;font-size:13px" onclick="openProfileModal()"'+gt+'✏️ Ad / Şehir Değiştir'+lt+'/button'+gt
-        + lt+'button class="btn-out" style="margin:0" onclick="go(\'m-scr\')"'+gt+'⬅️ Ana Menü'+lt+'/button'+gt
-      + lt+'/div'+gt
+    + lt+'div class="header" style="margin:4px 0 8px"'+gt+lt+'div class="studio"'+gt+'CANLI KAYIT VE SIRALAMA'+lt+'/div'+gt+lt+'div class="title" style="font-size:24px"'+gt+'Liderlik Tablosu'+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'div class="live-strip"'+gt
+    + lt+'div'+gt+lt+'span'+gt+'TOPLAM GİRİŞ'+lt+'/span'+gt+lt+'strong id="lb-visits"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
+    + lt+'div'+gt+lt+'span'+gt+'KAYITLI KİŞİ'+lt+'/span'+gt+lt+'strong id="lb-players"'+gt+'1'+lt+'/strong'+gt+lt+'/div'+gt
+    + lt+'div'+gt+lt+'span'+gt+'TOPLAM ÖDÜL'+lt+'/span'+gt+lt+'strong id="lb-sum" style="color:#fde047"'+gt+'0 TL'+lt+'/strong'+gt+lt+'/div'+gt
+    + lt+'/div'+gt
+    + lt+'div class="lb-list" id="lb-list"'+gt+lt+'/div'+gt
+    + lt+'div class="row-2" style="margin-top:auto"'+gt
+    + lt+'button class="btn-gold" style="margin:0;padding:11px;font-size:13px" onclick="openProfileModal()"'+gt+'✏️ Ad / Şehir Değiştir'+lt+'/button'+gt
+    + lt+'button class="btn-out" style="margin:0" onclick="go(\'m-scr\')"'+gt+'⬅️ Ana Menü'+lt+'/button'+gt
+    + lt+'/div'+gt
     + lt+'/div'+gt+lt+'/div'+gt
 
     + lt+'div id="g-scr" class="screen"'+gt+lt+'div class="top"'+gt+lt+'div class="pill" id="st-ind"'+gt+'1/10'+lt+'/div'+gt+lt+'div class="timer" id="tm"'+gt+'25'+lt+'/div'+gt+lt+'div class="pill" id="pr-ind"'+gt+'1.000 TL'+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'div class="jokers"'+gt+lt+'button class="joker" id="j50" onclick="use50()"'+gt+'🌓 50:50'+lt+'/button'+gt+lt+'button class="joker" id="jau" onclick="useAu()"'+gt+'📊 Seyirci'+lt+'/button'+gt+lt+'button class="joker" id="jdb" onclick="useDb()"'+gt+'🛡️ Çift Cevap'+lt+'/button'+gt+lt+'/div'+gt
-      + lt+'div class="qcard"'+gt+lt+'div class="qcat" id="qc"'+gt+lt+'/div'+gt+lt+'div class="qtxt" id="qt"'+gt+lt+'/div'+gt+lt+'/div'+gt
-      + lt+'div class="opts" id="op-box"'+gt+lt+'/div'+gt
+    + lt+'div class="jokers"'+gt+lt+'button class="joker" id="j50" onclick="use50()"'+gt+'🌓 50:50'+lt+'/button'+gt+lt+'button class="joker" id="jau" onclick="useAu()"'+gt+'📊 Seyirci'+lt+'/button'+gt+lt+'button class="joker" id="jdb" onclick="useDb()"'+gt+'🛡️ Çift Cevap'+lt+'/button'+gt+lt+'/div'+gt
+    + lt+'div class="qcard"'+gt+lt+'div class="qcat" id="qc"'+gt+lt+'/div'+gt+lt+'div class="qtxt" id="qt"'+gt+lt+'/div'+gt+lt+'/div'+gt
+    + lt+'div class="opts" id="op-box"'+gt+lt+'/div'+gt
     + lt+'button class="btn-out" style="margin-top:12px" id="ui-quit" onclick="quit()"'+gt+'🏁 Ödülü Al ve Bitir'+lt+'/button'+gt
     + lt+'/div'+gt
 
@@ -225,6 +217,8 @@
 
   document.body.insertAdjacentHTML('afterbegin', h);
 })();
+
+function at(arr, idx){ return (arr && arr.length > idx) ? arr[idx] : null; }
 
 var UI={
 tr:{f:"🇹🇷 TR",c:"TL",t:"TOPLAM KAZANÇ",h:"REKOR",p:"▶ BÖLÜM SEÇ VE BAŞLA",l:"🏆 Ödül Merdiveni",st:"⚙️ Ayarlar",a:"📊 Seyirci",d:"🛡️ Çift Cevap",q:"🏁 Ödülü Al ve Bitir",rt:"YARIŞMA SONUCU",e:"KAZANILAN ÖDÜL",ag:"🔄 BÖLÜM SEÇ",hm:"🏠 Ana Menü",o:"Tamam",w:"👑 BÜYÜK ŞAMPİYON! 👑",ov:"Oyun Bitti",wd:"Tamamlandı",ql:"Soru",al:"Doğru cevap:",tl:"Süre doldu!",dm:"İlk cevabın yanlışsa ikinci bir hakkın var.",snd:"🔊 Ses Efektleri",vib:"📳 Titreşim",dur:"⏱️ Soru Süresi",rst:"🗑️ Geçmişi Sıfırla",on:"Açık",off:"Kapalı",c3t:"🎉 HARİKA BAŞLANGIÇ!",c3d:"İlk 3 soruyu hatasız bildin!",c6t:"🎊 MUHTEŞEM SERİ!",c6d:"6. soruyu da geçtin, zirveye çok az kaldı!",c10:"🏆 TEBRİKLER! 10 sorunun tamamını bilerek BilgiKazan Şampiyonu oldun!"},
@@ -368,12 +362,12 @@ function launchConfetti(intensity){
 var count=(intensity===2)?140:65,cx=fxCanvas.width/2,cy=fxCanvas.height*0.35;
 for(var i=0;i<count;i++){
 var angle=Math.random()*Math.PI*2,speed=(intensity===2?6:4)+Math.random()*(intensity===2?11:7);
-particles.push({type:'confetti',x:cx+(Math.random()-0.5)*100,y:cy+(Math.random()-0.5)*40,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-(intensity===2?5:3),size:6+Math.random()*6,color:FX_COLORS[Math.floor(Math.random()*FX_COLORS.length)],rot:Math.random()*360,vrot:(Math.random()-0.5)*14,gravity:0.28,drag:0.97,alpha:1,decay:0.011+Math.random()*0.008});
+particles.push({type:'confetti',x:cx+(Math.random()-0.5)*100,y:cy+(Math.random()-0.5)*40,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-(intensity===2?5:3),size:6+Math.random()*6,color:at(FX_COLORS,Math.floor(Math.random()*FX_COLORS.length)),rot:Math.random()*360,vrot:(Math.random()-0.5)*14,gravity:0.28,drag:0.97,alpha:1,decay:0.011+Math.random()*0.008});
 }
 startFxLoop();
 }
 function spawnFireworkBurst(x,y){
-var baseColor=FX_COLORS[Math.floor(Math.random()*FX_COLORS.length)];beep(320+Math.random()*260,0.18,'triangle');
+var baseColor=at(FX_COLORS,Math.floor(Math.random()*FX_COLORS.length));beep(320+Math.random()*260,0.18,'triangle');
 for(var i=0;i<75;i++){
 var angle=(Math.PI*2/75)*i+(Math.random()-0.5)*0.15,speed=2.5+Math.random()*7.5;
 particles.push({type:'spark',x:x,y:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,size:2.5+Math.random()*2.5,color:(i%3===0)?'#fde047':baseColor,gravity:0.12,drag:0.95,alpha:1,decay:0.013+Math.random()*0.008});
@@ -390,7 +384,7 @@ if(fxAnimId)return;
 function tick(){
 fxCtx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
 for(var i=particles.length-1;i>=0;i--){
-var p=particles[i];
+var p=at(particles,i);
 p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.alpha-=p.decay;
 if(p.alpha<=0){particles.splice(i,1);continue;}
 fxCtx.save();fxCtx.globalAlpha=Math.max(0,p.alpha);
@@ -404,7 +398,7 @@ fxAnimId=requestAnimationFrame(tick);
 }
 function showToast(title,desc){var el=document.getElementById('toast');document.getElementById('toast-t').textContent=title;document.getElementById('toast-d').textContent=desc;el.classList.add('show');setTimeout(function(){el.classList.remove('show');},2200);}
 function beep(freq,dur,type){if(!cfg.snd)return;try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(0.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+dur);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur);}catch(e){}}
-function playFanfare(level){if(level===1){beep(523,0.12);setTimeout(function(){beep(659,0.12)},110);setTimeout(function(){beep(784,0.25)},220);}else if(level===2){beep(523,0.1);setTimeout(function(){beep(659,0.1)},100);setTimeout(function(){beep(784,0.1)},200);setTimeout(function(){beep(1046,0.35)},300);}else if(level===3){new Array(new Array(523,0),new Array(659,120),new Array(784,240),new Array(1046,360),new Array(784,500),new Array(1046,660)).forEach(function(n){setTimeout(function(){beep(n[0],0.22,'triangle');},n[1]);});}}
+function playFanfare(level){if(level===1){beep(523,0.12);setTimeout(function(){beep(659,0.12)},110);setTimeout(function(){beep(784,0.25)},220);}else if(level===2){beep(523,0.1);setTimeout(function(){beep(659,0.1)},100);setTimeout(function(){beep(784,0.1)},200);setTimeout(function(){beep(1046,0.35)},300);}else if(level===3){new Array(new Array(523,0),new Array(659,120),new Array(784,240),new Array(1046,360),new Array(784,500),new Array(1046,660)).forEach(function(n){setTimeout(function(){beep(at(n,0),0.22,'triangle');},at(n,1));});}}
 function buzz(ms){if(cfg.vib&&navigator.vibrate)navigator.vibrate(ms);}
 
 function saveCfg(){
@@ -423,12 +417,12 @@ function syncMyRecord(){
 var lvl = Math.floor(cfg.xp / 500) + 1;
 var found = false;
 for(var i=0;i<cfg.board.length;i++){
-if(cfg.board[i].id === 'me'){
-cfg.board[i].name = cfg.pName;
-cfg.board[i].city = cfg.pCity;
-cfg.board[i].prize = cfg.tot;
-cfg.board[i].games = cfg.round;
-cfg.board[i].lvl = lvl;
+if(at(cfg.board,i).id === 'me'){
+at(cfg.board,i).name = cfg.pName;
+at(cfg.board,i).city = cfg.pCity;
+at(cfg.board,i).prize = cfg.tot;
+at(cfg.board,i).games = cfg.round;
+at(cfg.board,i).lvl = lvl;
 found = true;
 }
 }
@@ -442,7 +436,7 @@ saveCfg();
 function getMyRank(){
 syncMyRecord();
 for(var i=0;i<cfg.board.length;i++){
-if(cfg.board[i].id === 'me') return i + 1;
+if(at(cfg.board,i).id === 'me') return i + 1;
 }
 return cfg.board.length;
 }
@@ -521,7 +515,7 @@ showToast('⬆️ LEVEL ATLADIN!', 'Tebrikler! Artık SEVİYE ' + newLvl + ' old
 function showRandomFact(onDone){
 clearInterval(factTimer);
 factCallback = onDone;
-var f = FACTS[cfg.factIdx % FACTS.length];
+var f = at(FACTS, cfg.factIdx % FACTS.length);
 cfg.factIdx += 1;
 saveCfg();
 document.getElementById('fact-ico').textContent = f.ico;
@@ -571,7 +565,7 @@ document.getElementById('prof-lbl').textContent = '👤 ' + cfg.pName + ' • ' 
 document.getElementById('my-rank-lbl').textContent = (rank===1 ? '👑 1. LİDER' : '🏅 Sıra: #' + rank);
 document.getElementById('st-visits').textContent = totalPlays;
 document.getElementById('st-players').textContent = cfg.board.length + ' Kişi';
-document.getElementById('st-leader').textContent = fmt(cfg.board[0].prize);
+document.getElementById('st-leader').textContent = fmt(at(cfg.board,0).prize);
 
 var lvl = Math.floor(cfg.xp / 500) + 1;
 var curXp = cfg.xp % 500;
@@ -624,7 +618,7 @@ if(!pool || pool.length === 0) pool = Q_TR;
 cfg.round += 1;
 var available=new Array(), fallback=new Array();
 for(var i=0;i<pool.length;i++){
-var qObj = pool[i];
+var qObj = at(pool,i);
 var key = catId + '_' + i;
 var lastRound = cfg.hist[key];
 if(lastRound===undefined || (cfg.round - lastRound) >= 4){
@@ -659,16 +653,16 @@ loadQ();
 
 function loadQ(){
 clearInterval(game.timer);game.locked=false;game.dbActive=false;
-var q=game.qList[game.idx];
+var q=at(game.qList,game.idx);
 document.getElementById('st-ind').textContent=(game.idx+1)+'/10';
-document.getElementById('pr-ind').textContent=fmt(LADDER[game.idx]);
+document.getElementById('pr-ind').textContent=fmt(at(LADDER,game.idx));
 document.getElementById('qc').textContent=q.c;
 document.getElementById('qt').textContent=q.q;
 var box=document.getElementById('op-box');box.innerHTML='';
 var letters=new Array('A','B','C','D');
 q.o.forEach(function(optText,i){
 var b=document.createElement('button');b.className='opt';b.id='opt-'+i;
-var bold=document.createElement('b');bold.textContent=letters[i]+':';
+var bold=document.createElement('b');bold.textContent=at(letters,i)+':';
 var sp=document.createElement('span');sp.textContent=optText;
 b.appendChild(bold);b.appendChild(sp);
 b.onclick=function(){checkAns(i);};box.appendChild(b);
@@ -683,7 +677,7 @@ if(game.left<=0){clearInterval(game.timer);endGame('time');}
 
 function checkAns(choice){
 if(game.locked)return;
-var u=UI[cfg.lang]||UI.tr,q=game.qList[game.idx],btn=document.getElementById('opt-'+choice);
+var u=UI[cfg.lang]||UI.tr,q=at(game.qList,game.idx),btn=document.getElementById('opt-'+choice);
 if(choice===q.a){
 game.locked=true;clearInterval(game.timer);btn.classList.add('ok');buzz(45);
 addXP(60 + (game.idx * 15));
@@ -711,19 +705,19 @@ setTimeout(function(){endGame('wrong');},1100);
 
 function use50(){
 if(game.used.j50||game.locked)return;game.used.j50=1;document.getElementById('j50').disabled=true;beep(600,0.1);
-var q=game.qList[game.idx],wrongs=new Array(0,1,2,3).filter(function(i){return i!==q.a});
+var q=at(game.qList,game.idx),wrongs=new Array(0,1,2,3).filter(function(i){return i!==q.a});
 wrongs.sort(function(){return Math.random()-0.5});
-document.getElementById('opt-'+wrongs[0]).classList.add('hide');
-document.getElementById('opt-'+wrongs[1]).classList.add('hide');
+document.getElementById('opt-'+at(wrongs,0)).classList.add('hide');
+document.getElementById('opt-'+at(wrongs,1)).classList.add('hide');
 }
 
 function useAu(){
 if(game.used.jau||game.locked)return;game.used.jau=1;document.getElementById('jau').disabled=true;beep(600,0.1);
-var u=UI[cfg.lang]||UI.tr,q=game.qList[game.idx],pcts=new Array(0,0,0,0),rem=100;
-pcts.splice(q.a,1,52+Math.floor(Math.random()*24));rem-=pcts[q.a];
+var u=UI[cfg.lang]||UI.tr,q=at(game.qList,game.idx),pcts=new Array(0,0,0,0),rem=100;
+pcts.splice(q.a,1,52+Math.floor(Math.random()*24));rem-=at(pcts,q.a);
 for(var i=0;i<4;i++){if(i!==q.a){var v=(i===3||(q.a===3&&i===2))?rem:Math.floor(Math.random()*rem);pcts.splice(i,1,v);rem-=v;}}
 var letters=new Array('A','B','C','D'),wrap=document.createElement('div');wrap.className='bars';
-for(var j=0;j<4;j++){var col=document.createElement('div');col.className='bcol';var t1=document.createElement('span');t1.style.fontSize='12px';t1.style.marginBottom='4px';t1.textContent='%'+pcts[j];var fill=document.createElement('div');fill.className='bfill';fill.style.height=Math.max(8,pcts[j])+'px';var t2=document.createElement('b');t2.style.color='#f5c542';t2.style.marginTop='4px';t2.textContent=letters[j];col.appendChild(t1);col.appendChild(fill);col.appendChild(t2);wrap.appendChild(col);}
+for(var j=0;j<4;j++){var col=document.createElement('div');col.className='bcol';var t1=document.createElement('span');t1.style.fontSize='12px';t1.style.marginBottom='4px';t1.textContent='%'+at(pcts,j);var fill=document.createElement('div');fill.className='bfill';fill.style.height=Math.max(8,at(pcts,j))+'px';var t2=document.createElement('b');t2.style.color='#f5c542';t2.style.marginTop='4px';t2.textContent=at(letters,j);col.appendChild(t1);col.appendChild(fill);col.appendChild(t2);wrap.appendChild(col);}
 openMdlNode(u.a,wrap);
 }
 
@@ -738,9 +732,9 @@ function quit(){if(game.locked)return;clearInterval(game.timer);endGame('quit');
 function endGame(reason){
 var u=UI[cfg.lang]||UI.tr,prize=0,title=u.ov,desc='',champBox=document.getElementById('champ-box');
 champBox.classList.remove('show');
-if(reason==='win'){prize=LADDER[9];title=u.w;champBox.textContent=u.c10;champBox.classList.add('show');startGrandFireworks();}
-else if(reason==='quit'){prize=(game.idx>0)?LADDER[game.idx-1]:0;title=u.wd;}
-else{if(game.idx>5)prize=LADDER[5];else if(game.idx>1)prize=LADDER[1];else prize=0;var q=game.qList[game.idx];desc=(reason==='time'?u.tl+' ':'')+u.al+' '+q.o[q.a];}
+if(reason==='win'){prize=at(LADDER,9);title=u.w;champBox.textContent=u.c10;champBox.classList.add('show');startGrandFireworks();}
+else if(reason==='quit'){prize=(game.idx>0)?at(LADDER,game.idx-1):0;title=u.wd;}
+else{if(game.idx>5)prize=at(LADDER,5);else if(game.idx>1)prize=at(LADDER,1);else prize=0;var q=at(game.qList,game.idx);desc=(reason==='time'?u.tl+' ':'')+u.al+' '+at(q.o,q.a);}
 var oldRank = getMyRank();
 cfg.tot+=prize;if(prize>cfg.hi)cfg.hi=prize;
 syncMyRecord();
@@ -755,7 +749,7 @@ document.getElementById('r-scr').classList.add('active');
 
 function showLadder(){
 var u=UI[cfg.lang]||UI.tr,box=document.createElement('div');box.style.textAlign='left';box.style.maxHeight='250px';box.style.overflowY='auto';
-for(var i=9;i>=0;i--){var isSafe=SAFE_STEPS.indexOf(i)!==-1,row=document.createElement('div');row.className='lad-item'+(isSafe?' safe':'');var s1=document.createElement('span');s1.textContent=(i+1)+'. '+u.ql+(isSafe?' 🛡️':'');var s2=document.createElement('span');s2.textContent=fmt(LADDER[i]);row.appendChild(s1);row.appendChild(s2);box.appendChild(row);}
+for(var i=9;i>=0;i--){var isSafe=SAFE_STEPS.indexOf(i)!==-1,row=document.createElement('div');row.className='lad-item'+(isSafe?' safe':'');var s1=document.createElement('span');s1.textContent=(i+1)+'. '+u.ql+(isSafe?' 🛡️':'');var s2=document.createElement('span');s2.textContent=fmt(at(LADDER,i));row.appendChild(s1);row.appendChild(s2);box.appendChild(row);}
 openMdlNode(u.l,box);
 }
 
