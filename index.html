@@ -21,9 +21,9 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
 .st-box span{display:block;font-size:9px;color:#e5b94c;margin-bottom:2px;font-weight:800}
 .st-box strong{font-size:16px;font-weight:900}
 .bgold{background:#04060b;color:#fde68a;border:2px solid #f5c542;border-radius:14px;padding:11px 10px;font-size:13.5px;font-weight:900;width:100%;margin-bottom:7px;cursor:pointer;box-shadow:0 0 14px rgba(245,197,66,.3)}
-.bdark{background:#04060b;color:#f3cf7a;border:1.4px solid #b88928;border-radius:14px;padding:10px;font-size:12.5px;font-weight:800;width:100%;margin-bottom:7px;cursor:pointer}
+.bdark{background:#04060b;color:#f3cf7a;border:1.4px solid #b88928;border-radius:14px;padding:10px;font-size:12px;font-weight:800;width:100%;margin-bottom:7px;cursor:pointer}
 .bgold:active,.bdark:active,.cat:active,.opt:active,.jk:active,.buy:active{transform:scale(.97)}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
 .cat{background:#04060b;border:1.5px solid #d4af37;border-radius:14px;padding:18px 8px;color:#fde68a;font-size:13.5px;font-weight:800;text-align:center;cursor:pointer}
 .cat span{display:block;font-size:26px;margin-bottom:6px}
@@ -41,6 +41,11 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
 .lrow,.srow{display:flex;justify-content:space-between;align-items:center;background:#04060b;border:1px solid #b88928;padding:10px 12px;border-radius:11px;margin-bottom:7px;font-size:13px}
 .buy{background:#f5c542;color:#05080f;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer}
 .sec-title{text-align:center;color:#00e5ff;font-size:18px;font-weight:900;margin:8px 0 12px}
+.whl-box{position:relative;width:240px;height:240px;margin:10px auto 14px}
+.whl-ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #00e5ff;z-index:10;filter:drop-shadow(0 0 6px #00e5ff)}
+.whl{width:100%;height:100%;border-radius:50%;border:5px solid #f5c542;box-shadow:0 0 22px rgba(245,197,66,.5);background:conic-gradient(#065f46 0deg 60deg,#1e3a8a 60deg 120deg,#991b1b 120deg 180deg,#78350f 180deg 240deg,#0f766e 240deg 300deg,#4c1d95 300deg 360deg);transition:transform 4s cubic-bezier(.17,.67,.12,.99);position:relative}
+.whl-lbl{position:absolute;top:50%;left:50%;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;transform-origin:0 0}
+.whl-mid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#04060b;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:5}
 </style>
 </head>
 <body>
@@ -77,9 +82,10 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
     <div class="st-wrap"><div class="st-box"><div><span>TOPLAM PUAN</span><strong id="u-scr">0</strong></div><div><span>DOĞRU ORANI</span><strong id="u-acc">%0</strong></div><div><span>REKOR SERİ</span><strong id="u-str">0x</strong></div></div></div>
     <button class="bgold" onclick="startQ('all')">⚡ BÜYÜK BULUŞMA BAŞLAT</button>
     <button class="bdark" onclick="go('s-cats')">📚 KATEGORİ SEÇ (ÖZEL TUR)</button>
-    <div class="r2">
+    <div class="r3">
+      <button class="bdark" onclick="go('s-wheel')">🎡 ÇARK</button>
       <button class="bdark" onclick="go('s-shop')">🛒 MARKET</button>
-      <button class="bdark" onclick="go('s-lead')">🏆 SIRALAMA</button>
+      <button class="bdark" onclick="go('s-lead')">🏆 LİDER</button>
     </div>
   </div>
   <div style="text-align:center;font-size:10px;color:#64748b;margin-top:4px">© 2026 NAHRE42 STÜDYO</div>
@@ -111,6 +117,28 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
     </div>
   </div>
   <button class="bdark" onclick="endQ(true)">🚪 YARIŞMADAN ÇIK</button>
+</div>
+
+<div id="s-wheel" class="scr">
+  <div>
+    <div class="sec-title">🎡 ŞANS ÇARKIFELEĞİ</div>
+    <div class="pill"><span>Mevcut Altın:</span><span>🪙 <b id="w-coin" style="color:#fde047">250</b></span></div>
+    <div class="whl-box">
+      <div class="whl-ptr"></div>
+      <div id="whl" class="whl">
+        <div class="whl-lbl" style="transform:rotate(-60deg) translate(42px,-8px)">+100🪙</div>
+        <div class="whl-lbl" style="transform:rotate(0deg) translate(42px,-8px)">+1❤️</div>
+        <div class="whl-lbl" style="transform:rotate(60deg) translate(42px,-8px)">+250🪙</div>
+        <div class="whl-lbl" style="transform:rotate(120deg) translate(42px,-8px)">+500P</div>
+        <div class="whl-lbl" style="transform:rotate(180deg) translate(42px,-8px)">+50🪙</div>
+        <div class="whl-lbl" style="transform:rotate(240deg) translate(42px,-8px)">+2❤️</div>
+      </div>
+      <div class="whl-mid">⭐</div>
+    </div>
+    <div id="w-msg" style="text-align:center;font-size:13px;color:#fde68a;min-height:20px;margin-bottom:8px;font-weight:700">Çevirme Ücreti: 50 Altın</div>
+    <button id="w-btn" class="bgold" onclick="spinW()">🎡 ÇARKI ÇEVİR (50 🪙)</button>
+  </div>
+  <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
 </div>
 
 <div id="s-shop" class="scr">
@@ -151,12 +179,13 @@ const DB=[
 ];
 
 let st=JSON.parse(localStorage.getItem('bk_nahre42'))||{coin:250,life:5,scr:0,tot:0,ok:0,str:0,curStr:0,snd:true};
-let pool=[],idx=0,sec=20,tmr=null,lock=false;
+let pool=[],idx=0,sec=20,tmr=null,lock=false,wDeg=0,wSpin=false;
 
 function save(){localStorage.setItem('bk_nahre42',JSON.stringify(st));updUI();}
 function updUI(){
 document.getElementById('u-coin').innerText=st.coin;
 document.getElementById('s-coin').innerText=st.coin;
+document.getElementById('w-coin').innerText=st.coin;
 document.getElementById('u-life').innerText=st.life;
 document.getElementById('g-life').innerText=st.life;
 document.getElementById('u-scr').innerText=st.scr;
@@ -168,7 +197,34 @@ document.getElementById('u-snd').innerText=st.snd?'🔊':'🔇';
 }
 function tglSnd(){st.snd=!st.snd;save();}
 function beep(f,d){if(!st.snd)return;try{let a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(0.00001,a.currentTime+d);setTimeout(()=>a.close(),d*1000);}catch(e){}}
-function go(id){clearInterval(tmr);document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.getElementById(id).classList.add('act');updUI();}
+function go(id){if(wSpin)return;clearInterval(tmr);document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.getElementById(id).classList.add('act');updUI();}
+
+function spinW(){
+if(wSpin)return;
+if(st.coin<50){alert('Çarkı çevirmek için en az 50 Altın gerekli!');return;}
+st.coin-=50;save();wSpin=true;
+document.getElementById('w-msg').innerText='Çark dönüyor... Bol şans!';
+let prizes=[
+{t:'+100 Altın Kazandınız!',fn:()=>st.coin+=100},
+{t:'+2 Can Kazandınız!',fn:()=>st.life+=2},
+{t:'+50 Altın Kazandınız!',fn:()=>st.coin+=50},
+{t:'+500 Puan Kazandınız!',fn:()=>st.scr+=500},
+{t:'+250 Altın Kazandınız!',fn:()=>st.coin+=250},
+{t:'+1 Can Kazandınız!',fn:()=>st.life+=1}
+];
+let pick=Math.floor(Math.random()*6);
+let target=(pick*60)+30;
+wDeg+=1800+(360-(wDeg%360))+target;
+document.getElementById('whl').style.transform='rotate('+wDeg+'deg)';
+beep(520,0.4);
+setTimeout(()=>{
+prizes[pick].fn();
+save();
+beep(880,0.3);
+document.getElementById('w-msg').innerText='🎉 '+prizes[pick].t;
+wSpin=false;
+},4100);
+}
 
 function startQ(cat){
 if(st.life<=0){alert('Canınız bitti! Marketten can alabilirsiniz.');go('s-shop');return;}
