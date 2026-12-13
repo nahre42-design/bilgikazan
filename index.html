@@ -5,108 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>BilgiKazan Global</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif;user-select:none}
-  body{background:radial-gradient(circle at top,#182854 0%,#050811 92%);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;padding:12px}
-  .frame{position:relative;border:2px solid #f5c542;border-radius:22px;padding:18px 14px;background:linear-gradient(180deg,rgba(16,24,48,0.95),rgba(8,13,26,0.98));box-shadow:0 10px 30px rgba(0,0,0,0.7);max-width:480px;width:100%;margin:auto;flex:1;display:flex;flex-direction:column}
-  .screen{display:none;flex-direction:column;flex:1}
-  .screen.act{display:flex}
-  .hdr{text-align:center;margin:6px 0 12px}
-  .emblem{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle,#1e3a8a,#0b132b);border:2px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 20px rgba(245,197,66,0.4)}
-  .studio{font-size:10px;letter-spacing:4px;color:#f5c542;font-weight:800}
-  .title{font-size:28px;font-weight:900;color:#fde047}
-  .bar{display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid rgba(245,197,66,0.45);border-radius:11px;padding:8px 11px;margin-bottom:8px;font-size:12px;font-weight:700}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#101830;border:1px solid rgba(245,197,66,0.55);border-radius:12px;padding:10px;margin-bottom:10px;text-align:center}
-  .stats span{display:block;font-size:10px;color:#94a3b8}
-  .stats strong{font-size:16px;color:#f5c542}
-  .btn{background:linear-gradient(180deg,#fde047,#f5c542);color:#090d16;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:900;width:100%;margin-bottom:8px;cursor:pointer}
-  .btn-out{background:#101830;color:#ffe082;border:1px solid rgba(245,197,66,0.65);border-radius:12px;padding:11px;font-size:13px;font-weight:700;width:100%;margin-bottom:8px;cursor:pointer}
-  .btn-grn{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:800;width:100%;margin-bottom:8px;cursor:pointer}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
-  .card{background:#101830;border:1.5px solid #f5c542;border-radius:14px;padding:14px 8px;text-align:center;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .pill{background:#101830;border:1px solid #f5c542;padding:5px 11px;border-radius:16px;font-size:12px;font-weight:800;color:#f5c542;cursor:pointer}
-  .tmr{width:44px;height:44px;border-radius:50%;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
-  .jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
-  .jkr{background:#162244;border:1px solid #f5c542;color:#ffe082;border-radius:10px;padding:9px 4px;font-size:11px;font-weight:700;cursor:pointer}
-  .jkr:disabled{opacity:.3}
-  .qbox{background:#131f40;border:2px solid #f5c542;border-radius:16px;padding:18px 13px;text-align:center;min-height:110px;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
-  .opts{display:flex;flex-direction:column;gap:9px}
-  .opt{background:#101830;border:1.5px solid rgba(245,197,66,0.75);border-radius:12px;padding:12px;color:#fff;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
-  .opt.ok{background:#16a34a;border-color:#4ade80}
-  .opt.no{background:#dc2626;border-color:#f87171}
-  .opt.hide{opacity:.2;pointer-events:none}
-  .mod{position:fixed;inset:0;background:rgba(3,6,15,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
-  .mod.show{display:flex}
-  .mbox{background:#101830;border:2px solid #f5c542;border-radius:18px;padding:18px;width:100%;max-width:360px;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#1a2f6b 0%,#040710 95%);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;padding:10px}
+.frame{position:relative;border:2px solid #f5c542;border-radius:24px;padding:15px 13px;background:linear-gradient(180deg,rgba(14,22,45,0.98),rgba(6,10,20,0.99));box-shadow:0 15px 45px rgba(0,0,0,0.9),inset 0 0 30px rgba(245,197,66,0.1);max-width:480px;width:100%;margin:auto;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.screen{display:none;flex-direction:column;flex:1;justify-content:space-between}
+.screen.act{display:flex;animation:pop 0.25s ease}
+@keyframes pop{from{opacity:0;transform:scale(0.98)}to{opacity:1;transform:scale(1)}}
+.hdr{text-align:center;margin:2px 0 10px}
+.emblem{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle,#25489c,#091024);border:2.5px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 25px rgba(245,197,66,0.5)}
+.studio{font-size:9px;letter-spacing:4px;color:#f5c542;font-weight:800}
+.title{font-size:27px;font-weight:900;background:linear-gradient(180deg,#fef08a,#eab308);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top-pill{display:flex;justify-content:space-between;align-items:center;background:#0c1429;border:1px solid rgba(245,197,66,0.45);border-radius:12px;padding:8px 11px;margin-bottom:9px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:linear-gradient(145deg,#111c3a,#0a1122);border:1px solid rgba(245,197,66,0.55);border-radius:14px;padding:9px 5px;margin-bottom:10px;text-align:center}
+.stats span{display:block;font-size:9px;color:#94a3b8;margin-bottom:2px;font-weight:700}
+.stats strong{font-size:15px;color:#f5c542;font-weight:900}
+.btn{background:linear-gradient(180deg,#fde047,#eab308);color:#090d16;border:none;border-radius:13px;padding:13px;font-size:14.5px;font-weight:900;width:100%;margin-bottom:8px;cursor:pointer;box-shadow:0 4px 15px rgba(234,179,8,0.35)}
+.btn:active,.btn-out:active,.btn-grn:active,.btn-purp:active,.cat-btn:active,.opt:active,.joker:active{transform:scale(0.97)}
+.btn-out{background:#0f1730;color:#ffe082;border:1px solid rgba(245,197,66,0.6);border-radius:13px;padding:11px;font-size:13px;font-weight:700;width:100%;margin-bottom:8px;cursor:pointer}
+.btn-grn{background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:13px;padding:11px;font-size:13px;font-weight:800;width:100%;margin-bottom:8px;cursor:pointer}
+.btn-purp{background:linear-gradient(135deg,#6d28d9,#8b5cf6);color:#fff;border:none;border-radius:13px;padding:11px;font-size:13px;font-weight:800;width:100%;margin-bottom:8px;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.cat-btn{background:linear-gradient(160deg,#121e3d,#0a1020);border:1px solid rgba(245,197,66,0.45);border-radius:14px;padding:15px 8px;color:#f8fafc;font-size:13px;font-weight:800;text-align:center;cursor:pointer}
+.cat-btn span{display:block;font-size:25px;margin-bottom:5px}
+.cat-btn small{display:block;font-size:10px;color:#f5c542;margin-top:3px}
+.timer-wrap{width:100%;height:7px;background:#1e293b;border-radius:7px;overflow:hidden;margin-bottom:9px}
+.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#f5c542,#fde047);transition:width 1s linear}
+.q-box{background:linear-gradient(180deg,#111c3a,#0b1224);border:1.5px solid rgba(245,197,66,0.6);border-radius:16px;padding:16px 13px;text-align:center;font-size:15px;font-weight:700;line-height:1.45;margin-bottom:11px;min-height:105px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 20px rgba(0,0,0,0.5)}
+.opt{background:#0f1833;border:1px solid rgba(245,197,66,0.42);border-radius:12px;padding:12px 13px;color:#f8fafc;font-size:13.5px;font-weight:700;width:100%;margin-bottom:7px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt b{color:#f5c542;min-width:20px}
+.opt.ok{background:#059669;border-color:#34d399;color:#fff}
+.opt.ok b{color:#fff}
+.opt.no{background:#dc2626;border-color:#f87171;color:#fff}
+.opt.no b{color:#fff}
+.opt.dim{opacity:0.22;pointer-events:none}
+.jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:5px 0 9px}
+.joker{background:#152142;border:1px solid #f5c542;color:#fde047;border-radius:10px;padding:8px 4px;font-size:11px;font-weight:800;text-align:center;cursor:pointer}
+.joker.used{opacity:0.3;border-color:#475569;color:#94a3b8;pointer-events:none}
+.combo-badge{background:#f5c542;color:#090d16;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:900}
+.list-item{display:flex;justify-content:space-between;align-items:center;background:#0e162e;border:1px solid rgba(245,197,66,0.28);padding:10px 12px;border-radius:11px;margin-bottom:7px;font-size:13px}
+.shop-card{background:#0e162e;border:1px solid rgba(245,197,66,0.4);border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.shop-btn{background:#f5c542;color:#090d16;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer}
+.footer{text-align:center;font-size:10px;color:#64748b;margin-top:4px}
 </style>
 </head>
 <body>
+
 <div class="frame">
-  <div id="m-scr" class="screen act">
-    <div class="hdr"><div class="emblem">۞</div><div class="studio">NAHRE42 STUDIO</div><div class="title">BilgiKazan</div></div>
-    <div class="bar" onclick="editProf()"><span id="p-lbl">👤 Yarışmacı • Konya ✏️</span><span style="color:#fde047">👑 #1</span></div>
-    <div class="stats"><div><span>TOPLAM KAZANÇ</span><strong id="t-sc">0 TL</strong></div><div><span>REKOR</span><strong id="h-sc">0 TL</strong></div></div>
-    <button class="btn" onclick="go('c-scr')">▶ BÖLÜM SEÇ VE BAŞLA</button>
-    <button class="btn-grn" onclick="showFact()">💡 Kısa Bilgi Kartı Oku</button>
-    <button class="btn-out" onclick="showLad()">🏆 Ödül Merdiveni</button>
-    <div style="margin-top:auto;text-align:center;font-size:10px;color:#64748b">NAHRE42 STUDIO • v10</div>
+  <!-- ANA MENÜ -->
+  <div id="scr-home" class="screen act">
+    <div>
+      <div class="hdr">
+        <div class="emblem">👑</div>
+        <div class="studio">GLOBAL QUIZ ARENA</div>
+        <div class="title">BilgiKazan</div>
+      </div>
+
+      <div class="top-pill">
+        <span>🎖️ <b id="ui-rank">Çaylak</b></span>
+        <span>🪙 <b id="ui-coin" style="color:#fde047">250</b></span>
+        <span>❤️ <b id="ui-life">5</b></span>
+        <span style="cursor:pointer" onclick="toggleSound()" id="ui-snd">🔊</span>
+      </div>
+
+      <div class="stats">
+        <div><span>TOPLAM PUAN</span><strong id="ui-score">0</strong></div>
+        <div><span>DOĞRU ORANI</span><strong id="ui-acc">%0</strong></div>
+        <div><span>REKOR SERİ</span><strong id="ui-streak">0x</strong></div>
+      </div>
+
+      <button class="btn" onclick="startQuiz('all')">⚡ BÜYÜK MARATON (70 SORU)</button>
+      <button class="btn-out" onclick="go('scr-cats')">📚 KATEGORİ SEÇ (ÖZEL TUR)</button>
+
+      <div class="row2">
+        <button class="btn-purp" onclick="go('scr-shop')">🛒 MARKET</button>
+        <button class="btn-out" onclick="go('scr-lead')">🏅 SIRALAMA</button>
+      </div>
+
+      <button class="btn-grn" onclick="spinWheel()">🎡 ŞANS ÇARKINI ÇEVİR (GÜNLÜK)</button>
+    </div>
+    <div class="footer">BilgiKazan Global • Tam Sürüm (70 Soru)</div>
   </div>
-  <div id="c-scr" class="screen">
-    <div class="top"><button class="pill" onclick="go('m-scr')">← Geri</button><div class="pill">BÖLÜM SEÇ</div></div>
-    <div class="grid">
-      <button class="card" onclick="start('ALL')">🌟<br>Karışık</button>
-      <button class="card" onclick="start('TARİH')">🏛️<br>Tarih</button>
-      <button class="card" onclick="start('COĞRAFYA')">🌍<br>Coğrafya</button>
-      <button class="card" onclick="start('SAĞLIK')">🩺<br>Sağlık & Bilim</button>
-      <button class="card" onclick="start('EDEBİYAT')">📚<br>Edebiyat & Sanat</button>
-      <button class="card" onclick="start('YETENEK')">🧠<br>Genel Yetenek</button>
+
+  <!-- KATEGORİ EKRANI -->
+  <div id="scr-cats" class="screen">
+    <div>
+      <div class="top-pill">
+        <span>📚 Kategori Seçimi</span>
+        <span style="color:#f5c542;cursor:pointer" onclick="go('scr-home')">✖ Kapat</span>
+      </div>
+      <div class="grid">
+        <div class="cat-btn" onclick="startQuiz('genel')"><span>🌍</span>Genel Kültür<small>18 Soru</small></div>
+        <div class="cat-btn" onclick="startQuiz('tarih')"><span>🏛️</span>Tarih<small>18 Soru</small></div>
+        <div class="cat-btn" onclick="startQuiz('bilim')"><span>🔬</span>Bilim & Teknoloji<small>17 Soru</small></div>
+        <div class="cat-btn" onclick="startQuiz('cografya')"><span>🗺️</span>Coğrafya<small>17 Soru</small></div>
+      </div>
+    </div>
+    <button class="btn-out" onclick="go('scr-home')">⬅ ANA MENÜYE DÖN</button>
+  </div>
+
+  <!-- OYUN EKRANI -->
+  <div id="scr-game" class="screen">
+    <div>
+      <div class="top-pill">
+        <span id="g-cat" style="color:#fde047">Kategori</span>
+        <span class="combo-badge" id="g-combo">1x</span>
+        <span id="g-step">1 / 18</span>
+        <span>❤️ <b id="g-life">5</b></span>
+      </div>
+      <div class="timer-wrap"><div class="timer-fill" id="g-bar"></div></div>
+      <div class="q-box" id="g-q">Soru yükleniyor...</div>
+      <div id="g-opts"></div>
+    </div>
+    <div>
+      <div class="jokers">
+        <div class="joker" id="jk-50" onclick="useFifty()">🌓 %50 ELE</div>
+        <div class="joker" id="jk-time" onclick="useTime()">⏳ +10 SN</div>
+        <div class="joker" id="jk-skip" onclick="useSkip()">⏭️ PAS GEÇ</div>
+      </div>
+      <button class="btn-out" onclick="endGame()">🏳️ YARIŞMAYI BİTİR</button>
     </div>
   </div>
-  <div id="g-scr" class="screen">
-    <div class="top"><button class="pill" onclick="quit()">✕ Çık</button><div class="tmr" id="tmr">20</div><div class="pill" id="prz">0 TL</div></div>
-    <div class="jokers"><button class="jkr" id="j50" onclick="j50()">%50</button><button class="jkr" id="jau" onclick="jau()">👥 Seyirci</button><button class="jkr" id="jph" onclick="jph()">📞 Uzman</button></div>
-    <div class="qbox"><div id="qcat" style="font-size:10px;color:#f5c542;margin-bottom:5px;font-weight:800">SORU 1/15</div><div id="qtxt" style="font-size:16px;font-weight:600">Yükleniyor...</div></div>
-    <div class="opts" id="opts"></div>
-  </div>
-  <div id="e-scr" class="screen" style="justify-content:center;text-align:center">
-    <div id="e-ico" style="font-size:54px;margin-bottom:8px">🏆</div>
-    <h2 id="e-tit" style="color:#f5c542;margin-bottom:6px">Yarışma Bitti</h2>
-    <p id="e-sub" style="color:#cbd5e1;font-size:14px;margin-bottom:14px"></p>
-    <div class="stats" style="grid-template-columns:1fr"><div><span>KAZANILAN ÖDÜL</span><strong id="e-win">0 TL</strong></div></div>
-    <button class="btn" onclick="go('c-scr')">🔄 YENİ BÖLÜM SEÇ</button>
-    <button class="btn-out" onclick="go('m-scr')">🏠 Ana Menü</button>
-  </div>
-</div>
-<div id="mod" class="mod"><div class="mbox"><h3 id="mtit" style="color:#f5c542;margin-bottom:8px"></h3><div id="mbod" style="color:#e2e8f0;font-size:14px"></div><button class="btn" style="margin-top:12px" onclick="cmod()">Tamam</button></div></div>
-<script>
-const PRIZES=[500,1000,2000,3000,5000,10000,20000,35000,50000,100000,250000,500000,1000000,2500000,5000000];
-const FACTS=['İnsan beyni uyanıkken küçük bir LED ampulü yakabilecek kadar (20 watt) elektrik üretir.','Göbeklitepe, Mısır Piramitleri’nden yaklaşık 7.500 yıl daha eskidir.','İstanbul, hem Asya hem Avrupa kıtasında toprağı olan tek metropoldür.','Sağlıklı bir insan kalbi günde ortalama 100.000 kez atar.'];
-const QDB=[
-{c:'TARİH',q:'İstanbul hangi yıl fethedilmiştir?',o:['1453','1071','1299','1923'],a:0},{c:'TARİH',q:'Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?',o:['1920','1922','1923','1924'],a:2},{c:'TARİH',q:'Malazgirt Savaşı hangi yıl yapılmıştır?',o:['1071','1176','1243','1402'],a:0},{c:'TARİH',q:'Osmanlı Devleti’nin kurucusu kimdir?',o:['Orhan Bey','Osman Bey','Fatih Sultan Mehmet','Yavuz Sultan Selim'],a:1},{c:'TARİH',q:'TBMM hangi tarihte açılmıştır?',o:['19 Mayıs 1919','23 Nisan 1920','30 Ağustos 1922','29 Ekim 1923'],a:1},
-{c:'COĞRAFYA',q:'Türkiye’nin yüzölçümü en büyük ili hangisidir?',o:['Ankara','Konya','Sivas','Erzurum'],a:1},{c:'COĞRAFYA',q:'Dünyanın en uzun nehri hangisidir?',o:['Amazon','Nil','Fırat','Mississippi'],a:1},{c:'COĞRAFYA',q:'Türkiye’nin en yüksek dağı hangisidir?',o:['Erciyes','Uludağ','Ağrı Dağı','Kaçkar'],a:2},{c:'COĞRAFYA',q:'Japonya’nın başkenti neresidir?',o:['Pekin','Seul','Tokyo','Bangkok'],a:2},{c:'COĞRAFYA',q:'Türkiye’nin en büyük gölü hangisidir?',o:['Tuz Gölü','Van Gölü','Beyşehir Gölü','Eğirdir Gölü'],a:1},
-{c:'SAĞLIK',q:'Yetişkin bir insanın vücudunda kaç kemik vardır?',o:['106','206','306','406'],a:1},{c:'SAĞLIK',q:'Güneş ışığıyla vücutta sentezlenen vitamin hangisidir?',o:['A Vitamini','B12 Vitamini','C Vitamini','D Vitamini'],a:3},{c:'SAĞLIK',q:'Suyun kimyasal formülü nedir?',o:['CO2','H2O','O2','NaCl'],a:1},{c:'SAĞLIK',q:'Güneş sistemindeki en büyük gezegen hangisidir?',o:['Mars','Satürn','Jüpiter','Venüs'],a:2},{c:'SAĞLIK',q:'İnsan vücudundaki en büyük organ hangisidir?',o:['Karaciğer','Beyin','Deri','Akciğer'],a:2},
-{c:'EDEBİYAT',q:'İstiklal Marşı’mızın şairi kimdir?',o:['Mehmet Akif Ersoy','Namık Kemal','Ziya Gökalp','Yahya Kemal'],a:0},{c:'EDEBİYAT',q:'Mona Lisa tablosu kime aittir?',o:['Picasso','Van Gogh','Leonardo da Vinci','Michelangelo'],a:2},{c:'EDEBİYAT',q:'"Suç ve Ceza" romanının yazarı kimdir?',o:['Tolstoy','Dostoyevski','Çehov','Gogol'],a:1},{c:'EDEBİYAT',q:'"İnce Memed" romanının yazarı kimdir?',o:['Orhan Pamuk','Yaşar Kemal','Sabahattin Ali','Reşat Nuri'],a:1},{c:'EDEBİYAT',q:'"Küçük Prens" kitabının yazarı kimdir?',o:['Victor Hugo','Saint-Exupéry','Jules Verne','Albert Camus'],a:1},
-{c:'YETENEK',q:'Bir futbol maçı uzatmalar hariç kaç dakika sürer?',o:['60','80','90','100'],a:2},{c:'YETENEK',q:'Satrançta başlangıçta her oyuncunun kaç taşı vardır?',o:['12','16','20','24'],a:1},{c:'YETENEK',q:'Bir yılda kaç hafta vardır?',o:['48','50','52','54'],a:2},{c:'YETENEK',q:'Basketbolda bir takım sahada kaç oyuncuyla oynar?',o:['5','6','7','11'],a:0},{c:'YETENEK',q:'Olimpiyat halkaları kaç tanedir?',o:['4','5','6','7'],a:1}
-];
-let tot=Number(localStorage.getItem('bk_tot')||0),hi=Number(localStorage.getItem('bk_hi')||0),prof=JSON.parse(localStorage.getItem('bk_prof')||'{"n":"Yarışmacı","c":"Konya"}');
-let qList=[],idx=0,tm=20,iv=null,lock=false;
-const fmt=n=>n.toLocaleString('tr-TR')+' TL';
-function upd(){document.getElementById('t-sc').textContent=fmt(tot);document.getElementById('h-sc').textContent=fmt(hi);document.getElementById('p-lbl').textContent='👤 '+prof.n+' • '+prof.c+' ✏️'}
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('act'));document.getElementById(id).classList.add('act');if(id==='m-scr')upd()}
-function editProf(){const n=prompt('Adın:',prof.n);if(n!==null){const c=prompt('Şehrin:',prof.c)||prof.c;prof={n:n.trim()||'Yarışmacı',c:c.trim()||'Konya'};localStorage.setItem('bk_prof',JSON.stringify(prof));upd()}}
-function start(cat){let p=cat==='ALL'?[...QDB]:QDB.filter(x=>x.c===cat);while(p.length<15)p=p.concat([...QDB]);qList=p.sort(()=>Math.random()-0.5).slice(0,15);idx=0;['j50','jau','jph'].forEach(i=>document.getElementById(i).disabled=false);go('g-scr');loadQ()}
-function loadQ(){lock=false;clearInterval(iv);const q=qList[idx];document.getElementById('qcat').textContent=q.c+' • SORU '+(idx+1)+'/15';document.getElementById('qtxt').textContent=q.q;document.getElementById('prz').textContent=fmt(idx>0?PRIZES[idx-1]:0);const b=document.getElementById('opts');b.innerHTML='';['A','B','C','D'].forEach((l,i)=>{const btn=document.createElement('button');btn.className='opt';btn.innerHTML='<b>'+l+')</b> '+q.o[i];btn.onclick=()=>ans(i,btn);b.appendChild(btn)});tm=20;document.getElementById('tmr').textContent=tm;iv=setInterval(()=>{tm--;document.getElementById('tmr').textContent=tm;if(tm<=0){clearInterval(iv);endG(false,'Süre doldu! Doğru: '+q.o[q.a])}},1000)}
-function ans(i,btn){if(lock)return;lock=true;clearInterval(iv);const q=qList[idx],bs=document.querySelectorAll('.opt');if(i===q.a){btn.classList.add('ok');setTimeout(()=>{idx++;if(idx>=15)endG(true,'TEBRİKLER 15/15 ŞAMPİYON!');else loadQ()},800)}else{btn.classList.add('no');bs[q.a].classList.add('ok');setTimeout(()=>endG(false,'Yanlış! Doğru: '+q.o[q.a]),1100)}}
-function endG(win,msg){clearInterval(iv);let w=win?PRIZES[14]:(idx>=10?PRIZES[9]:(idx>=5?PRIZES[4]:0));tot+=w;if(w>hi)hi=w;localStorage.setItem('bk_tot',tot);localStorage.setItem('bk_hi',hi);document.getElementById('e-ico').textContent=win?'👑':'🏁';document.getElementById('e-tit').textContent=win?'ŞAMPİYON!':'Yarışma Bitti';document.getElementById('e-sub').textContent=msg;document.getElementById('e-win').textContent=fmt(w);go('e-scr')}
-function quit(){clearInterval(iv);go('m-scr')}
-function j50(){document.getElementById('j50').disabled=true;const a=qList[idx].a;let c=0;document.querySelectorAll('.opt').forEach((b,i)=>{if(i!==a&&c<2){b.classList.add('hide');c++}})}
-function jau(){document.getElementById('jau').disabled=true;const a=qList[idx].a;openM('Seyirci Oylaması','Seyircilerin %64’ü <b>'+['A','B','C','D'][a]+'</b> şıkkını seçti.')}
-function jph(){document.getElementById('jph').disabled=true;const q=qList[idx];openM('Uzman Görüşü','Uzman: Kesinlikle <b>'+['A','B','C','D'][q.a]+') '+q.o[q.a]+'</b>')}
-function showFact(){openM('💡 Biliyor Muydunuz?',FACTS[Math.floor(Math.random()*FACTS.length)])}
-function showLad(){openM('🏆 Ödül Merdiveni','<div>'+PRIZES.map((p,i)=>''+(i+1)+'. Soru: <b>'+fmt(p)+'</b>').reverse().join('<br>')+'</div>')}
-function openM(t,h){document.getElementById('mtit').textContent=t;document.getElementById('mbod').innerHTML=h;document.getElementById('mod').classList.add('show')}
-function cmod(){document.getElementById('mod').classList.remove('show')}
-upd();
-</script>
-</body>
-</html>
+
+  <!-- MARKET EKRANI -->
+  <div id="scr-shop" class="screen">
+    <div>
+      <div class="top-pill">
+        <span>🛒 Altın Market</span>
+        <span>🪙 <b id="sh-coin" style="color:#fde047">250</b></span>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="font-weight:800;font-size:14px">❤️ +3 Ekstra Can</div>
+          <div style="font-size:11px;color:#94a3b8">Yarışmaya kesintisiz devam et</div>
+        </div>
+        <button class="shop-btn" onclick="buyItem('life',150)">150 🪙</button>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="font-weight:800;font-size:14px">🎒 Full Joker Paketi</div>
+          <div style="font-size:11px;color:#94a3b8">Aktif oyunda tüm jokerleri yeniler</div>
+        </div>
+        <button class="shop-btn" onclick="buyItem('joker',200)">200 🪙</button>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="font-weight:800;font-size:14px">👑 VIP Usta Rozeti</div>
+          <div style="font-size:11px;color:#94a3b8">+500 Kalıcı Prestij Puanı</div>
+        </div>
+        <button class="shop-btn" onclick="buyItem('vip',400)">400 🪙</button>
+      </div>
+    </div>
