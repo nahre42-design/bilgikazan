@@ -40,11 +40,13 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
 .jk.used{opacity:.28;border-color:#4b5563;color:#6b7280;pointer-events:none}
 .lrow,.srow{display:flex;justify-content:space-between;align-items:center;background:#04060b;border:1px solid #b88928;padding:10px 12px;border-radius:11px;margin-bottom:7px;font-size:13px}
 .buy{background:#f5c542;color:#05080f;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer}
+.sec-title{text-align:center;color:#00e5ff;font-size:18px;font-weight:900;margin:8px 0 12px}
 </style>
 </head>
 <body>
 <div class="outer"><div class="inner">
 
+<!-- ANA EKRAN -->
 <div id="s-home" class="scr act">
   <div>
     <div class="hdr">
@@ -77,55 +79,45 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
     <div class="st-wrap"><div class="st-box"><div><span>TOPLAM PUAN</span><strong id="u-scr">0</strong></div><div><span>DOĞRU ORANI</span><strong id="u-acc">%0</strong></div><div><span>REKOR SERİ</span><strong id="u-str">0x</strong></div></div></div>
     <button class="bgold" onclick="startQ('all')">⚡ BÜYÜK BULUŞMA BAŞLAT</button>
     <button class="bdark" onclick="go('s-cats')">📚 KATEGORİ SEÇ (ÖZEL TUR)</button>
-    <div class="r2"><button class="bdark" onclick="go('s-shop')">🛒 MARKET</button><button class="bdark" onclick="go('s-lead')">🏅 SIRALAMA</button></div>
-    <button class="bgold" style="margin-bottom:0" onclick="spin()">🎡 ÇARKI FELEK ÇEVİR (GÜNLÜK)</button>
-  </div>
-</div>
-
-<div id="s-cats" class="scr">
-  <div>
-    <div class="pill"><span style="color:#fde68a">📚 Kategori Seçimi</span><span style="color:#00e5ff;cursor:pointer" onclick="go('s-home')">✖ Kapat</span></div>
-    <div class="g2">
-      <div class="cat" onclick="startQ('genel')"><span>🌍</span>Genel Kültür</div>
-      <div class="cat" onclick="startQ('tarih')"><span>🏛️</span>Tarih</div>
-      <div class="cat" onclick="startQ('bilim')"><span>🔬</span>Bilim & Teknoloji</div>
-      <div class="cat" onclick="startQ('cografya')"><span>🗺️</span>Coğrafya</div>
+    <div class="r2">
+      <button class="bdark" onclick="go('s-shop')">🛒 MARKET</button>
+      <button class="bdark" onclick="go('s-lead')">🏆 SIRALAMA</button>
     </div>
   </div>
-  <button class="bdark" style="margin-bottom:0" onclick="go('s-home')">⬅ ANA MENÜYE DÖN</button>
+  <div style="text-align:center;font-size:10px;color:#64748b;margin-top:4px">© 2026 NAHRE42 STÜDYO</div>
 </div>
 
+<!-- KATEGORİ EKRANI -->
+<div id="s-cats" class="scr">
+  <div>
+    <div class="sec-title">📚 KATEGORİ SEÇİN</div>
+    <div class="g2">
+      <div class="cat" onclick="startQ('tarih')"><span>🏛️</span>TARİH</div>
+      <div class="cat" onclick="startQ('cografya')"><span>🌍</span>COĞRAFYA</div>
+      <div class="cat" onclick="startQ('bilim')"><span>🔬</span>BİLİM & TEKNİK</div>
+      <div class="cat" onclick="startQ('kultur')"><span>🎭</span>GENEL KÜLTÜR</div>
+    </div>
+  </div>
+  <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+</div>
+
+<!-- YARIŞMA EKRANI -->
 <div id="s-game" class="scr">
   <div>
-    <div class="pill"><span id="g-cat" style="color:#00e5ff">Kategori</span><span id="g-cmb" style="color:#fde047">1x Seri</span><span>❤️ <b id="g-lf">5</b></span></div>
-    <div class="t-trk"><div class="t-bar" id="g-bar"></div></div>
-    <div class="qcard" id="g-q">Soru yükleniyor...</div>
-    <div id="g-ops"></div>
+    <div class="pill"><span>Soru <b id="q-num">1</b>/10</span><span>⏱️ <b id="q-sec" style="color:#00e5ff">20</b>s</span><span>❤️ <b id="g-life">5</b></span></div>
+    <div class="t-trk"><div id="t-bar" class="t-bar"></div></div>
+    <div id="q-txt" class="qcard">Soru yükleniyor...</div>
+    <div id="opts"></div>
+    <div class="jk-row">
+      <div id="jk-50" class="jk" onclick="use50()">✂️ %50 ELİME</div>
+      <div id="jk-tm" class="jk" onclick="useTm()">⏳ +15 SANİYE</div>
+      <div id="jk-sk" class="jk" onclick="useSk()">⏭️ SORU GEÇ</div>
+    </div>
   </div>
-  <div>
-    <div class="jk-row"><div class="jk" id="j50" onclick="use50()">🌓 %50 ELE</div><div class="jk" id="jtm" onclick="useTm()">⏳ +10 SN</div><div class="jk" id="jsk" onclick="useSk()">⏭️ PAS GEÇ</div></div>
-    <button class="bdark" style="margin-bottom:0" onclick="endG()">🏳️ YARIŞMAYI BİTİR</button>
-  </div>
+  <button class="bdark" onclick="endQ(true)">🚪 YARIŞMADAN ÇIK</button>
 </div>
 
+<!-- MARKET EKRANI -->
 <div id="s-shop" class="scr">
   <div>
-    <div class="pill"><span style="color:#fde68a">🛒 Altın Market</span><span>🪙     <div class="pill"><span style="color:#fde68a">🛒 Altın Market</span><span>🪙 <b id="sh-c" style="color:#fde047">250</b></span></div>
-    <div class="srow"><div><b>❤️ +3 Ekstra Can</b><div style="font-size:11px;color:#94a3b8">Yarışmaya kesintisiz devam et</div></div><button class="buy" onclick="buy('lf',150)">150 🪙</button></div>
-    <div class="srow"><div><b>🎒 Full Joker Paketi</b><div style="font-size:11px;color:#94a3b8">Tüm jokerleri yeniden aktif eder</div></div><button class="buy" onclick="buy('jk',200)">200 🪙</button></div>
-    <div class="srow"><div><b>💠 Selçuklu Usta Rozeti</b><div style="font-size:11px;color:#94a3b8">+500 Kalıcı Prestij Puanı</div></div><button class="buy" onclick="buy('vp',400)">400 🪙</button></div>
-  </div>
-  <button class="bdark" style="margin-bottom:0" onclick="go('s-home')">⬅ ANA MENÜYE DÖN</button>
-</div>
-
-<div id="s-lead" class="scr">
-  <div>
-    <div class="pill"><span style="color:#fde68a">🏅 Küresel Sıralama</span><span style="color:#00e5ff;cursor:pointer" onclick="go('s-home')">✖ Kapat</span></div>
-    <div id="l-lst"></div>
-  </div>
-  <button class="bdark" style="margin-bottom:0" onclick="go('s-home')">⬅ ANA MENÜYE DÖN</button>
-</div>
-
-</div></div>
-
-<script>
+    <div class="sec-title">🛒 ALTIN MARKETİ</div>
