@@ -11,41 +11,51 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
 .inner{border:1.5px solid #e5b94c;border-radius:21px;padding:8px 13px 11px;background:radial-gradient(circle at 50% 20%,#13314f 0%,#050a14 56%,#020408 100%);flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .scr{display:none;flex-direction:column;flex:1;justify-content:space-between}
 .scr.act{display:flex}
-.hdr{text-align:center;margin-bottom:4px}
-.mihrab{width:100%;max-width:295px;margin:0 auto;display:flex;justify-content:center;filter:drop-shadow(0 6px 14px rgba(212,175,55,.45))}
-.studio{font-size:10px;letter-spacing:2.4px;color:#f3cf7a;font-weight:800;margin-top:1px}
-.title{font-size:29px;font-weight:900;color:#00e5ff;text-shadow:0 0 14px rgba(0,229,255,.55);line-height:1.1}
-.pill{display:flex;justify-content:space-between;align-items:center;background:#04060b;border:1.3px solid #c99e38;border-radius:25px;padding:7px 14px;margin-bottom:7px;font-size:12px;font-weight:700}
-.st-wrap{background:#04060b;border:1.5px solid #e5b94c;border-radius:12px;padding:3px;margin-bottom:8px}
-.st-box{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:1px solid #9c7424;border-radius:9px;padding:7px 4px;text-align:center}
-.st-box span{display:block;font-size:9px;color:#e5b94c;margin-bottom:2px;font-weight:800}
-.st-box strong{font-size:16px;font-weight:900}
-.bgold{background:#04060b;color:#fde68a;border:2px solid #f5c542;border-radius:14px;padding:11px 10px;font-size:13.5px;font-weight:900;width:100%;margin-bottom:7px;cursor:pointer;box-shadow:0 0 14px rgba(245,197,66,.3)}
-.bdark{background:#04060b;color:#f3cf7a;border:1.4px solid #b88928;border-radius:14px;padding:10px;font-size:12px;font-weight:800;width:100%;margin-bottom:7px;cursor:pointer}
-.bgold:active,.bdark:active,.cat:active,.opt:active,.jk:active,.buy:active{transform:scale(.97)}
+.hdr{text-align:center;margin-bottom:3px}
+.mihrab{width:100%;max-width:265px;margin:0 auto;display:flex;justify-content:center;filter:drop-shadow(0 6px 14px rgba(212,175,55,.45))}
+.studio{font-size:9.5px;letter-spacing:2.3px;color:#f3cf7a;font-weight:800;margin-top:1px}
+.title{font-size:27px;font-weight:900;color:#00e5ff;text-shadow:0 0 14px rgba(0,229,255,.55);line-height:1.1}
+.pill{display:flex;justify-content:space-between;align-items:center;background:#04060b;border:1.3px solid #c99e38;border-radius:25px;padding:6px 13px;margin-bottom:6px;font-size:11.5px;font-weight:700}
+.st-wrap{background:#04060b;border:1.5px solid #e5b94c;border-radius:12px;padding:3px;margin-bottom:7px}
+.st-box{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:1px solid #9c7424;border-radius:9px;padding:6px 4px;text-align:center}
+.st-box span{display:block;font-size:8.5px;color:#e5b94c;margin-bottom:1px;font-weight:800}
+.st-box strong{font-size:15px;font-weight:900}
+.bgold{background:#04060b;color:#fde68a;border:2px solid #f5c542;border-radius:13px;padding:10px;font-size:13px;font-weight:900;width:100%;margin-bottom:6px;cursor:pointer;box-shadow:0 0 14px rgba(245,197,66,.3)}
+.bcyan{background:#04060b;color:#00e5ff;border:1.6px solid #00e5ff;border-radius:13px;padding:9px;font-size:12px;font-weight:800;width:100%;margin-bottom:6px;cursor:pointer}
+.bpurp{background:linear-gradient(135deg,#2e1065,#04060b);color:#e9d5ff;border:1.6px solid #c084fc;border-radius:13px;padding:9px;font-size:12px;font-weight:900;width:100%;margin-bottom:6px;cursor:pointer;box-shadow:0 0 12px rgba(192,132,252,.3)}
+.bdark{background:#04060b;color:#f3cf7a;border:1.4px solid #b88928;border-radius:13px;padding:9px;font-size:11.5px;font-weight:800;width:100%;margin-bottom:6px;cursor:pointer}
+.bgold:active,.bcyan:active,.bpurp:active,.bdark:active,.cat:active,.opt:active,.jk:active,.buy:active{transform:scale(.97)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
-.cat{background:#04060b;border:1.5px solid #d4af37;border-radius:14px;padding:18px 8px;color:#fde68a;font-size:13.5px;font-weight:800;text-align:center;cursor:pointer}
-.cat span{display:block;font-size:26px;margin-bottom:6px}
-.t-trk{width:100%;height:7px;background:#111827;border-radius:7px;overflow:hidden;margin-bottom:10px;border:1px solid #374151}
-.t-bar{height:100%;width:100%;background:linear-gradient(90deg,#00e5ff,#f5c542);transition:width 1s linear}
-.qcard{background:#04060b;border:1.5px solid #f5c542;border-radius:16px;padding:16px 13px;text-align:center;font-size:15px;font-weight:700;line-height:1.45;margin-bottom:11px;min-height:105px;display:flex;align-items:center;justify-content:center}
-.opt{background:#04060b;border:1.5px solid #b88928;border-radius:12px;padding:12px 13px;color:#f8fafc;font-size:13.5px;font-weight:700;width:100%;margin-bottom:7px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.cat{background:#04060b;border:1.5px solid #d4af37;border-radius:13px;padding:13px 6px;color:#fde68a;font-size:12px;font-weight:800;text-align:center;cursor:pointer}
+.cat span{display:block;font-size:21px;margin-bottom:4px}
+.qcard{background:#04060b;border:1.5px solid #f5c542;border-radius:16px;padding:17px 13px;text-align:center;font-size:15px;font-weight:700;line-height:1.45;margin-bottom:10px;min-height:105px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.sp-badge{background:#581c87;color:#f3e8ff;border:1px solid #c084fc;font-size:10px;padding:2px 9px;border-radius:12px;font-weight:900;letter-spacing:1px}
+.kcard{background:linear-gradient(145deg,#09192b,#04060b);border:2px solid #00e5ff;border-radius:18px;padding:18px 14px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;box-shadow:0 0 18px rgba(0,229,255,.25);margin:8px 0}
+.kcat{font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:900;text-transform:uppercase;border:1px solid #b88928;padding:3px 10px;border-radius:20px}
+.kq{font-size:15px;color:#e2e8f0;font-weight:700;line-height:1.4}
+.ka{font-size:17px;color:#00e5ff;font-weight:900;background:#062033;border:1px solid #00e5ff;padding:8px 14px;border-radius:11px}
+.opt{background:#04060b;border:1.5px solid #b88928;border-radius:12px;padding:11px 13px;color:#f8fafc;font-size:13.5px;font-weight:700;width:100%;margin-bottom:7px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
 .opt b{color:#f5c542;min-width:22px}
 .opt.ok{background:#065f46;border-color:#10b981}
 .opt.no{background:#991b1b;border-color:#ef4444}
 .opt.dim{opacity:.22;pointer-events:none}
-.jk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 9px}
+.jk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:5px 0 8px}
 .jk{background:#04060b;border:1.5px solid #00e5ff;color:#00e5ff;border-radius:10px;padding:8px 4px;font-size:11px;font-weight:800;text-align:center;cursor:pointer}
 .jk.used{opacity:.28;border-color:#4b5563;color:#6b7280;pointer-events:none}
-.lrow,.srow{display:flex;justify-content:space-between;align-items:center;background:#04060b;border:1px solid #b88928;padding:10px 12px;border-radius:11px;margin-bottom:7px;font-size:13px}
-.buy{background:#f5c542;color:#05080f;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer}
-.sec-title{text-align:center;color:#00e5ff;font-size:18px;font-weight:900;margin:8px 0 12px}
-.whl-box{position:relative;width:240px;height:240px;margin:10px auto 14px}
+.lrow,.srow{display:flex;justify-content:space-between;align-items:center;background:#04060b;border:1px solid #b88928;padding:9px 11px;border-radius:11px;margin-bottom:6px;font-size:12.5px}
+.buy{background:#f5c542;color:#05080f;border:none;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:900;cursor:pointer}
+.sec-title{text-align:center;color:#00e5ff;font-size:17px;font-weight:900;margin:6px 0 9px}
+.pz-wrap{position:relative;width:270px;height:270px;margin:8px auto;border:3px solid #f5c542;border-radius:16px;overflow:hidden;box-shadow:0 0 25px rgba(245,197,66,.45);background:#04060b}
+.pz-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.pz-tile{background:#071324;border:1px solid #1e3a5f;display:flex;align-items:center;justify-content:center;font-size:20px;color:#38bdf8;font-weight:900;transition:all .6s ease}
+.pz-tile.open{opacity:0;transform:scale(0.5);pointer-events:none}
+.whl-box{position:relative;width:225px;height:225px;margin:6px auto 10px}
 .whl-ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #00e5ff;z-index:10;filter:drop-shadow(0 0 6px #00e5ff)}
 .whl{width:100%;height:100%;border-radius:50%;border:5px solid #f5c542;box-shadow:0 0 22px rgba(245,197,66,.5);background:conic-gradient(#065f46 0deg 60deg,#1e3a8a 60deg 120deg,#991b1b 120deg 180deg,#78350f 180deg 240deg,#0f766e 240deg 300deg,#4c1d95 300deg 360deg);transition:transform 4s cubic-bezier(.17,.67,.12,.99);position:relative}
 .whl-lbl{position:absolute;top:50%;left:50%;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;transform-origin:0 0}
-.whl-mid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#04060b;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:5}
+.whl-mid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#04060b;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:5}
 </style>
 </head>
 <body>
@@ -54,7 +64,7 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
   <div>
     <div class="hdr">
       <div class="mihrab">
-        <svg width="290" height="145" viewBox="0 0 290 145">
+        <svg width="260" height="126" viewBox="0 0 290 145">
           <defs>
             <linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff8c9"/><stop offset="45%" stop-color="#e5b94c"/><stop offset="100%" stop-color="#8c620a"/></linearGradient>
             <linearGradient id="tq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#188da8"/><stop offset="100%" stop-color="#062836"/></linearGradient>
@@ -79,40 +89,98 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
       <div class="title">BilgiKazan</div>
     </div>
     <div class="pill"><span>🎖️ <b id="u-rnk">Çaylak</b></span><span>🪙 <b id="u-coin" style="color:#fde047">250</b></span><span>❤️ <b id="u-life">5</b></span><span style="cursor:pointer" onclick="tglSnd()" id="u-snd">🔊</span></div>
-    <div class="st-wrap"><div class="st-box"><div><span>TOPLAM PUAN</span><strong id="u-scr">0</strong></div><div><span>DOĞRU ORANI</span><strong id="u-acc">%0</strong></div><div><span>REKOR SERİ</span><strong id="u-str">0x</strong></div></div></div>
-    <button class="bgold" onclick="startQ('all')">⚡ BÜYÜK BULUŞMA BAŞLAT</button>
-    <button class="bdark" onclick="go('s-cats')">📚 KATEGORİ SEÇ (ÖZEL TUR)</button>
+    <div class="st-wrap"><div class="st-box"><div><span>TOPLAM PUAN</span><strong id="u-scr">0</strong></div><div><span>DOĞRU ORANI</span><strong id="u-acc">%0</strong></div><div><span>YAPBOZ PARÇA</span><strong id="u-pz">0/9</strong></div></div></div>
+    <button class="bgold" onclick="startQ('all')">⚡ BÜYÜK BULUŞMA (KARIŞIK TUR)</button>
+    <div class="r2">
+      <button class="bcyan" onclick="go('s-cats')">📚 KATEGORİLER</button>
+      <button class="bpurp" onclick="startSurp()">🎁 SÜRPRİZ SORU (2X)</button>
+    </div>
+    <div class="r2">
+      <button class="bdark" onclick="openPuz()">🧩 TARİH YAPBOZU</button>
+      <button class="bdark" onclick="openCards()">🃏 BİLGİ KARTLARI</button>
+    </div>
     <div class="r3">
       <button class="bdark" onclick="go('s-wheel')">🎡 ÇARK</button>
       <button class="bdark" onclick="go('s-shop')">🛒 MARKET</button>
       <button class="bdark" onclick="go('s-lead')">🏆 LİDER</button>
     </div>
   </div>
-  <div style="text-align:center;font-size:10px;color:#64748b;margin-top:4px">© 2026 NAHRE42 STÜDYO</div>
+  <div style="text-align:center;font-size:9.5px;color:#64748b;margin-top:2px">© 2026 NAHRE42 STÜDYO</div>
 </div>
 
 <div id="s-cats" class="scr">
   <div>
     <div class="sec-title">📚 KATEGORİ SEÇİN</div>
     <div class="g2">
-      <div class="cat" onclick="startQ('tarih')"><span>🏛️</span>TARİH</div>
+      <div class="cat" onclick="startQ('tarih')"><span>🏛️</span>TARİH (YAPBOZLU)</div>
       <div class="cat" onclick="startQ('cografya')"><span>🌍</span>COĞRAFYA</div>
       <div class="cat" onclick="startQ('bilim')"><span>🔬</span>BİLİM & TEKNİK</div>
       <div class="cat" onclick="startQ('kultur')"><span>🎭</span>GENEL KÜLTÜR</div>
+      <div class="cat" onclick="startQ('islam')"><span>🕌</span>İSLAM & KÜLTÜR</div>
+      <div class="cat" onclick="startQ('spor')"><span>⚽</span>SPOR DÜNYASI</div>
     </div>
+  </div>
+  <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+</div>
+
+<div id="s-puz" class="scr">
+  <div>
+    <div class="sec-title">🧩 TARİH YAPBOZ TABLOSU</div>
+    <div class="pill"><span>Açılan Parça: <b id="pz-cnt" style="color:#fde047">0 / 9</b></span><span>Ödül: <b style="color:#00e5ff">1000P + 300🪙</b></span></div>
+    <div class="pz-wrap">
+      <svg width="270" height="270" viewBox="0 0 270 270">
+        <defs>
+          <radialGradient id="bgP" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#0e7490"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#090d16"/></radialGradient>
+          <linearGradient id="gldP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/></linearGradient>
+        </defs>
+        <rect width="270" height="270" fill="url(#bgP)"/>
+        <circle cx="135" cy="135" r="115" fill="none" stroke="url(#gldP)" stroke-width="3" stroke-dasharray="8 4"/>
+        <circle cx="135" cy="135" r="95" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+        <g transform="translate(135,135)">
+          <rect x="-62" y="-62" width="124" height="124" fill="rgba(15,23,42,0.75)" stroke="url(#gldP)" stroke-width="4"/>
+          <rect x="-62" y="-62" width="124" height="124" fill="rgba(15,23,42,0.75)" stroke="url(#gldP)" stroke-width="4" transform="rotate(45)"/>
+          <rect x="-42" y="-42" width="84" height="84" fill="#082f49" stroke="#00e5ff" stroke-width="2.5"/>
+          <rect x="-42" y="-42" width="84" height="84" fill="#082f49" stroke="#00e5ff" stroke-width="2.5" transform="rotate(45)"/>
+          <circle cx="0" cy="0" r="24" fill="#04060b" stroke="url(#gldP)" stroke-width="3"/>
+          <path d="M-3 -11 A11 11 0 1 0 -3 11 A8.5 8.5 0 1 1 -3 -11 Z" fill="#fef08a"/>
+          <polygon points="8,-4 10,0 14,0 11,3 12,7 8,4 4,7 5,3 2,0 6,0" fill="#00e5ff"/>
+        </g>
+        <text x="135" y="254" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900" letter-spacing="3">SELÇUKLU MİRASI</text>
+      </svg>
+      <div id="pz-grid" class="pz-grid"></div>
+    </div>
+    <div id="pz-msg" style="text-align:center;font-size:12px;color:#fde68a;margin:6px 0;font-weight:700">Tarih sorularını doğru bilerek parçaları açın!</div>
+    <button class="bgold" onclick="startQ('tarih')">🏛️ TARİH SORUSU ÇÖZ & PARÇA AÇ</button>
+  </div>
+  <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+</div>
+
+<div id="s-cards" class="scr">
+  <div>
+    <div class="sec-title">🃏 BİLGİ KARTLARI</div>
+    <div class="pill"><span>Kart <b id="k-idx">1</b> / <b id="k-tot">60</b></span><span style="color:#00e5ff">Süresiz Okuma</span></div>
+    <div class="kcard">
+      <div id="k-cat" class="kcat">TARİH</div>
+      <div id="k-q" class="kq">Yükleniyor...</div>
+      <div id="k-a" class="ka">Yükleniyor...</div>
+    </div>
+    <div class="r2">
+      <button class="bdark" onclick="mvCard(-1)">⬅️ ÖNCEKİ</button>
+      <button class="bcyan" onclick="mvCard(1)">SONRAKİ ➡️</button>
+    </div>
+    <button class="bgold" onclick="rndCard()">🎲 RASTGELE BİLGİ KARTI</button>
   </div>
   <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
 </div>
 
 <div id="s-game" class="scr">
   <div>
-    <div class="pill"><span>Soru <b id="q-num">1</b>/10</span><span>⏱️ <b id="q-sec" style="color:#00e5ff">20</b>s</span><span>❤️ <b id="g-life">5</b></span></div>
-    <div class="t-trk"><div id="t-bar" class="t-bar"></div></div>
+    <div class="pill"><span id="q-info">Soru <b id="q-num">1</b>/10</span><span style="color:#00e5ff">⏳ GİZLİ SÜRE</span><span>❤️ <b id="g-life">5</b></span></div>
     <div id="q-txt" class="qcard">Soru yükleniyor...</div>
     <div id="opts"></div>
     <div class="jk-row">
       <div id="jk-50" class="jk" onclick="use50()">✂️ %50 ELİME</div>
-      <div id="jk-tm" class="jk" onclick="useTm()">⏳ +15 SANİYE</div>
+      <div id="jk-tm" class="jk" onclick="useTm()">⏳ +15 SN EKLE</div>
       <div id="jk-sk" class="jk" onclick="useSk()">⏭️ SORU GEÇ</div>
     </div>
   </div>
@@ -126,14 +194,15 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
     <div class="whl-box">
       <div class="whl-ptr"></div>
       <div id="whl" class="whl">
-        <div class="whl-lbl" style="transform:rotate(-60deg) translate(42px,-8px)">+100🪙</div>
-        <div class="whl-lbl" style="transform:rotate(0deg) translate(42px,-8px)">+1❤️</div>
-        <div class="whl-lbl" style="transform:rotate(60deg) translate(42px,-8px)">+250🪙</div>
-        <div class="whl-lbl" style="transform:rotate(120deg) translate(42px,-8px)">+500P</div>
-        <div class="whl-lbl" style="transform:rotate(180deg) translate(42px,-8px)">+50🪙</div>
-        <div class="whl-lbl" style="transform:rotate(240deg) translate(42px,-8px)">+2❤️</div>
+        <div class="whl-lbl" style="transform:rotate(-60deg) translate(40px,-8px)">+100🪙</div>
+        <div class="whl-lbl" style="transform:rotate(0deg) translate(40px,-8px)">+1❤️</div>
+        <div class="whl-lbl" style="transform:rotate(60deg) translate(40px,-8px)">+250🪙</div>
+        <div class="whl-lbl" style="transform:rotate(120deg) translate(40px,-8px)">+500P</div>
+        <div class="whl-lbl" style="transform:rotate(180deg) translate(40px,-8px)">+50🪙</div>
+        <div class="whl-lbl" style="transform:rotate(240deg) translate(40px,-8px)">+2❤️</div>
       </div>
       <div class="whl-mid">⭐</div>
+    </div>
     </div>
     <div id="w-msg" style="text-align:center;font-size:13px;color:#fde68a;min-height:20px;margin-bottom:8px;font-weight:700">Çevirme Ücreti: 50 Altın</div>
     <button id="w-btn" class="bgold" onclick="spinW()">🎡 ÇARKI ÇEVİR (50 🪙)</button>
@@ -147,6 +216,7 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
     <div class="pill"><span>Mevcut Altınınız:</span><span>🪙 <b id="s-coin" style="color:#fde047">250</b></span></div>
     <div class="srow"><div><b>❤️ +1 Ekstra Can</b><br><small style="color:#94a3b8">Hata yaptığınızda korur</small></div><button class="buy" onclick="buyLife()">100 🪙</button></div>
     <div class="srow"><div><b>❤️ Canları Tamamla (5)</b><br><small style="color:#94a3b8">Can sayınızı 5 yapar</small></div><button class="buy" onclick="buyFull()">350 🪙</button></div>
+    <div class="srow"><div><b>🎁 Hediye Altın Paketi</b><br><small style="color:#94a3b8">Hesabınıza +100 Altın ekler</small></div><button class="buy" onclick="buyGift()">ÜCRETSİZ</button></div>
   </div>
   <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
 </div>
@@ -161,27 +231,82 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
   </div>
   <button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
 </div>
+
 </div></div>
+
 <script>
 const DB=[
 {c:'tarih',q:'İstanbul kaç yılında fethedilmiştir?',o:['1453','1071','1299','1923'],a:0},
 {c:'tarih',q:'Türkiye Cumhuriyetinin ilk Cumhurbaşkanı kimdir?',o:['İsmet İnönü','Mustafa Kemal Atatürk','Kazım Karabekir','Fevzi Çakmak'],a:1},
 {c:'tarih',q:'Malazgirt Meydan Muharebesi hangi yıl yapılmıştır?',o:['1040','1071','1176','1243'],a:1},
+{c:'tarih',q:'Osmanlı Devleti hangi yılda kurulmuştur?',o:['1071','1299','1326','1453'],a:1},
+{c:'tarih',q:'Türkiye Büyük Millet Meclisi (TBMM) ne zaman açılmıştır?',o:['19 Mayıs 1919','23 Nisan 1920','30 Ağustos 1922','29 Ekim 1923'],a:1},
+{c:'tarih',q:'Miryokefalon Savaşı hangi Anadolu Selçuklu sultanı döneminde yapılmıştır?',o:['I. Alâeddin Keykubad','II. Kılıç Arslan','I. Mesud','Süleyman Şah'],a:1},
+{c:'tarih',q:'Preveze Deniz Zaferi hangi Osmanlı kaptan-ı deryası komutasında kazanılmıştır?',o:['Piri Reis','Turgut Reis','Barbaros Hayreddin Paşa','Kılıç Ali Paşa'],a:2},
+{c:'tarih',q:'İlk yazılı antlaşma olarak bilinen Kadeş Antlaşması hangi uygarlıklar arasında imzalanmıştır?',o:['Hititler - Mısırlılar','Sümerler - Babiller','Urartular - Asurlular','Lidyalılar - Persler'],a:0},
+{c:'tarih',q:'Parayı tarihte ilk kez icat edip kullanan uygarlık hangisidir?',o:['Frigler','İyonlar','Lidyalılar','Hititler'],a:2},
+{c:'tarih',q:'Cumhuriyet hangi tarihte ilan edilmiştir?',o:['23 Nisan 1920','30 Ağustos 1922','24 Temmuz 1923','29 Ekim 1923'],a:3},
+{c:'tarih',q:'Anadolu Selçuklu Devletinin kurucusu kimdir?',o:['Tuğrul Bey','Alparslan','Kutalmışoğlu Süleyman Şah','I. Kılıç Arslan'],a:2},
+{c:'tarih',q:'Anadolu Selçuklu Devletine en uzun süre başkentlik yapan şehir hangisidir?',o:['İznik','Sivas','Kayseri','Konya'],a:3},
+{c:'tarih',q:'Yazıyı tarihte ilk kez icat eden uygarlık hangisidir?',o:['Sümerler','Mısırlılar','Fenikeliler','Babiller'],a:0},
+{c:'tarih',q:'Orhun Yazıtları hangi Türk devletine aittir?',o:['Asya Hun','Uygur','II. Göktürk','Karahanlı'],a:2},
+{c:'tarih',q:'İslamiyeti resmi din olarak kabul eden ilk Türk devleti hangisidir?',o:['Gazneliler','Karahanlılar','Büyük Selçuklu','Tolunoğulları'],a:1},
+
 {c:'cografya',q:'Türkiyenin yüzölçümü en büyük ili hangisidir?',o:['Ankara','Sivas','Konya','Erzurum'],a:2},
 {c:'cografya',q:'Dünyanın en uzun nehri hangisidir?',o:['Amazon','Nil','Mississippi','Fırat'],a:1},
 {c:'cografya',q:'Türkiyenin en yüksek dağı hangisidir?',o:['Erciyes','Uludağ','Süphan','Ağrı Dağı'],a:3},
+{c:'cografya',q:'Türkiyenin en büyük gölü hangisidir?',o:['Tuz Gölü','Beyşehir Gölü','Van Gölü','Eğirdir Gölü'],a:2},
+{c:'cografya',q:'Karadeniz Bölgesinin en yüksek dağı hangisidir?',o:['Ilgaz Dağı','Kaçkar Dağı','Küre Dağları','Zigans Dağı'],a:1},
+{c:'cografya',q:'Türkiyenin en uzun akarsuyu hangisidir?',o:['Fırat','Dicle','Kızılırmak','Sakarya'],a:2},
+{c:'cografya',q:'Dünyanın yüzölçümü bakımından en büyük kıtası hangisidir?',o:['Afrika','Kuzey Amerika','Asya','Avrupa'],a:2},
+{c:'cografya',q:'Türkiyede en fazla yağış alan ilimiz hangisidir?',o:['Trabzon','Artvin','Rize','Ordu'],a:2},
+{c:'cografya',q:'Türkiyenin en büyük tatlı su gölü hangisidir?',o:['Van Gölü','Tuz Gölü','Beyşehir Gölü','Eğirdir Gölü'],a:2},
+{c:'cografya',q:'Meke Krater Gölü hangi ilimiz sınırları içerisindedir?',o:['Nevşehir','Konya','Niğde','Aksaray'],a:1},
+
 {c:'bilim',q:'Suyun kimyasal formülü nedir?',o:['CO2','H2O','O2','NaCl'],a:1},
 {c:'bilim',q:'Güneş sistemindeki en büyük gezegen hangisidir?',o:['Satürn','Mars','Jüpiter','Neptün'],a:2},
 {c:'bilim',q:'Işık hızı saniyede yaklaşık kaç kilometredir?',o:['150.000','300.000','450.000','600.000'],a:1},
+{c:'bilim',q:'İnsan vücudundaki en büyük organ hangisidir?',o:['Karaciğer','Akciğer','Deri','Kalp'],a:2},
+{c:'bilim',q:'Periyodik tabloda Altın elementinin simgesi nedir?',o:['Ag','Al','Au','Fe'],a:2},
+{c:'bilim',q:'Telefonun icadıyla tanınan bilim insanı kimdir?',o:['Thomas Edison','Nikola Tesla','Alexander Graham Bell','Guglielmo Marconi'],a:2},
+{c:'bilim',q:'Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne ad verilir?',o:['Solunum','Fotosentez','Terleme','Boşaltım'],a:1},
+{c:'bilim',q:'Elektrik akımının birimi nedir?',o:['Volt','Watt','Amper','Ohm'],a:2},
+{c:'bilim',q:'Ses dalgaları hangi ortamda yayılamaz?',o:['Katı','Sıvı','Gaz','Boşluk (Uzay)'],a:3},
+{c:'bilim',q:'Kızıl Gezegen olarak bilinen gezegen hangisidir?',o:['Venüs','Mars','Merkür','Jüpiter'],a:1},
+
 {c:'kultur',q:'İstiklal Marşının şairi kimdir?',o:['Mehmet Akif Ersoy','Yahya Kemal','Necip Fazıl','Namık Kemal'],a:0},
-{c:'kultur',q:'Bir futbol maçında bir takımda sahada kaç oyuncu bulunur?',o:['9','10','11','12'],a:2},
-{c:'kultur',q:'Satrançta kaç kare vardır?',o:['32','48','64','81'],a:2}
+{c:'kultur',q:'Satrançta kaç kare vardır?',o:['32','48','64','81'],a:2},
+{c:'kultur',q:'Suç ve Ceza romanının yazarı kimdir?',o:['Tolstoy','Dostoyevski','Çehov','Gogol'],a:1},
+{c:'kultur',q:'Mona Lisa tablosu hangi ünlü ressama aittir?',o:['Pablo Picasso','Vincent van Gogh','Leonardo da Vinci','Michelangelo'],a:2},
+{c:'kultur',q:'Kaplumbağa Terbiyecisi tablosu hangi ünlü Türk ressama aittir?',o:['İbrahim Çallı','Osman Hamdi Bey','Şeker Ahmed Paşa','Abidin Dino'],a:1},
+{c:'kultur',q:'Nobel Edebiyat Ödülünü kazanan ilk Türk yazar kimdir?',o:['Yaşar Kemal','Orhan Pamuk','Aziz Nesin','Elif Şafak'],a:1},
+{c:'kultur',q:'Mevlana Celaleddin-i Ruminin en ünlü eseri hangisidir?',o:['Divan-ı Kebir','Mesnevi','Fihi Ma Fih','Mektubat'],a:1},
+{c:'kultur',q:'Küçük Prens kitabının yazarı kimdir?',o:['Antoine de Saint-Exupery','Jules Verne','Lewis Carroll','Roald Dahl'],a:0},
+{c:'kultur',q:'Kürk Mantolu Madonna romanının yazarı kimdir?',o:['Sabahattin Ali','Peyami Safa','Ahmet Hamdi Tanpınar','Oğuz Atay'],a:0},
+{c:'kultur',q:'Bir günde toplam kaç dakika vardır?',o:['1240','1340','1440','1540'],a:2},
+
+{c:'islam',q:'Kuran-ı Kerimde kaç sure bulunmaktadır?',o:['110','112','114','116'],a:2},
+{c:'islam',q:'Kuran-ı Kerimin en uzun suresi hangisidir?',o:['Al-i İmran','Nisa','Bakara','Maide'],a:2},
+{c:'islam',q:'Kuran-ı Kerimin en kısa suresi hangisidir?',o:['İhlas','Kevser','Nas','Asr'],a:1},
+{c:'islam',q:'Hicret hangi yılda gerçekleşmiştir?',o:['571','610','622','632'],a:2},
+{c:'islam',q:'İslam tarihinde ilk ezanı okuyan sahabe kimdir?',o:['Hz. Ebubekir','Bilal-i Habeşi','Hz. Ali','Zeyd bin Sabit'],a:1},
+{c:'islam',q:'Kuran-ı Kerimi kitap (Mushaf) haline getiren ilk halife kimdir?',o:['Hz. Ebubekir','Hz. Ömer','Hz. Osman','Hz. Ali'],a:0},
+{c:'islam',q:'Bedir Savaşı hangi yılda yapılmıştır?',o:['622','624','625','627'],a:1},
+{c:'islam',q:'Mevlana Celaleddin-i Ruminin türbesi hangi ilimizdedir?',o:['Karaman','Konya','Kayseri','Eskişehir'],a:1},
+
+{c:'spor',q:'Bir futbol maçında bir takımda sahada kaç oyuncu bulunur?',o:['9','10','11','12'],a:2},
+{c:'spor',q:'Olimpiyat bayrağında kaç adet iç içe geçmiş halka bulunur?',o:['4','5','6','7'],a:1},
+{c:'spor',q:'Bir basketbol maçında sahada bir takımdan kaç oyuncu oynar?',o:['5','6','7','8'],a:0},
+{c:'spor',q:'Bir voleybol maçında sahada bir takımda kaç oyuncu yer alır?',o:['5','6','7','8'],a:1},
+{c:'spor',q:'UEFA Kupasını kazanan ilk Türk futbol takımı hangisidir?',o:['Fenerbahçe','Beşiktaş','Galatasaray','Trabzonspor'],a:2},
+{c:'spor',q:'Olimpiyat oyunları normal şartlarda kaç yılda bir düzenlenir?',o:['2','3','4','5'],a:2},
+{c:'spor',q:'Tenis maçlarında set içinde 40-40 beraberlik durumuna ne ad verilir?',o:['Tie-Break','Deuce (Berabere)','Match Point','Ace'],a:1}
 ];
 
-let st=JSON.parse(localStorage.getItem('bk_nahre42'))||{coin:250,life:5,scr:0,tot:0,ok:0,str:0,curStr:0,snd:true};
-let pool=[],idx=0,sec=20,tmr=null,lock=false,wDeg=0,wSpin=false;
+let st=JSON.parse(localStorage.getItem('bk_nahre42_v2'))||{coin:250,life:5,scr:0,tot:0,ok:0,pz:0,snd:true};
+let pool=[],idx=0,sec=20,tmr=null,lock=false,wDeg=0,wSpin=false,kIdx=0,isSurp=false;
 
-function save(){localStorage.setItem('bk_nahre42',JSON.stringify(st));updUI();}
+function save(){localStorage.setItem('bk_nahre42_v2',JSON.stringify(st));updUI();}
 function updUI(){
 document.getElementById('u-coin').innerText=st.coin;
 document.getElementById('s-coin').innerText=st.coin;
@@ -190,7 +315,7 @@ document.getElementById('u-life').innerText=st.life;
 document.getElementById('g-life').innerText=st.life;
 document.getElementById('u-scr').innerText=st.scr;
 document.getElementById('l-you').innerText=st.scr+' P';
-document.getElementById('u-str').innerText=st.str+'x';
+document.getElementById('u-pz').innerText=(st.pz%9)+'/9';
 document.getElementById('u-acc').innerText='%'+(st.tot?Math.round((st.ok/st.tot)*100):0);
 document.getElementById('u-rnk').innerText=st.scr>=5000?'Üstat':st.scr>=2000?'Bilgin':st.scr>=500?'Kalfa':'Çaylak';
 document.getElementById('u-snd').innerText=st.snd?'🔊':'🔇';
@@ -198,6 +323,33 @@ document.getElementById('u-snd').innerText=st.snd?'🔊':'🔇';
 function tglSnd(){st.snd=!st.snd;save();}
 function beep(f,d){if(!st.snd)return;try{let a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(0.00001,a.currentTime+d);setTimeout(()=>a.close(),d*1000);}catch(e){}}
 function go(id){if(wSpin)return;clearInterval(tmr);document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.getElementById(id).classList.add('act');updUI();}
+
+function openPuz(){
+go('s-puz');
+let op=st.pz%9;
+if(st.pz>0 && op===0)op=9;
+document.getElementById('pz-cnt').innerText=op+' / 9';
+let g=document.getElementById('pz-grid');g.innerHTML='';
+for(let i=0;i<9;i++){
+let d=document.createElement('div');
+d.className='pz-tile'+(i<op?' open':'');
+d.innerText='?';
+g.appendChild(d);
+}
+document.getElementById('pz-msg').innerText=op===9?'🎉 TABLO TAMAMLANDI! Yeni tarih sorusuyla yeni tablo başlar.':'Tarih sorularını doğru bildikçe parçalar otomatik açılır!';
+}
+
+function openCards(){kIdx=0;go('s-cards');showCard();}
+function showCard(){
+let item=DB[kIdx];
+document.getElementById('k-idx').innerText=kIdx+1;
+document.getElementById('k-tot').innerText=DB.length;
+document.getElementById('k-cat').innerText=item.c.toUpperCase();
+document.getElementById('k-q').innerText=item.q;
+document.getElementById('k-a').innerText='✅ '+item.o[item.a];
+}
+function mvCard(d){kIdx=(kIdx+d+DB.length)%DB.length;showCard();}
+function rndCard(){kIdx=Math.floor(Math.random()*DB.length);showCard();}
 
 function spinW(){
 if(wSpin)return;
@@ -212,22 +364,26 @@ let prizes=[
 {t:'+250 Altın Kazandınız!',fn:()=>st.coin+=250},
 {t:'+1 Can Kazandınız!',fn:()=>st.life+=1}
 ];
-let pick=Math.floor(Math.random()*6);
-let target=(pick*60)+30;
+let pick=Math.floor(Math.random()*6);let target=(pick*60)+30;
 wDeg+=1800+(360-(wDeg%360))+target;
 document.getElementById('whl').style.transform='rotate('+wDeg+'deg)';
 beep(520,0.4);
-setTimeout(()=>{
-prizes[pick].fn();
-save();
-beep(880,0.3);
-document.getElementById('w-msg').innerText='🎉 '+prizes[pick].t;
-wSpin=false;
-},4100);
+setTimeout(()=>{prizes[pick].fn();save();beep(880,0.3);document.getElementById('w-msg').innerText='🎉 '+prizes[pick].t;wSpin=false;},4100);
+}
+
+function startSurp(){
+if(st.life<=0){alert('Canınız bitti! Marketten can alabilirsiniz.');go('s-shop');return;}
+isSurp=true;
+pool=[DB[Math.floor(Math.random()*DB.length)]];
+idx=0;
+['jk-50','jk-tm','jk-sk'].forEach(id=>document.getElementById(id).classList.remove('used'));
+go('s-game');
+loadQ();
 }
 
 function startQ(cat){
 if(st.life<=0){alert('Canınız bitti! Marketten can alabilirsiniz.');go('s-shop');return;}
+isSurp=false;
 let list=cat==='all'?[...DB]:DB.filter(x=>x.c===cat);
 pool=list.sort(()=>Math.random()-0.5).slice(0,10);
 idx=0;
@@ -238,10 +394,10 @@ loadQ();
 
 function loadQ(){
 if(idx>=pool.length){endQ(false);return;}
-lock=false;sec=20;
+lock=false;sec=22;
 let item=pool[idx];
-document.getElementById('q-num').innerText=idx+1;
-document.getElementById('q-txt').innerText=item.q;
+document.getElementById('q-info').innerHTML=isSurp?'🎁 <b>SÜRPRİZ (2X)</b>':'Soru <b>'+(idx+1)+'</b>/'+pool.length;
+document.getElementById('q-txt').innerHTML=(isSurp?'<div class="sp-badge">2 KAT PUAN & ALTIN</div>':'')+'<div>'+item.q+'</div>';
 let box=document.getElementById('opts');box.innerHTML='';
 ['A','B','C','D'].forEach((ltr,i)=>{
 let b=document.createElement('button');
@@ -254,14 +410,7 @@ runTmr();
 
 function runTmr(){
 clearInterval(tmr);
-document.getElementById('q-sec').innerText=sec;
-document.getElementById('t-bar').style.width=(sec/20*100)+'%';
-tmr=setInterval(()=>{
-sec--;
-document.getElementById('q-sec').innerText=sec;
-document.getElementById('t-bar').style.width=Math.max(0,sec/20*100)+'%';
-if(sec<=0){clearInterval(tmr);ans(-1,null);}
-},1000);
+tmr=setInterval(()=>{sec--;if(sec<=0){clearInterval(tmr);ans(-1,null);}},1000);
 }
 
 function ans(i,el){
@@ -271,13 +420,22 @@ st.tot++;
 if(i===item.a){
 if(el)el.classList.add('ok');
 beep(660,0.2);
-st.ok++;st.curStr++;if(st.curStr>st.str)st.str=st.curStr;
-st.scr+=100+(sec*5);st.coin+=20;
+st.ok++;
+let mult=isSurp?2:1;
+st.scr+=(120*mult);st.coin+=(25*mult);
+if(item.c==='tarih'){
+st.pz++;
+if(st.pz%9===0){
+st.scr+=1000;st.coin+=300;save();
+setTimeout(()=>{alert('🎉 TEBRİKLER! 9 Parçalı Tarih Yapbozu Tamamlandı!\n+1000 Puan ve +300 Altın Kazandınız!');openPuz();},600);
+return;
+}
+}
 }else{
 if(el)el.classList.add('no');
 btns[item.a].classList.add('ok');
 beep(200,0.3);
-st.curStr=0;st.life=Math.max(0,st.life-1);
+st.life=Math.max(0,st.life-1);
 }
 save();
 setTimeout(()=>{
@@ -295,15 +453,16 @@ wrongs.forEach(b=>b.classList.add('dim'));
 }
 function useTm(){
 let el=document.getElementById('jk-tm');if(el.classList.contains('used')||lock)return;
-el.classList.add('used');sec+=15;runTmr();
+el.classList.add('used');sec+=15;alert('Gizli süreye +15 saniye eklendi!');
 }
 function useSk(){
 let el=document.getElementById('jk-sk');if(el.classList.contains('used')||lock)return;
 el.classList.add('used');clearInterval(tmr);idx++;loadQ();
 }
-function endQ(manual){clearInterval(tmr);if(!manual)alert('Tebrikler! Tur tamamlandı.');go('s-home');}
+function endQ(manual){clearInterval(tmr);if(!manual)alert(isSurp?'🎁 Sürpriz Soru Tamamlandı! 2 Kat Ödül Hesabınıza Eklendi!':'Tebrikler! Tur tamamlandı.');go('s-home');}
 function buyLife(){if(st.coin>=100){st.coin-=100;st.life++;save();}else alert('Yetersiz altın!');}
 function buyFull(){if(st.coin>=350){st.coin-=350;st.life=5;save();}else alert('Yetersiz altın!');}
+function buyGift(){st.coin+=100;save();alert('🎁 +100 Hediye Altın eklendi!');}
 
 updUI();
 </script>
