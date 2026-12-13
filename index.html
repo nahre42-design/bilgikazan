@@ -21,7 +21,7 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
 .stats-box strong{font-size:16px;color:#fff;font-weight:900}
 .btn-gold{background:#05080f;color:#fde68a;border:2px solid #f5c542;border-radius:14px;padding:13px 10px;font-size:14px;font-weight:900;width:100%;margin-bottom:8px;cursor:pointer;box-shadow:0 0 14px rgba(245,197,66,0.25)}
 .btn-dark{background:#05080f;color:#f8fafc;border:1.5px solid #b88928;border-radius:14px;padding:12px 10px;font-size:13px;font-weight:800;width:100%;margin-bottom:8px;cursor:pointer}
-.btn-gold:active,.btn-dark:active,.cat-card:active,.opt-btn:active,.joker-btn:active{transform:scale(0.97)}
+.btn-gold:active,.btn-dark:active,.cat-card:active,.opt-btn:active,.joker-btn:active,.buy-btn:active{transform:scale(0.97)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
 .cat-card{background:#05080f;border:1.5px solid #d4af37;border-radius:14px;padding:18px 8px;color:#fde68a;font-size:13.5px;font-weight:800;text-align:center;cursor:pointer}
@@ -44,111 +44,106 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
 </style>
 </head>
 <body>
-
 <div class="outer-turq">
-  <div class="inner-gold">
+<div class="inner-gold">
 
-    <!-- ANA EKRAN -->
-    <div id="scr-home" class="screen act">
-      <div>
-        <div class="hdr">
-          <div class="mihrab-wrap">
-            <svg width="260" height="110" viewBox="0 0 260 110">
-              <defs>
-                <linearGradient id="varak" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fef08a"/>
-                  <stop offset="50%" stop-color="#d4af37"/>
-                  <stop offset="100%" stop-color="#aa7c11"/>
-                </linearGradient>
-              </defs>
-              <path d="M130 4 A7 7 0 1 0 136 14 A5.5 5.5 0 1 1 130 4 Z" fill="url(#varak)"/>
-              <path d="M42 108 L42 60 C42 40 75 38 95 26 C112 16 124 14 130 13 C136 14 148 16 165 26 C185 38 218 40 218 60 L218 108" fill="none" stroke="url(#varak)" stroke-width="5"/>
-              <path d="M52 108 L52 64 C52 48 82 46 100 35 C114 26 125 24 130 23 C135 24 146 26 160 35 C178 46 208 48 208 64 L208 108" fill="none" stroke="#00e5ff" stroke-width="2.2"/>
-              <path d="M60 108 L60 68 C60 54 86 52 104 42 C116 34 126 32 130 31 C134 32 144 34 156 42 C174 52 200 54 200 68 L200 108" fill="none" stroke="url(#varak)" stroke-width="3"/>
-              <g transform="translate(130,75)">
-                <rect x="-19" y="-19" width="38" height="38" fill="#071921" stroke="url(#varak)" stroke-width="2.5"/>
-                <rect x="-19" y="-19" width="38" height="38" fill="#071921" stroke="url(#varak)" stroke-width="2.5" transform="rotate(45)"/>
-                <polygon points="0,-15 10,-10 15,0 10,10 0,15 -10,10 -15,0 -10,-10" fill="#041017" stroke="#00e5ff" stroke-width="1.5"/>
-                <circle cx="0" cy="0" r="5.5" fill="url(#varak)"/>
-              </g>
-            </svg>
-          </div>
-          <div class="studio">NAHRE42 STÜDYO ORGANİZASYON</div>
-          <div class="title">BilgiKazan</div>
+  <div id="scr-home" class="screen act">
+    <div>
+      <div class="hdr">
+        <div class="mihrab-wrap">
+          <svg width="260" height="110" viewBox="0 0 260 110">
+            <defs>
+              <linearGradient id="varak" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#aa7c11"/>
+              </linearGradient>
+            </defs>
+            <path d="M130 4 A7 7 0 1 0 136 14 A5.5 5.5 0 1 1 130 4 Z" fill="url(#varak)"/>
+            <path d="M42 108 L42 60 C42 40 75 38 95 26 C112 16 124 14 130 13 C136 14 148 16 165 26 C185 38 218 40 218 60 L218 108" fill="none" stroke="url(#varak)" stroke-width="5"/>
+            <path d="M52 108 L52 64 C52 48 82 46 100 35 C114 26 125 24 130 23 C135 24 146 26 160 35 C178 46 208 48 208 64 L208 108" fill="none" stroke="#00e5ff" stroke-width="2.2"/>
+            <path d="M60 108 L60 68 C60 54 86 52 104 42 C116 34 126 32 130 31 C134 32 144 34 156 42 C174 52 200 54 200 68 L200 108" fill="none" stroke="url(#varak)" stroke-width="3"/>
+            <g transform="translate(130,75)">
+              <rect x="-19" y="-19" width="38" height="38" fill="#071921" stroke="url(#varak)" stroke-width="2.5"/>
+              <rect x="-19" y="-19" width="38" height="38" fill="#071921" stroke="url(#varak)" stroke-width="2.5" transform="rotate(45)"/>
+              <polygon points="0,-15 10,-10 15,0 10,10 0,15 -10,10 -15,0 -10,-10" fill="#041017" stroke="#00e5ff" stroke-width="1.5"/>
+              <circle cx="0" cy="0" r="5.5" fill="url(#varak)"/>
+            </g>
+          </svg>
         </div>
-
-        <div class="pill-bar">
-          <span>🎖️ <b id="ui-rank">Çaylak</b></span>
-          <span>🪙 <b id="ui-coin" style="color:#fde047">250</b></span>
-          <span>❤️ <b id="ui-life">5</b></span>
-          <span style="cursor:pointer" onclick="toggleSound()" id="ui-snd">🔊</span>
-        </div>
-
-        <div class="stats-box">
-          <div><span>TOPLAM PUAN</span><strong id="ui-score">0</strong></div>
-          <div><span>DOĞRU ORANI</span><strong id="ui-acc">%0</strong></div>
-          <div><span>REKOR SERİ</span><strong id="ui-streak">0x</strong></div>
-        </div>
-
-        <button class="btn-gold" onclick="startQuiz('all')">⚡ BÜYÜK BULUŞMA BAŞLAT</button>
-        <button class="btn-dark" onclick="go('scr-cats')">📚 KATEGORİ SEÇ (ÖZEL TUR)</button>
-
-        <div class="row2">
-          <button class="btn-dark" onclick="go('scr-shop')">🛒 MARKET</button>
-          <button class="btn-dark" onclick="go('scr-lead')">🏅 SIRALAMA</button>
-        </div>
-
-        <button class="btn-gold" onclick="spinWheel()">🎡 ÇARKI FELEK ÇEVİR (GÜNLÜK)</button>
+        <div class="studio">NAHRE42 STÜDYO ORGANİZASYON</div>
+        <div class="title">BilgiKazan</div>
       </div>
-      <div class="footer">NAHRE42 STÜDYO ORGANİZASYON</div>
+
+      <div class="pill-bar">
+        <span>🎖️ <b id="ui-rank">Çaylak</b></span>
+        <span>🪙 <b id="ui-coin" style="color:#fde047">250</b></span>
+        <span>❤️ <b id="ui-life">5</b></span>
+        <span style="cursor:pointer" onclick="toggleSound()" id="ui-snd">🔊</span>
+      </div>
+
+      <div class="stats-box">
+        <div><span>TOPLAM PUAN</span><strong id="ui-score">0</strong></div>
+        <div><span>DOĞRU ORANI</span><strong id="ui-acc">%0</strong></div>
+        <div><span>REKOR SERİ</span><strong id="ui-streak">0x</strong></div>
+      </div>
+
+      <button class="btn-gold" onclick="startQuiz('all')">⚡ BÜYÜK BULUŞMA BAŞLAT</button>
+      <button class="btn-dark" onclick="go('scr-cats')">📚 KATEGORİ SEÇ (ÖZEL TUR)</button>
+      <div class="row2">
+        <button class="btn-dark" onclick="go('scr-shop')">🛒 MARKET</button>
+        <button class="btn-dark" onclick="go('scr-lead')">🏅 SIRALAMA</button>
+      </div>
+      <button class="btn-gold" onclick="spinWheel()">🎡 ÇARKI FELEK ÇEVİR (GÜNLÜK)</button>
     </div>
+    <div class="footer">NAHRE42 STÜDYO ORGANİZASYON</div>
+  </div>
 
-    <!-- KATEGORİ EKRANI -->
-    <div id="scr-cats" class="screen">
-      <div>
-        <div class="pill-bar">
-          <span style="color:#fde68a">📚 Kategori Seçimi</span>
-          <span style="color:#00e5ff;cursor:pointer" onclick="go('scr-home')">✖ Kapat</span>
-        </div>
-        <div class="grid2">
-          <div class="cat-card" onclick="startQuiz('genel')"><span>🌍</span>Genel Kültür</div>
-          <div class="cat-card" onclick="startQuiz('tarih')"><span>🏛️</span>Tarih</div>
-          <div class="cat-card" onclick="startQuiz('bilim')"><span>🔬</span>Bilim & Teknoloji</div>
-          <div class="cat-card" onclick="startQuiz('cografya')"><span>🗺️</span>Coğrafya</div>
-        </div>
+  <div id="scr-cats" class="screen">
+    <div>
+      <div class="pill-bar">
+        <span style="color:#fde68a">📚 Kategori Seçimi</span>
+        <span style="color:#00e5ff;cursor:pointer" onclick="go('scr-home')">✖ Kapat</span>
       </div>
-      <button class="btn-dark" onclick="go('scr-home')">⬅ ANA MENÜYE DÖN</button>
-    </div>
-
-    <!-- OYUN EKRANI -->
-    <div id="scr-game" class="screen">
-      <div>
-        <div class="pill-bar">
-          <span id="g-cat" style="color:#00e5ff">Kategori</span>
-          <span id="g-combo" style="color:#fde047">1x Seri</span>
-          <span>❤️ <b id="g-life">5</b></span>
-        </div>
-        <div class="timer-track"><div class="timer-bar" id="g-bar"></div></div>
-        <div class="q-card" id="g-q">Soru yükleniyor...</div>
-        <div id="g-opts"></div>
-      </div>
-      <div>
-        <div class="joker-row">
-          <div class="joker-btn" id="jk-50" onclick="useFifty()">🌓 %50 ELE</div>
-          <div class="joker-btn" id="jk-time" onclick="useTime()">⏳ +10 SN</div>
-          <div class="joker-btn" id="jk-skip" onclick="useSkip()">⏭️ PAS GEÇ</div>
-        </div>
-        <button class="btn-dark" onclick="endGame()">🏳️ YARIŞMAYI BİTİR</button>
+      <div class="grid2">
+        <div class="cat-card" onclick="startQuiz('genel')"><span>🌍</span>Genel Kültür</div>
+        <div class="cat-card" onclick="startQuiz('tarih')"><span>🏛️</span>Tarih</div>
+        <div class="cat-card" onclick="startQuiz('bilim')"><span>🔬</span>Bilim & Teknoloji</div>
+        <div class="cat-card" onclick="startQuiz('cografya')"><span>🗺️</span>Coğrafya</div>
       </div>
     </div>
+    <button class="btn-dark" onclick="go('scr-home')">⬅ ANA MENÜYE DÖN</button>
+  </div>
 
-    <!-- MARKET EKRANI -->
-    <div id="scr-shop" class="screen">
-      <div>
-        <div class="pill-bar">
-          <span style="color:#fde68a">🛒 Altın Market</span>
-          <span>🪙 <b id="sh-coin" style="color:#fde047">250</b></span>
-        </div>
-        <div class="shop-row">
-          <div>
-            <div style="font-weight:800;font-size:14px">❤️ +3 Ekstra Can</div>
+  <div id="scr-game" class="screen">
+    <div>
+      <div class="pill-bar">
+        <span id="g-cat" style="color:#00e5ff">Kategori</span>
+        <span id="g-combo" style="color:#fde047">1x Seri</span>
+        <span>❤️ <b id="g-life">5</b></span>
+      </div>
+      <div class="timer-track"><div class="timer-bar" id="g-bar"></div></div>
+      <div class="q-card" id="g-q">Soru yükleniyor...</div>
+      <div id="g-opts"></div>
+    </div>
+    <div>
+      <div class="joker-row">
+        <div class="joker-btn" id="jk-50" onclick="useFifty()">🌓 %50 ELE</div>
+        <div class="joker-btn" id="jk-time" onclick="useTime()">⏳ +10 SN</div>
+        <div class="joker-btn" id="jk-skip" onclick="useSkip()">⏭️ PAS GEÇ</div>
+      </div>
+      <button class="btn-dark" onclick="endGame()">🏳️ YARIŞMAYI BİTİR</button>
+    </div>
+  </div>
+
+  <div id="scr-shop" class="screen">
+    <div>
+      <div class="pill-bar">
+        <span style="color:#fde68a">🛒 Altın Market</span>
+        <span>🪙 <b id="sh-coin" style="color:#fde047">250</b></span>
+      </div>
+      <div class="shop-row">
+        <div><div style="font-weight:800;font-size:14px">❤️ +3 Ekstra Can</div><div style="font-size:11px;color:#94a3b8">Yarışmaya kesintisiz devam et</div></div>
+        <button class="buy-btn" onclick="buyItem('life',150)">150 🪙</button>
+      </div>
+      <div class="shop-row">
