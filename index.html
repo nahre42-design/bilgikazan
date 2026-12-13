@@ -107,7 +107,329 @@ body{background:#02050a;color:#f8fafc;min-height:100vh;display:flex;flex-directi
     <button class="bdark" style="margin-bottom:0" onclick="endG()">🏳️ YARIŞMAYI BİTİR</button>
   </div>
 </div>
-
 <div id="s-shop" class="scr">
   <div>
     <div class="pill"><span style="color:#fde68a">🛒 Altın Market</span><span>🪙 <b id="sh-c" style="color:#fde047">250</b></span></div>
+    <div class="srow"><div><div style="font-weight:800">❤️ +3 Ekstra Can</div><div style="font-size:11px;color:#94a3b8">Yarışmaya kesintisiz devam et</div></div><button class="buy" onclick="buy('lf',150)">150 🪙</button></div>
+    <div class="srow"><div><div style="font-weight:800">🎒 Full Joker Paketi</div><div style="font-size:11px;color:#94a3b8">Tüm jokerleri yeniden aktif eder</div></div><button class="buy" onclick="buy('jk',200)">200 🪙</button></div>
+    <div class="srow"><div><div style="font-weight:800">💠 Selçuklu Usta Rozeti</div><div style="font-size:11px;color:#94a3b8">+500 Kalıcı Prestij Puanı</div></div><button class="buy" onclick="buy('vp',400)">400 🪙</button></div>
+  </div>
+  <button class="bdark" style="margin-bottom:0" onclick="go('s-home')">⬅ ANA MENÜYE DÖN</button>
+</div>
+
+<div id="s-lead" class="scr">
+  <div>
+    <div class="pill"><span style="color:#fde68a">🏅 Küresel Sıralama</span><span style="color:#00e5ff;cursor:pointer" onclick="go('s-home')">✖ Kapat</span></div>
+    <div id="l-lst"></div>
+  </div>
+  <button class="bdark" style="margin-bottom:0" onclick="go('s-home')">⬅ ANA MENÜYE DÖN</button>
+</div>
+
+</div></div>
+
+<script>
+const DB={
+genel:[
+"g1|İstiklal Marşı’nın bestecisi kimdir?|Mehmet Akif Ersoy|Osman Zeki Üngör|Cemal Reşit Rey|Adnan Saygun|2",
+"g2|Standart bir satranç tahtasında toplam kaç kare vardır?|32|48|64|81|3",
+"g3|Mona Lisa tablosu hangi ünlü ressama aittir?|Pablo Picasso|Vincent van Gogh|Leonardo da Vinci|Michelangelo|3",
+"g4|Olimpiyat bayrağındaki halkalar kaç farklı renkten oluşur?|4|5|6|7|2",
+"g5|Suç ve Ceza romanının yazarı kimdir?|Lev Tolstoy|Fyodor Dostoyevski|Anton Çehov|Nikolay Gogol|2",
+"g6|Bir takvim yılında tam olarak kaç hafta vardır?|48|50|52|54|3",
+"g7|2005 yılında Türk Lirası’ndan kaç sıfır atılmıştır?|4|5|6|7|3",
+"g8|Kürk Mantolu Madonna romanının yazarı kimdir?|Sabahattin Ali|Reşat Nuri Güntekin|Yaşar Kemal|Orhan Pamuk|1",
+"g9|Standart bir konser piyanosunda toplam kaç tuş bulunur?|66|76|88|96|3",
+"g10|Dünyada ana dili olarak en çok konuşulan dil hangisidir?|İngilizce|İspanyolca|Çince (Mandarin)|Hintçe|3",
+"g11|FIFA Dünya Kupası kaç yılda bir düzenlenir?|2|3|4|5|3",
+"g12|Türk Kızılayı’nın amblemindeki hilal hangi renktedir?|Mavi|Yeşil|Kırmızı|Sarı|3",
+"g13|Bir basketbol maçında her takım sahada kaç oyuncu bulundurur?|5|6|7|11|1",
+"g14|Nobel Edebiyat Ödülü’nü kazanan ilk Türk yazar kimdir?|Yaşar Kemal|Orhan Pamuk|Aziz Nesin|Elif Şafak|2",
+"g15|İnce Memed serisinin yazarı olan ünlü edebiyatçımız kimdir?|Orhan Kemal|Yaşar Kemal|Kemal Tahir|Fakir Baykurt|2",
+"g16|Bir futbol maçının uzatmalar hariç normal süresi kaç dakikadır?|60|80|90|100|3",
+"g17|Hangi spor dalında smaç terimi kullanılır?|Futbol|Basketbol|Tenis|Golf|2",
+"g18|Türkiye’nin uluslararası telefon ülke kodu nedir?|+44|+49|+90|+1|3",
+"g19|Çalıkuşu romanının başkahramanı olan öğretmenin adı nedir?|Bihter|Feride|Zehra|Neriman|2",
+"g20|Türk sinemasında Sultan lakabıyla tanınan sanatçı kimdir?|Filiz Akın|Fatma Girik|Türkan Şoray|Hülya Koçyiğit|3",
+"g21|Bir voleybol takımında sahada aynı anda kaç oyuncu yer alır?|5|6|7|8|2",
+"g22|Nutuk adlı eserin yazarı kimdir?|İsmet İnönü|Mustafa Kemal Atatürk|Kazım Karabekir|Falih Rıfkı Atay|2",
+"g23|Klasik müzikte 9. Senfoni hangi ünlü besteciye aittir?|Mozart|Bach|Beethoven|Vivaldi|3",
+"g24|Hangisi bir yaylı çalgı değildir?|Keman|Viyolonsel|Klarnet|Kontrbas|3",
+"g25|Türkiye’nin yerli otomobili TOGG’un fabrikası nerededir?|Kocaeli|Bursa Gemlik|Sakarya|İzmir|2",
+"g26|Sefiller romanının yazarı kimdir?|Victor Hugo|Honore de Balzac|Gustave Flaubert|Emile Zola|1",
+"g27|Teniste Grand Slam turnuvaları yılda kaç kez düzenlenir?|2|3|4|5|3",
+"g28|Türk tiyatrosunda Kavuk geleneğinin simge ismi kimdir?|İsmail Dümbüllü|Muhsin Ertuğrul|Haldun Taner|Genco Erkal|1",
+"g29|Satranç oyununda hangi taş sadece çapraz hareket eder?|Kale|Fil|At|Piyon|2",
+"g30|Hababam Sınıfı eserinin yazarı kimdir?|Aziz Nesin|Rıfat Ilgaz|Muzaffer İzgü|Haldun Taner|2",
+"g31|Bir düzinede kaç adet nesne bulunur?|6|10|12|24|3",
+"g32|Yüzüklerin Efendisi serisinin yazarı kimdir?|J.K. Rowling|J.R.R. Tolkien|George R.R. Martin|C.S. Lewis|2",
+"g33|Olimpiyat oyunları kaç yılda bir gerçekleştirilir?|2|3|4|6|3",
+"g34|Safahat adlı şiir kitabının şairi kimdir?|Yahya Kemal|Mehmet Akif Ersoy|Necip Fazıl|Orhan Veli|2",
+"g35|Kırmızı, sarı ve mavi renkler hangi renk grubunu oluşturur?|Ara renkler|Ana renkler|Soğuk renkler|Nötr renkler|2",
+"g36|Hangi spor dalında ippon terimi en yüksek puanı ifade eder?|Boks|Judo|Güreş|Eskrim|2",
+"g37|Don Kişot romanının yazarı kimdir?|Miguel de Cervantes|Dante Alighieri|Shakespeare|Moliere|1",
+"g38|Bir destede kaç adet kalem bulunur?|6|10|12|20|2"
+],
+tarih:[
+"t1|İstanbul kaç yılında fethedilmiştir?|1071|1299|1453|1923|3",
+"t2|Malazgirt Meydan Muharebesi hangi yılda gerçekleşmiştir?|1071|1176|1243|1389|1",
+"t3|Türkiye Cumhuriyeti hangi tarihte ilan edilmiştir?|19 Mayıs 1919|23 Nisan 1920|30 Ağustos 1922|29 Ekim 1923|4",
+"t4|Tarihte çivi yazısını icat eden ilk uygarlık hangisidir?|Mısırlılar|Sümerler|Hititler|Lidyalılar|2",
+"t5|Osmanlı Devleti’nin kurucusu kimdir?|Orhan Bey|Osman Bey|Ertuğrul Gazi|I. Murad|2",
+"t6|Tarihte madeni parayı icat eden uygarlık hangisidir?|Frigler|İyonlar|Lidyalılar|Urartular|3",
+"t7|Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır?|19 Mayıs 1919|23 Nisan 1920|29 Ekim 1923|10 Kasım 1938|2",
+"t8|Preveze Deniz Zaferi’ni kazanan Osmanlı kaptan-ı deryası kimdir?|Piri Reis|Barbaros Hayreddin Paşa|Turgut Reis|Kılıç Ali Paşa|2",
+"t9|Çanakkale Deniz Zaferi hangi tarihte kazanılmıştır?|18 Mart 1915|30 Ağustos 1922|23 Nisan 1920|26 Ağustos 1922|1",
+"t10|Kavimler Göçü hangi yılda başlamıştır?|375|476|1071|1453|1",
+"t11|Lozan Barış Antlaşması hangi yılda imzalanmıştır?|1920|1921|1922|1923|4",
+"t12|Fatih Sultan Mehmet İstanbul’u fethettiğinde kaç yaşındaydı?|19|21|25|29|2",
+"t13|Kurtuluş Savaşı’nın başkomutanı kimdir?|İsmet İnönü|Mustafa Kemal Atatürk|Kazım Karabekir|Fevzi Çakmak|2",
+"t14|Antik Mısır firavunları için inşa edilen anıt mezarlara ne denir?|Ziggurat|Piramit|Kolezyum|Parthenon|2",
+"t15|Büyük Selçuklu Devleti’ne en geniş sınırlarını kazandıran sultan kimdir?|Tuğrul Bey|Alparslan|Melikşah|Sultan Sencer|3",
+"t16|Fransız İhtilali hangi yılda gerçekleşmiştir?|1776|1789|1815|1848|2",
+"t17|Anadolu Selçuklu Devleti’ne uzun süre başkentlik yapan şehir hangisidir?|Bursa|Edirne|Konya|Sivas|3",
+"t18|Orhun Yazıtları hangi Türk devletine aittir?|Asya Hunları|Göktürkler|Uygurlar|Avarlar|2",
+"t19|Miryokefalon Savaşı hangi Anadolu Selçuklu sultanı döneminde kazanıldı?|I. Süleyman Şah|II. Kılıçarslan|I. Alaeddin Keykubad|I. Gıyaseddin|2",
+"t20|Osmanlı’da ilk matbaayı kuran İbrahim Müteferrika kimin döneminde yaşadı?|Kanuni|III. Ahmed|II. Mahmud|Abdülmecid|2",
+"t21|Sakarya Meydan Muharebesi hangi yılda yapılmıştır?|1919|1920|1921|1922|3",
+"t22|Tarihte bilinen ilk yazılı antlaşma Kadeş kimler arasında imzalandı?|Sümer-Babil|Hitit-Mısır|Asur-Urartu|Pers-Yunan|2",
+"t23|Osmanlı Devleti’nde Kanuni unvanıyla bilinen padişah kimdir?|Yavuz Sultan Selim|I. Süleyman|II. Bayezid|IV. Murad|2",
+"t24|Mustafa Kemal Atatürk Samsun’a hangi tarihte çıkmıştır?|19 Mayıs 1919|23 Nisan 1920|30 Ağustos 1922|29 Ekim 1923|1",
+"t25|I. Dünya Savaşı hangi yıllar arasında gerçekleşmiştir?|1911-1912|1914-1918|1919-1922|1939-1945|2",
+"t26|Anadolu’da kurulan ilk Türk beyliği hangisidir?|Danişmentliler|Saltuklular|Mengücekliler|Artuklular|2",
+"t27|Tanzimat Fermanı hangi padişah döneminde ilan edilmiştir?|II. Mahmud|Abdülmecid|Abdülaziz|II. Abdülhamid|2",
+"t28|Büyük Taarruz hangi tarihte zaferle sonuçlanmıştır?|18 Mart 1915|13 Eylül 1921|30 Ağustos 1922|29 Ekim 1923|3",
+"t29|Tarihte ilk kez onluk askeri sistemi kuran Türk hükümdarı kimdir?|Teoman|Mete Han|Attila|Bumin Kağan|2",
+"t30|Osmanlı’nın Rumeli’ye geçişini sağlayan ilk kale hangisidir?|Çimpe Kalesi|Kilitbahir|Rumeli Hisarı|Anadolu Hisarı|1",
+"t31|II. Dünya Savaşı hangi yılda sona ermiştir?|1942|1943|1945|1947|3",
+"t32|Divan-ı Lügati’t-Türk adlı eserin yazarı kimdir?|Yusuf Has Hacip|Kaşgarlı Mahmud|Edip Ahmet|Ahmet Yesevi|2",
+"t33|Mısır Seferi sonunda halifeliği Osmanlı’ya getiren padişah kimdir?|Fatih|Yavuz Sultan Selim|Kanuni|II. Selim|2",
+"t34|Amasya Genelgesi hangi yılda yayımlanmıştır?|1918|1919|1920|1921|2",
+"t35|Kutadgu Bilig adlı eserin yazarı kimdir?|Kaşgarlı Mahmud|Yusuf Has Hacip|Ali Şir Nevai|Nizamülmülk|2",
+"t36|Osmanlı’nın ilk anayasası Kanun-i Esasi hangi yılda ilan edildi?|1839|1856|1876|1908|3",
+"t37|İstanbul’un fethinde gemiler hangi koydan Haliç’e indirilmiştir?|Bebek|Kasımpaşa|Beşiktaş|Karaköy|2",
+"t38|Sivas Kongresi hangi tarihte toplanmıştır?|23 Temmuz 1919|4 Eylül 1919|23 Nisan 1920|10 Ağustos 1920|2"
+],
+bilim:[
+"b1|Suyun kimyasal formülü nedir?|CO2|H2O|O2|NaCl|2",
+"b2|Güneş sistemindeki en büyük gezegen hangisidir?|Mars|Satürn|Jüpiter|Neptün|3",
+"b3|Işık hızı saniyede yaklaşık kaç kilometredir?|30.000 km|150.000 km|300.000 km|1.000.000 km|3",
+"b4|İnsan vücudundaki yüzey alanı en büyük organ hangisidir?|Karaciğer|Deri|Akciğer|Mide|2",
+"b5|Telefonun icadı hangi bilim insanına aittir?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Marconi|3",
+"b6|Periyodik tabloda Au sembolü hangi elementi ifade eder?|Gümüş|Altın|Bakır|Alüminyum|2",
+"b7|Dünya’ya en yakın yıldız hangisidir?|Sirius|Güneş|Kutup Yıldızı|Alpha Centauri|2",
+"b8|İnsan vücudunda kanı damarlara pompalayan organ hangisidir?|Akciğer|Böbrek|Kalp|Dalak|3",
+"b9|Ses dalgaları en hızlı hangi fiziksel ortamda yayılır?|Boşlukta|Gazlarda|Sıvılarda|Katılarda|4",
+"b10|İlk antibiyotik penisilini keşfeden bilim insanı kimdir?|Louis Pasteur|Alexander Fleming|Marie Curie|Isaac Newton|2",
+"b11|Evrensel kütle çekim kanununu bulan bilim insanı kimdir?|Galileo|Albert Einstein|Isaac Newton|Stephen Hawking|3",
+"b12|Sağlıklı bir yetişkin insanın ağzında toplam kaç diş bulunur?|28|30|32|34|3",
+"b13|Kızıl Gezegen olarak bilinen gezegen hangisidir?|Venüs|Mars|Merkür|Uranüs|2",
+"b14|Radyoaktivite çalışmalarıyla iki Nobel Ödülü alan bilim insanı kimdir?|Rosalind Franklin|Marie Curie|Ada Lovelace|Jane Goodall|2",
+"b15|Bitkilerin güneş ışığıyla besin üretmesine ne ad verilir?|Solunum|Fotosentez|Boşaltım|Mayoz|2",
+"b16|Bilgisayarın mantıksal işlemlerini yapan ana donanım hangisidir?|RAM Bellek|Sabit Disk|İşlemci (CPU)|Ses Kartı|3",
+"b17|Saf su deniz seviyesinde normal basınçta kaç derecede kaynar?|80 °C|90 °C|100 °C|120 °C|3",
+"b18|Periyodik tabloda Fe sembolü hangi elementi gösterir?|Flor|Demir|Fosfor|Kurşun|2",
+"b19|İnsan vücudundaki en sert doku hangisidir?|Kafatası|Diş minesi|Uyluk kemiği|Kıkırdak|2",
+"b20|Halkalarıyla en belirgin şekilde tanınan gezegen hangisidir?|Mars|Satürn|Merkür|Venüs|2",
+"b21|Elektrik akımının uluslararası birimi nedir?|Volt|Amper|Watt|Ohm|2",
+"b22|İnsan DNA’sında normal şartlarda kaç kromozom bulunur?|23|44|46|48|3",
+"b23|Hangi vitamin güneş ışınları yardımıyla deride sentezlenir?|A Vitamini|C Vitamini|D Vitamini|E Vitamini|3",
+"b24|Ay’a ayak basan ilk insan kimdir?|Yuri Gagarin|Neil Armstrong|Buzz Aldrin|Michael Collins|2",
+"b25|Atmosferde en yüksek oranda bulunan gaz hangisidir?|Oksijen|Azot|Karbondioksit|Hidrojen|2",
+"b26|Kuduz aşısını geliştiren ünlü Fransız bilim insanı kimdir?|Alexander Fleming|Louis Pasteur|Robert Koch|Gregor Mendel|2",
+"b27|NaCl formülü hangi maddenin kimyasal adıdır?|Şeker|Sofra tuzu|Kabartma tozu|Kireç|2",
+"b28|Güneş’e en yakın olan gezegen hangisidir?|Venüs|Merkür|Dünya|Mars|2",
+"b29|Uzaya çıkan ilk insan olan kozmonot kimdir?|Neil Armstrong|Yuri Gagarin|Alan Shepard|Tereshkova|2",
+"b30|Kanın pıhtılaşmasında görev alan temel hücre hangisidir?|Alyuvar|Akyuvar|Trombosit|Plazma|3",
+"b31|Görelilik teorisini geliştiren ünlü fizikçi kimdir?|Isaac Newton|Albert Einstein|Niels Bohr|Max Planck|2",
+"b32|Elektrik kesildiğinde verilerin silindiği geçici bellek hangisidir?|SSD|RAM|Hard Disk|Flash Bellek|2",
+"b33|İnsan vücudunda insülin hormonunu salgılayan organ hangisidir?|Karaciğer|Pankreas|Böbrek|Tiroid|2",
+"b34|Hangi kan grubu genel alıcı olarak bilinir?|0 Rh-|A Rh+|AB Rh+|B Rh-|3",
+"b35|Bir megabayt ikili sistemde kaç kilobayta eşittir?|100|512|1024|2048|3",
+"b36|Oda sıcaklığında sıvı halde bulunan tek metal element hangisidir?|Kurşun|Cıva|Kalay|Çinko|2",
+"b37|Dünya’nın kendi ekseni etrafındaki bir tam dönüşü ne kadar sürer?|12 saat|24 saat|30 gün|365 gün|2"
+],
+cografya:[
+"c1|Türkiye’nin yüzölçümü bakımından en büyük ili hangisidir?|Ankara|Konya|Sivas|Erzurum|2",
+"c2|Türkiye’nin en yüksek dağı hangisidir?|Erciyes Dağı|Uludağ|Ağrı Dağı|Kaçkar Dağı|3",
+"c3|Dünyanın en uzun nehri hangisidir?|Nil Nehri|Amazon Nehri|Fırat Nehri|Tuna Nehri|1",
+"c4|Türkiye’nin yüzölçümü en büyük gölü hangisidir?|Tuz Gölü|Beyşehir Gölü|Van Gölü|Eğirdir Gölü|3",
+"c5|Asya ile Avrupa kıtalarını ayıran boğazlarımızdan biri hangisidir?|Cebelitarık|Hürmüz|Çanakkale Boğazı|Bering|3",
+"c6|Dünyanın en büyük ve en derin okyanusu hangisidir?|Atlas|Hint|Büyük Okyanus (Pasifik)|Arktik|3",
+"c7|Dünyanın en yüksek zirvesi Everest hangi sıradağlardadır?|Alpler|And Dağları|Himalayalar|Kayalık Dağları|3",
+"c8|Tamamı Türkiye sınırları içinde akan en uzun nehir hangisidir?|Fırat|Dicle|Kızılırmak|Sakarya|3",
+"c9|Yüzölçümü bakımından dünyanın en büyük ülkesi hangisidir?|Çin|ABD|Kanada|Rusya|4",
+"c10|Türkiye kaç coğrafi bölgeye ayrılmıştır?|5|6|7|8|3",
+"c11|Dünyanın en büyük sıcak çölü hangisidir?|Gobi Çölü|Sahra Çölü|Kalahari Çölü|Atacama Çölü|2",
+"c12|Ekvator çizgisi dünyayı hangi iki yarım küreye ayırır?|Doğu-Batı|Kuzey-Güney|Kara-Deniz|Sıcak-Soğuk|2",
+"c13|Türkiye’nin nüfus bakımından en kalabalık şehri hangisidir?|Ankara|İzmir|İstanbul|Bursa|3",
+"c14|Karadeniz’i Marmara Denizi’ne bağlayan doğal su yolu hangisidir?|Çanakkale Boğazı|İstanbul Boğazı|Süveyş Kanalı|Panama Kanalı|2",
+"c15|Japonya’nın başkenti neresidir?|Seul|Pekin|Tokyo|Bangkok|3",
+"c16|Türkiye’nin en güney ucunda yer alan ili hangisidir?|Mersin|Antalya|Hatay|Adana|3",
+"c17|Yüzölçümü bakımından dünyanın en küçük kıtası hangisidir?|Avrupa|Antarktika|Avustralya|Güney Amerika|3",
+"c18|Türkiye’nin en büyük tatlı su gölü hangisidir?|Tuz Gölü|Beyşehir Gölü|Eğirdir Gölü|Sapanca Gölü|2",
+"c19|Avustralya kıtasının başkenti hangi şehirdir?|Sidney|Melbourne|Canberra|Perth|3",
+"c20|Akdeniz ile Kızıldeniz’i birbirine bağlayan kanal hangisidir?|Panama Kanalı|Süveyş Kanalı|Kiel Kanalı|Korint Kanalı|2",
+"c21|Türkiye’nin en kuzey ucu İnceburun hangi ilimizdedir?|Kastamonu|Sinop|Samsun|Zonguldak|2",
+"c22|Dünyanın en derin noktası Mariana Çukuru hangi okyanustadır?|Atlas|Hint|Büyük Okyanus|Güney Okyanusu|3",
+"c23|Türkiye’nin en fazla yağış alan ili hangisidir?|Trabzon|Rize|Artvin|Ordu|2",
+"c24|İspanya ile Fas’ı birbirinden ayıran boğaz hangisidir?|Hürmüz|Cebelitarık Boğazı|Babülmendep|Dover|2",
+"c25|Türkiye’de denize kıyısı olmayan en büyük bölgemiz hangisidir?|Doğu Anadolu|İç Anadolu|Güneydoğu Anadolu|Marmara|2",
+"c26|Kanada’nın başkenti hangi şehirdir?|Toronto|Vancouver|Ottawa|Montreal|3",
+"c27|Dünyanın en geniş su hacmine sahip nehri hangisidir?|Nil Nehri|Amazon Nehri|Mississippi|Yangtze|2",
+"c28|Türkiye’nin en doğusunda yer alan ilimiz hangisidir?|Kars|Ağrı|Iğdır|Van|3",
+"c29|Brezilya’nın başkenti hangi şehirdir?|Rio de Janeiro|Sao Paulo|Brasilia|Salvador|3",
+"c30|Türkiye’nin en büyük adası hangisidir?|Bozcaada|Gökçeada|Marmara Adası|Büyükada|2",
+"c31|Atlas Okyanusu ile Büyük Okyanus’u bağlayan kanal hangisidir?|Süveyş Kanalı|Panama Kanalı|Erie Kanalı|Kiel Kanalı|2",
+"c32|Pamukkale Travertenleri hangi ilimiz sınırları içindedir?|Aydın|Denizli|Muğla|Manisa|2",
+"c33|Başlangıç meridyeni hangi şehirden geçer?|Paris|Londra (Greenwich)|Roma|Madrid|2",
+"c34|Türkiye’nin en batı ucu Gökçeada hangi ilimize bağlıdır?|Balıkesir|Çanakkale|Edirne|İzmir|2",
+"c35|Dünyanın yüzölçümü bakımından en küçük ülkesi hangisidir?|Monako|Vatikan|San Marino|Lihtenştayn|2",
+"c36|Marmara Bölgesi’nin en yüksek dağı hangisidir?|Kaz Dağı|Uludağ|Istranca|Samanlı|2",
+"c37|İsviçre’nin başkenti hangi şehirdir?|Zürih|Cenevre|Bern|Basel|3"
+]
+};
+const CN={genel:'Genel Kültür',tarih:'Tarih',bilim:'Bilim & Teknoloji',cografya:'Coğrafya'};
+let st={score:0,coin:250,correct:0,total:0,bestStreak:0,life:5,spinDay:'',sound:true,seen:''};
+try{const s=localStorage.getItem('bk_n42_150_tam');if(s)st=Object.assign(st,JSON.parse(s));}catch(e){}
+
+let cur=[],idx=0,tmr=null,tLeft=15,mTime=15,lck=false,strk=0,j5=false,jt=false,js=false;
+
+function snd(m){
+if(!st.sound)return;
+try{
+const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
+o.connect(g);g.connect(c.destination);
+if(m==='ok'){o.frequency.setValueAtTime(550,c.currentTime);o.frequency.exponentialRampToValueAtTime(920,c.currentTime+.16);}
+else if(m==='c'){o.frequency.setValueAtTime(950,c.currentTime);o.frequency.exponentialRampToValueAtTime(1350,c.currentTime+.15);}
+else{o.type='sawtooth';o.frequency.setValueAtTime(210,c.currentTime);o.frequency.exponentialRampToValueAtTime(100,c.currentTime+.25);}
+g.gain.setValueAtTime(.14,c.currentTime);g.gain.exponentialRampToValueAtTime(.01,c.currentTime+.25);
+o.start();o.stop(c.currentTime+.25);
+}catch(e){}
+}
+
+function tglSnd(){st.sound=!st.sound;save();}
+
+function save(){
+try{localStorage.setItem('bk_n42_150_tam',JSON.stringify(st));}catch(e){}
+document.getElementById('u-scr').innerText=st.score;
+document.getElementById('u-coin').innerText=st.coin;
+document.getElementById('sh-c').innerText=st.coin;
+document.getElementById('u-life').innerText=st.life;
+document.getElementById('u-acc').innerText='%'+(st.total>0?Math.round((st.correct/st.total)*100):0);
+document.getElementById('u-str').innerText=st.bestStreak+'x';
+document.getElementById('u-snd').innerText=st.sound?'🔊':'🔇';
+let r='Çaylak';
+if(st.score>=3000)r='Efsane';else if(st.score>=1500)r='Büyük Üstat';else if(st.score>=600)r='Bilge';else if(st.score>=200)r='Uzman';
+document.getElementById('u-rnk').innerText=r;
+}
+
+function go(id){
+clearInterval(tmr);
+document.querySelectorAll('.scr').forEach(e=>e.classList.remove('act'));
+document.getElementById(id).classList.add('act');
+if(id==='s-lead')drawL();
+save();
+}
+
+function spin(){
+const t=new Date().toDateString();
+if(st.spinDay===t){alert('Günlük Çarkı Felek hakkını bugün kullandın! Yarın tekrar çevirebilirsin.');return;}
+const r=Math.random();let m='';
+if(r<.35){st.coin+=200;m='+200 Altın 🪙';}
+else if(r<.65){st.life+=3;m='+3 Can ❤️';}
+else if(r<.90){st.score+=300;st.coin+=100;m='+300 Puan ve +100 Altın 👑';}
+else{st.coin+=500;st.life+=1;m='+500 Altın ve +1 Can Büyük Ödül 💎';}
+st.spinDay=t;snd('c');save();alert('Çarkı Felek Ödülün: '+m);
+}
+
+function buy(tp,cs){
+if(st.coin<cs){alert('Yetersiz Altın!');return;}
+st.coin-=cs;
+if(tp==='lf')st.life+=3;
+if(tp==='jk'){j5=false;jt=false;js=false;['j50','jtm','jsk'].forEach(i=>document.getElementById(i).classList.remove('used'));}
+if(tp==='vp')st.score+=500;
+snd('c');save();alert('Satın alma tamamlandı!');
+}
+
+function pool(cat){
+const a=[];
+const add=(k)=>{DB[k].forEach(s=>{const p=s.split('|');a.push({id:p[0],kat:CN[k],q:p[1],opts:[p[2],p[3],p[4],p[5]],ok:parseInt(p[6],10)-1});});};
+if(cat==='all'){add('genel');add('tarih');add('bilim');add('cografya');}else{add(cat);}
+const sn=st.seen?st.seen.split(','):[];
+let fr=a.filter(x=>!sn.includes(x.id));
+if(fr.length===0){const ids=a.map(x=>x.id);st.seen=sn.filter(i=>!ids.includes(i)).join(',');save();fr=[...a];}
+for(let i=fr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fr[i],fr[j]]=[fr[j],fr[i]];}
+return fr;
+}
+
+function startQ(cat){
+if(st.life<=0){alert('Canın kalmadı! Marketten can alabilir veya Çarkı Felek çevirebilirsin.');return;}
+cur=pool(cat);idx=0;strk=0;j5=false;jt=false;js=false;
+['j50','jtm','jsk'].forEach(i=>document.getElementById(i).classList.remove('used'));
+go('s-game');showQ();
+}
+
+function mult(){return strk>=6?3:strk>=3?2:strk>=2?1.5:1;}
+
+function showQ(){
+if(!cur||idx>=cur.length||st.life<=0){alert('Buluşma Tamamlandı!\nToplam Puan: '+st.score+'\nAltın Kasan: '+st.coin);go('s-home');return;}
+lck=false;
+const it=cur[idx];
+const sn=st.seen?st.seen.split(','):[];
+if(!sn.includes(it.id)){sn.push(it.id);st.seen=sn.join(',');save();}
+document.getElementById('g-cat').innerText=it.kat;
+document.getElementById('g-cmb').innerText=mult()+'x Seri';
+document.getElementById('g-lf').innerText=st.life;
+document.getElementById('g-q').innerText=it.q;
+const bx=document.getElementById('g-ops');bx.innerHTML='';
+const lb=['A)','B)','C)','D)'];
+it.opts.forEach((tx,i)=>{
+const b=document.createElement('button');b.className='opt';
+const bd=document.createElement('b');bd.innerText=lb[i];
+const sp=document.createElement('span');sp.innerText=tx;
+b.appendChild(bd);b.appendChild(sp);b.onclick=()=>ans(i,b);
+bx.appendChild(b);
+});
+mTime=15;tLeft=15;updBar();clearInterval(tmr);
+tmr=setInterval(()=>{tLeft--;updBar();if(tLeft<=0){clearInterval(tmr);strk=0;st.life--;st.total++;snd('no');save();idx++;showQ();}},1000);
+}
+
+function updBar(){
+const b=document.getElementById('g-bar');
+b.style.width=Math.max(0,(tLeft/mTime)*100)+'%';
+b.style.background=tLeft<=5?'#ef4444':'linear-gradient(90deg,#00e5ff,#f5c542)';
+}
+
+function ans(i,b){
+if(lck)return;lck=true;clearInterval(tmr);
+const it=cur[idx],bs=document.querySelectorAll('.opt');st.total++;
+if(i===it.ok){b.classList.add('ok');strk++;if(strk>st.bestStreak)st.bestStreak=strk;const m=mult();st.score+=Math.round(30*m);st.coin+=Math.round(15*m);st.correct++;snd('ok');}
+else{b.classList.add('no');bs[it.ok].classList.add('ok');strk=0;st.life--;snd('no');}
+save();setTimeout(()=>{idx++;showQ();},1000);
+}
+
+function use50(){
+if(j5||lck)return;j5=true;document.getElementById('j50').classList.add('used');
+const ok=cur[idx].ok,bs=document.querySelectorAll('.opt');let h=0;
+for(let k=0;k<4;k++){if(k!==ok&&h<2){bs[k].classList.add('dim');h++;}}
+}
+function useTm(){if(jt||lck)return;jt=true;document.getElementById('jtm').classList.add('used');tLeft+=10;mTime=Math.max(mTime,tLeft);updBar();}
+function useSk(){if(js||lck)return;js=true;document.getElementById('jsk').classList.add('used');clearInterval(tmr);idx++;showQ();}
+function endG(){clearInterval(tmr);go('s-home');}
+
+function drawL(){
+const l=[{n:'Kaan_42',s:3150,r:'Efsane'},{n:'Selin_TR',s:1850,r:'Büyük Üstat'},{n:'Sen (Mevcut)',s:st.score,r:document.getElementById('u-rnk').innerText},{n:'Mert_Konya',s:920,r:'Bilge'},{n:'Defne_K',s:450,r:'Uzman'}].sort((a,b)=>b.s-a.s);
+const bx=document.getElementById('l-lst');bx.innerHTML='';
+l.forEach((u,i)=>{
+const d=document.createElement('div');d.className='lrow';
+if(u.n.includes('Sen')){d.style.borderColor='#00e5ff';d.style.color='#fde047';d.style.fontWeight='800';}
+const left=document.createElement('span');left.innerText='#'+(i+1)+' '+u.n+' ('+u.r+')';
+const right=document.createElement('span');right.innerText=u.s+' Puan';
+d.appendChild(left);d.appendChild(right);bx.appendChild(d);
+});
+}
+
+save();
+</script>
+</body>
+</html>
