@@ -1,635 +1,1045 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BilgiKazan - NAHRE42 Stüdyo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RELIC QUEST: WORLD TRIVIA — NAHRE42 STUDIO</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif;user-select:none}
-body{background:radial-gradient(circle at top,#132347 0%,#050914 95%);color:#f8fafc;min-height:100vh;display:flex;justify-content:center;padding:10px}
-.app{width:100%;max-width:450px;display:flex;flex-direction:column}
-.frame{flex:1;border:2px solid #e5b94c;border-radius:20px;padding:14px 12px;background:linear-gradient(180deg,rgba(12,22,44,.96) 0%,rgba(6,11,24,.99) 100%);box-shadow:0 10px 30px rgba(0,0,0,.75),inset 0 0 22px rgba(229,185,76,.15);display:flex;flex-direction:column}
-.scr{display:none;flex-direction:column;justify-content:space-between;flex:1;gap:10px}
-.scr.act{display:flex}
-.hdr{text-align:center;margin-bottom:2px}
-.mihrab{display:flex;justify-content:center;margin-bottom:-6px}
-.studio{font-size:9.5px;letter-spacing:3px;color:#e5b94c;font-weight:800;margin-top:2px}
-.title{font-size:28px;font-weight:900;background:linear-gradient(180deg,#fff8c9 0%,#e5b94c 60%,#b47d14 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
-.sec-title{text-align:center;font-size:14.5px;font-weight:900;color:#fde047;padding:7px;border-bottom:1px solid rgba(229,185,76,.35);margin-bottom:6px}
-.pill{display:flex;justify-content:space-between;align-items:center;background:#0c1730;border:1px solid rgba(229,185,76,.5);border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;margin-bottom:8px}
-.st-wrap{background:#091226;border:1px solid rgba(0,229,255,.35);border-radius:12px;padding:9px 6px;margin-bottom:12px}
-.st-box{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.st-box span{display:block;font-size:9px;color:#94a3b8;font-weight:700;margin-bottom:2px}
-.st-box strong{font-size:14px;color:#00e5ff;font-weight:900}
-button{border:none;border-radius:12px;font-weight:800;cursor:pointer;transition:transform .1s}
-button:active{transform:scale(.97)}
-.bgold{width:100%;padding:13px;font-size:14px;background:linear-gradient(180deg,#fde047 0%,#e5b94c 100%);color:#090d16;box-shadow:0 4px 14px rgba(229,185,76,.35);margin-bottom:11px}
-.bcyan{width:100%;padding:12px 6px;font-size:12px;background:linear-gradient(180deg,#188da8 0%,#0b4f63 100%);color:#fff;border:1px solid #00e5ff}
-.bpurp{width:100%;padding:12px 6px;font-size:12px;background:linear-gradient(180deg,#7c3aed 0%,#4c1d95 100%);color:#fff;border:1px solid #c084fc}
-.bdark{width:100%;padding:11.5px 6px;font-size:12px;background:#101d3b;color:#fde68a;border:1px solid rgba(229,185,76,.55)}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
-.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:2px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
-.cat{background:#0e1a36;border:1.5px solid #e5b94c;border-radius:13px;padding:13px 8px;text-align:center;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;gap:4px}
-.cat span{font-size:25px}
-.cat small{font-size:11px;color:#00e5ff;font-weight:700}
-.pz-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
-.pz-tab{background:#0c1730;border:1px solid rgba(229,185,76,.4);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;font-weight:700;cursor:pointer;color:#cbd5e1}
-.pz-tab.act{background:#e5b94c;color:#090d16;font-weight:900}
-.pz-wrap{position:relative;width:100%;height:200px;border-radius:14px;border:2px solid #e5b94c;overflow:hidden;background:#081021}
-#pz-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.pz-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.pz-tile{background:rgba(10,18,38,.94);border:1px solid rgba(229,185,76,.35);display:flex;align-items:center;justify-content:center;font-size:18px;color:#e5b94c;transition:opacity .4s}
-.pz-tile.open{opacity:0;pointer-events:none}
-.kcard{background:linear-gradient(160deg,#0f1f42 0%,#091226 100%);border:1.5px solid #e5b94c;border-radius:15px;padding:18px 14px;min-height:205px;display:flex;flex-direction:column;justify-content:center;text-align:center;margin:8px 0}
-.kcat{font-size:10.5px;font-weight:900;color:#00e5ff;letter-spacing:1.5px;margin-bottom:6px}
-.ktitle{font-size:17px;font-weight:900;color:#fde047;margin-bottom:10px}
-.kbody{font-size:13.5px;line-height:1.55;color:#e2e8f0}
-.qcard{background:#0e1b38;border:1.5px solid #e5b94c;border-radius:14px;padding:15px 12px;font-size:14.5px;font-weight:700;line-height:1.45;text-align:center;min-height:100px;display:flex;align-items:center;justify-content:center;margin:8px 0}
-#opts{display:flex;flex-direction:column;gap:8px;margin-bottom:9px}
-.opt{width:100%;padding:11.5px 12px;background:#101f40;border:1.5px solid rgba(229,185,76,.55);border-radius:11px;color:#f8fafc;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer}
-.opt.ok{background:#059669;border-color:#34d399;color:#fff}
-.opt.no{background:#dc2626;border-color:#f87171;color:#fff}
-.opt.hid{opacity:.25;pointer-events:none}
-.jk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.jk{background:#16264d;border:1px solid #00e5ff;border-radius:9px;padding:9px 4px;text-align:center;font-size:10.5px;font-weight:800;color:#00e5ff;cursor:pointer}
-.jk.used{opacity:.35;pointer-events:none}
-.whl-box{position:relative;width:205px;height:205px;margin:10px auto}
-.whl-ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #fde047;z-index:5}
-.whl{width:100%;height:100%;border-radius:50%;border:4px solid #e5b94c;background:conic-gradient(#188da8 0deg 60deg,#0f1d3d 60deg 120deg,#b47d14 120deg 180deg,#188da8 180deg 240deg,#0f1d3d 240deg 300deg,#7c3aed 300deg 360deg);position:relative;transition:transform 3.2s cubic-bezier(.17,.67,.12,.99)}
-.whl-lbl{position:absolute;top:50%;left:50%;font-size:11px;font-weight:900;color:#fff;transform-origin:0 0}
-.whl-mid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#090d16;border:2px solid #fde047;display:flex;align-items:center;justify-content:center;font-size:16px}
-.srow{display:flex;justify-content:space-between;align-items:center;background:#0e1a36;border:1px solid rgba(229,185,76,.45);border-radius:11px;padding:11px;margin-bottom:8px;font-size:13px}
-.buy{background:#e5b94c;color:#090d16;padding:8px 12px;font-size:12px;font-weight:900}
-.lrow{display:flex;justify-content:space-between;align-items:center;background:#0e1a36;border:1px solid rgba(229,185,76,.35);border-radius:10px;padding:9px 11px;margin-bottom:6px;font-size:12.5px}
-.lrow.me{border-color:#00e5ff;background:#12274d}
+  :root {
+    --bg1: #162447;
+    --bg2: #060913;
+    --card: rgba(17, 25, 48, 0.9);
+    --border: rgba(251, 191, 36, 0.3);
+    --gold: #fbbf24;
+    --gold2: #d97706;
+    --cyan: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, var(--bg1) 0%, var(--bg2) 92%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    user-select: none;
+  }
+  .screen { display: none; flex-direction: column; flex: 1; padding: 14px; max-width: 520px; width: 100%; margin: 0 auto; animation: fadeIn 0.25s ease; }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SPLASH */
+  #scr-splash { justify-content: center; align-items: center; text-align: center; }
+  .studio-emblem {
+    width: 96px; height: 96px; border-radius: 26px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; box-shadow: 0 0 35px rgba(251, 191, 36, 0.35);
+    margin-bottom: 18px; animation: pulseGlow 2s infinite;
+  }
+  @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.3); } 50% { box-shadow: 0 0 48px rgba(251, 191, 36, 0.65); } }
+  .studio-name { font-size: 13px; letter-spacing: 4px; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+  .game-logo { font-size: 32px; font-weight: 900; margin: 8px 0 4px; background: linear-gradient(to right, #fff, #fde68a, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .loader-bar { width: 200px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-top: 24px; }
+  .loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold2), var(--gold)); transition: width 1.5s ease; }
+
+  /* TOP BAR */
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .lang-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+  /* HOME */
+  .hero-box {
+    background: linear-gradient(160deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
+    border: 1px solid var(--border); border-radius: 22px; padding: 18px; text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45); margin-bottom: 14px;
+  }
+  .league-badge { display: inline-block; background: linear-gradient(90deg, rgba(251,191,36,0.2), rgba(56,189,248,0.2)); color: var(--gold); border: 1px solid rgba(251,191,36,0.45); font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 99px; letter-spacing: 0.8px; margin-bottom: 6px; }
+  .hero-title { font-size: 25px; font-weight: 900; letter-spacing: 0.5px; }
+  .hero-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .stat-card { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 9px 6px; }
+  .stat-val { font-size: 16px; font-weight: 900; color: var(--gold); }
+  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+  .btn-play {
+    width: 100%; padding: 17px; border: none; border-radius: 18px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0f172a; font-size: 18px; font-weight: 900; letter-spacing: 0.6px;
+    cursor: pointer; box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+    margin-bottom: 12px; transition: transform 0.15s;
+  }
+  .btn-play:active { transform: scale(0.97); }
+
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .menu-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+    padding: 13px 11px; text-align: left; cursor: pointer; position: relative; transition: transform 0.15s;
+  }
+  .menu-card:active { transform: scale(0.97); }
+  .menu-icon { font-size: 24px; margin-bottom: 5px; display: block; }
+  .menu-title { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .menu-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .notif-dot { position: absolute; top: 9px; right: 9px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 99px; animation: bounce 1.4s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+  .cat-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+  .cat-strip::-webkit-scrollbar { display: none; }
+  .cat-chip {
+    white-space: nowrap; padding: 7px 13px; border-radius: 12px; font-size: 12px; font-weight: 800;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--muted); cursor: pointer;
+  }
+  .cat-chip.active { background: rgba(251,191,36,0.2); border-color: var(--gold); color: var(--gold); }
+
+  .studio-footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: auto; padding-top: 8px; letter-spacing: 1px; }
+
+  /* GAME SCREEN */
+  .game-hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .timer-ring {
+    width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;
+    background: rgba(0,0,0,0.35);
+  }
+  .timer-ring.danger { border-color: var(--red); color: var(--red); animation: shake 0.4s infinite; }
+
+  .chest-bar-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 9px 13px; margin-bottom: 12px; }
+  .chest-bar-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; margin-bottom: 5px; }
+  .chest-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+  .chest-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.4s ease; }
+
+  .q-card {
+    background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
+    border: 1px solid var(--border); border-radius: 20px; padding: 18px 16px;
+    margin-bottom: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  }
+  .q-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .q-cat { font-size: 11px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.8px; }
+  .btn-hint-ad { background: rgba(251,191,36,0.15); border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 10px; cursor: pointer; }
+  .q-text { font-size: 17px; font-weight: 700; line-height: 1.42; }
+
+  .opts-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .opt {
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 15px; padding: 13px 15px; color: #fff; font-size: 14.5px; font-weight: 700;
+    text-align: left; cursor: pointer; display: flex; align-items: center; gap: 11px; transition: 0.18s;
+  }
+  .opt-letter { width: 27px; height: 27px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 900; color: var(--gold); flex-shrink: 0; }
+  .opt.ok { background: rgba(34,197,94,0.25); border-color: var(--green); }
+  .opt.no { background: rgba(239,68,68,0.25); border-color: var(--red); }
+  .opt.hide { opacity: 0.18; pointer-events: none; }
+
+  .fact-box {
+    display: none; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 13px; padding: 10px 12px; font-size: 12px; line-height: 1.4; color: #e0f2fe; margin-bottom: 10px;
+  }
+  .fact-box.show { display: block; animation: fadeIn 0.25s; }
+
+  .jokers-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+  .joker-btn {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.16); border-radius: 13px;
+    padding: 9px 6px; color: #fff; cursor: pointer; text-align: center; position: relative;
+  }
+  .joker-badge { position: absolute; top: -6px; right: -4px; background: var(--gold); color: #0f172a; font-size: 10.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px; }
+  .joker-badge.ad { background: var(--green); color: #fff; }
+
+  /* MAP / RELICS */
+  .relic-card { background: var(--card); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 13px; margin-bottom: 10px; }
+  .relic-card.sealed { border-color: var(--gold); background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(15,23,42,0.9)); }
+  .relic-card.unlocked { border-color: var(--green); }
+  .relic-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .relic-title { font-size: 14.5px; font-weight: 800; }
+  .relic-loc { font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
+  .relic-desc { font-size: 12px; color: #cbd5e1; line-height: 1.42; }
+
+  /* WHEEL & PUZZLE */
+  .wheel-wrap { position: relative; width: 240px; height: 240px; margin: 14px auto; }
+  .wheel-disc {
+    width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--gold);
+    background: conic-gradient(#f59e0b 0deg 60deg, #1e293b 60deg 120deg, #0ea5e9 120deg 180deg, #7c3aed 180deg 240deg, #10b981 240deg 300deg, #e11d48 300deg 360deg);
+    transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.14, 0.99);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(251,191,36,0.35);
+  }
+  .wheel-center { width: 56px; height: 56px; border-radius: 50%; background: #0f172a; border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 2; }
+  .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 26px; z-index: 5; filter: drop-shadow(0 2px 4px #000); }
+
+  .pz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 270px; margin: 14px auto; }
+  .pz-tile {
+    aspect-ratio: 1; background: linear-gradient(135deg, #1e3a8a, #0f172a); border: 2px solid var(--gold);
+    border-radius: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 25px; font-weight: 900; cursor: pointer;
+  }
+  .pz-tile.empty { background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.2); cursor: default; }
+
+  /* MODALS */
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(3, 7, 18, 0.88);
+    backdrop-filter: blur(6px); z-index: 100; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: linear-gradient(180deg, #1e293b, #0f172a); border: 1.5px solid var(--gold);
+    border-radius: 24px; padding: 22px 18px; max-width: 380px; width: 100%; text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+  }
+  .chest-emoji { font-size: 62px; margin: 8px 0; display: inline-block; }
+  .chest-tremble { animation: shake 0.35s infinite; }
+  @keyframes shake { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-9deg) scale(1.06); } 75% { transform: rotate(9deg) scale(1.06); } }
+
+  .btn-ad {
+    width: 100%; padding: 13px; border: none; border-radius: 14px;
+    background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+    font-size: 13.5px; font-weight: 900; cursor: pointer; margin-top: 10px;
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+  }
+  .btn-sec {
+    width: 100%; padding: 11px; border: 1px solid rgba(255,255,255,0.2); border-radius: 13px;
+    background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: #0f172a; border: 1.5px solid var(--gold); color: #fff; padding: 10px 16px;
+    border-radius: 99px; font-size: 12.5px; font-weight: 800; z-index: 999; transition: transform 0.35s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6); white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-<div class="app"><div class="frame">
 
-<div id="s-home" class="scr act">
-<div>
-<div class="hdr">
-<div class="mihrab">
-<svg width="250" height="120" viewBox="0 0 290 145">
-<defs>
-<linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff8c9"/><stop offset="45%" stop-color="#e5b94c"/><stop offset="100%" stop-color="#8c620a"/></linearGradient>
-<linearGradient id="tq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#188da8"/><stop offset="100%" stop-color="#062836"/></linearGradient>
-</defs>
-<path d="M145 7 A7.5 7.5 0 1 0 145 22 A5.2 5.2 0 1 1 145 7 Z" fill="#fff3b0" stroke="#e5b94c" stroke-width="1.3"/>
-<path d="M38 140 L38 82 C38 58 76 56 100 42 C119 30 135 28 145 27 C155 28 171 30 190 42 C214 56 252 58 252 82 L252 140 L222 140 L222 87 C222 70 193 68 173 56 C159 47 150 45 145 44 C140 45 131 47 117 56 C97 68 68 70 68 87 L68 140 Z" fill="url(#tq)" stroke="url(#vr)" stroke-width="4.2" stroke-linejoin="round"/>
-<path d="M53 140 L53 85 C53 65 86 63 108 50 C124 40 138 38 145 37 C152 38 166 40 182 50 C204 63 237 65 237 85 L237 140" fill="none" stroke="url(#vr)" stroke-width="2" stroke-dasharray="6 3"/>
-<g transform="translate(145,98)">
-<rect x="-22" y="-22" width="44" height="44" fill="#092d3b" stroke="url(#vr)" stroke-width="2.8"/>
-<rect x="-22" y="-22" width="44" height="44" fill="#092d3b" stroke="url(#vr)" stroke-width="2.8" transform="rotate(45)"/>
-<rect x="-15" y="-15" width="30" height="30" fill="#051922" stroke="#00e5ff" stroke-width="1.4"/>
-<rect x="-15" y="-15" width="30" height="30" fill="#051922" stroke="#00e5ff" stroke-width="1.4" transform="rotate(45)"/>
-<circle cx="0" cy="0" r="6.5" fill="#0c3d4f" stroke="url(#vr)" stroke-width="2.2"/>
-</g>
-</svg>
-</div>
-<div class="studio">NAHRE42 STÜDYO ORGANİZASYON</div>
-<div class="title">BilgiKazan</div>
-</div>
-<div class="pill"><span>🎖️ <b id="u-rnk">Çaylak</b></span><span>🪙 <b id="u-coin" style="color:#fde047">250</b></span><span>❤️ <b id="u-life">5</b></span><span style="cursor:pointer" onclick="tglSnd()" id="u-snd">🔊</span></div>
-<div class="st-wrap"><div class="st-box"><div><span>TOPLAM PUAN</span><strong id="u-scr">0</strong></div><div><span>DOĞRU ORANI</span><strong id="u-acc">%0</strong></div><div><span>DOĞA TABLOSU</span><strong id="u-pz">0/6</strong></div></div></div>
-<button class="bgold" onclick="startQ('all')">⚡ BÜYÜK BULUŞMA (OYUNA BAŞLA)</button>
-<div class="r2">
-<button class="bcyan" onclick="go('s-cats')">📚 KATEGORİLER</button>
-<button class="bpurp" onclick="startQ('all',true)">🎁 SÜRPRİZ SORU (2X)</button>
-</div>
-<div class="r2">
-<button class="bdark" onclick="openPuz('tarih')">🏞️ DOĞA YAPBOZLARI</button>
-<button class="bdark" onclick="openCards()">🃏 BİLGİ KARTLARI (30)</button>
-</div>
-<div class="r3">
-<button class="bdark" onclick="go('s-wheel')">🎡 ÇARKIFELEK</button>
-<button class="bdark" onclick="go('s-shop')">🛒 MARKET</button>
-<button class="bdark" onclick="go('s-lead')">🏆 LİDER</button>
-</div>
-</div>
-<div style="text-align:center;font-size:9px;color:#64748b;margin-top:2px">© 2026 NAHRE42 STÜDYO</div>
+<div id="toast" class="toast"></div>
+
+<div id="scr-splash" class="screen active">
+  <div class="studio-emblem">🧭</div>
+  <div class="studio-name">NAHRE42 STUDIO</div>
+  <div class="game-logo">RELIC QUEST</div>
+  <div style="font-size:13px;color:#94a3b8;margin-top:4px;" id="sp-sub">World Trivia & Mystery Vaults</div>
+  <div class="loader-bar"><div class="loader-fill" id="sp-fill"></div></div>
 </div>
 
-<div id="s-cats" class="scr">
-<div>
-<div class="sec-title">📚 KATEGORİ & DOĞA YAPBOZU SEÇ</div>
-<div class="g2">
-<div class="cat" onclick="startQ('tarih')"><span>🏛️</span>TARİH<small id="c-tarih">Parça: 0/9</small></div>
-<div class="cat" onclick="startQ('cografya')"><span>🌍</span>COĞRAFYA<small id="c-cografya">Parça: 0/9</small></div>
-<div class="cat" onclick="startQ('bilim')"><span>🔬</span>BİLİM & TEKNİK<small id="c-bilim">Parça: 0/9</small></div>
-<div class="cat" onclick="startQ('kultur')"><span>🎭</span>GENEL KÜLTÜR<small id="c-kultur">Parça: 0/9</small></div>
-<div class="cat" onclick="startQ('islam')"><span>🕌</span>İSLAM & KÜLTÜR<small id="c-islam">Parça: 0/9</small></div>
-<div class="cat" onclick="startQ('spor')"><span>⚽</span>SPOR DÜNYASI<small id="c-spor">Parça: 0/9</small></div>
-</div>
-</div>
-<button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+<div id="scr-home" class="screen">
+  <div class="top-bar">
+    <div class="pill" onclick="refillHeartsWithAd()">❤️ <span id="ui-hearts">3/3</span> <span style="color:#22c55e;font-size:11px">+</span></div>
+    <div class="pill">🪙 <span id="ui-coins">100</span></div>
+    <div class="pill">🔥 <span id="ui-streak">0</span></div>
+    <button class="lang-btn" onclick="toggleLang()">🇺🇸/🇹🇷</button>
+  </div>
+
+  <div class="hero-box">
+    <div class="league-badge" id="ui-league">🥉 BRONZE LEAGUE • USA & EUROPE</div>
+    <div class="hero-title" id="hm-title">RELIC QUEST</div>
+    <div class="hero-sub" id="hm-sub">Answer 3 questions to unlock Mystery Vaults!</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val" id="st-relics">0/12</div><div class="stat-lbl" id="lbl-relics">RELICS</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-solved">0</div><div class="stat-lbl" id="lbl-solved">SOLVED</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-rank">#500</div><div class="stat-lbl" id="lbl-rank">WORLD RANK</div></div>
+    </div>
+  </div>
+
+  <div class="cat-strip" id="cat-strip"></div>
+
+  <button class="btn-play" onclick="startGame()" id="btn-start">▶ PLAY & WIN CHESTS</button>
+
+  <div class="menu-grid">
+    <div class="menu-card" onclick="openMap()">
+      <span class="notif-dot" id="sealed-dot" style="display:none">!</span>
+      <span class="menu-icon">🗺️</span>
+      <div class="menu-title" id="mn-map">Secret Vaults</div>
+      <div class="menu-desc" id="mn-map-d">Break wax seals & claim relics</div>
+    </div>
+    <div class="menu-card" onclick="openWheel()">
+      <span class="notif-dot">FREE</span>
+      <span class="menu-icon">🎡</span>
+      <div class="menu-title" id="mn-wheel">Fortune Wheel</div>
+      <div class="menu-desc" id="mn-wheel-d">Watch video & win big prizes</div>
+    </div>
+    <div class="menu-card" onclick="openPuzzle()">
+      <span class="menu-icon">🧩</span>
+      <div class="menu-title" id="mn-puz">Wonder Puzzle</div>
+      <div class="menu-desc" id="mn-puz-d">Solve 3x3 landmark grid</div>
+    </div>
+    <div class="menu-card" onclick="openDailyGift()">
+      <span class="notif-dot">2X</span>
+      <span class="menu-icon">🎁</span>
+      <div class="menu-title" id="mn-shop">Daily Gift Box</div>
+      <div class="menu-desc" id="mn-shop-d">Watch video for 2X Coins & Jokers</div>
+    </div>
+  </div>
+
+  <div class="studio-footer">© 2026 NAHRE42 STUDIO • ALL RIGHTS RESERVED</div>
 </div>
 
-<div id="s-puz" class="scr">
-<div>
-<div class="sec-title">🏞️ SÜRPRİZ DOĞA YAPBOZLARI</div>
-<div class="pz-tabs">
-<div id="tab-tarih" class="pz-tab" onclick="openPuz('tarih')">🏛️ Tarih</div>
-<div id="tab-cografya" class="pz-tab" onclick="openPuz('cografya')">🌍 Coğrafya</div>
-<div id="tab-bilim" class="pz-tab" onclick="openPuz('bilim')">🔬 Bilim</div>
-<div id="tab-kultur" class="pz-tab" onclick="openPuz('kultur')">🎭 Kültür</div>
-<div id="tab-islam" class="pz-tab" onclick="openPuz('islam')">🕌 İslam</div>
-<div id="tab-spor" class="pz-tab" onclick="openPuz('spor')">⚽ Spor</div>
-</div>
-<div class="pill"><span>Açılan Parça: <b id="pz-cnt" style="color:#fde047">0 / 9</b></span><span>Ödül: <b style="color:#00e5ff">1000P + 300🪙</b></span></div>
-<div class="pz-wrap"><div id="pz-art"></div><div id="pz-grid" class="pz-grid"></div></div>
-<button id="pz-go" class="bgold" style="margin-top:8px" onclick="startQ('tarih')">⚡ BU KATEGORİDE SORU ÇÖZ</button>
-</div>
-<button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+<div id="scr-game" class="screen">
+  <div class="game-hud">
+    <button class="lang-btn" onclick="goHome()">← <span id="gm-back">Menu</span></button>
+    <div class="timer-ring" id="g-timer">20</div>
+    <div class="pill">❤️ <span id="g-hearts">3</span> &nbsp;|&nbsp; 🪙 <span id="g-coins">100</span></div>
+  </div>
+
+  <div class="chest-bar-box">
+    <div class="chest-bar-top">
+      <span id="g-chest-lbl">🧰 Mystery Chest Progress</span>
+      <span style="color:var(--gold)" id="g-chest-count">0 / 3</span>
+    </div>
+    <div class="chest-track"><div class="chest-fill" id="g-chest-fill"></div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-top-row">
+      <div class="q-cat" id="g-cat">WORLD HISTORY</div>
+      <button class="btn-hint-ad" onclick="watchHintAd()" id="btn-hint">💡 Hint (Ad)</button>
+    </div>
+    <div class="q-text" id="g-q">Loading...</div>
+  </div>
+
+  <div class="opts-list" id="g-opts"></div>
+  <div class="fact-box" id="g-note"></div>
+
+  <div class="jokers-row">
+    <button class="joker-btn" onclick="useJoker('50')">
+      <span class="joker-badge" id="jk-50">1</span>
+      <div style="font-size:17px">🌗</div>
+      <div style="font-size:11px;font-weight:800;margin-top:2px">50 / 50</div>
+    </button>
+    <button class="joker-btn" onclick="useJoker('time')">
+      <span class="joker-badge" id="jk-time">1</span>
+      <div style="font-size:17px">⏳</div>
+      <div style="font-size:11px;font-weight:800;margin-top:2px">+15 Sec</div>
+    </button>
+    <button class="joker-btn" onclick="useJoker('skip')">
+      <span class="joker-badge" id="jk-skip">1</span>
+      <div style="font-size:17px">⏭️</div>
+      <div style="font-size:11px;font-weight:800;margin-top:2px" id="jk-skip-lbl">Skip</div>
+    </button>
+  </div>
 </div>
 
-<div id="s-cards" class="scr">
-<div>
-<div class="sec-title">🃏 ÖZGÜN BİLGİ KARTLARI</div>
-<div class="pill"><span>Bilgi Kartı <b id="k-idx">1</b> / <b id="k-tot">30</b></span><span style="color:#00e5ff">Ansiklopedi</span></div>
-<div class="kcard">
-<div id="k-cat" class="kcat">GENEL BİLGİ</div>
-<div id="k-title" class="ktitle">Başlık</div>
-<div id="k-body" class="kbody">İçerik yükleniyor...</div>
-</div>
-<div class="r2">
-<button class="bdark" onclick="mvCard(-1)">⬅️ ÖNCEKİ</button>
-<button class="bcyan" onclick="mvCard(1)">SONRAKİ ➡️</button>
-</div>
-<button class="bgold" onclick="rndCard()">🎲 RASTGELE YENİ BİLGİ</button>
-</div>
-<button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+<div id="scr-map" class="screen">
+  <div class="top-bar">
+    <button class="lang-btn" onclick="goHome()">← <span id="mp-back">Back</span></button>
+    <div style="font-weight:900;color:var(--gold)" id="mp-title">SECRET RELIC VAULTS</div>
+    <div class="pill">🪙 <span id="mp-coins">100</span></div>
+  </div>
+  <div id="map-list" style="overflow-y:auto;padding-bottom:20px;"></div>
 </div>
 
-<div id="s-game" class="scr">
-<div>
-<div class="pill"><span id="q-info">Soru <b>1</b>/10</span><span style="color:#00e5ff">⏳ <b id="g-tm">20</b> SN</span><span>❤️ <b id="g-life">5</b></span></div>
-<div id="q-txt" class="qcard">Soru yükleniyor...</div>
-<div id="opts"></div>
-<div class="jk-row">
-<div id="jk-50" class="jk" onclick="use50()">✂️ %50 ELİME</div>
-<div id="jk-tm" class="jk" onclick="useTm()">⏳ +15 SN EKLE</div>
-<div id="jk-sk" class="jk" onclick="useSk()">⏭️ SORU GEÇ</div>
-</div>
-</div>
-<button class="bdark" onclick="go('s-home')">🚪 YARIŞMADAN ÇIK</button>
-</div>
-
-<div id="s-wheel" class="scr">
-<div>
-<div class="sec-title">🎡 ŞANS ÇARKIFELEĞİ</div>
-<div class="pill"><span>Mevcut Altın:</span><span>🪙 <b id="w-coin" style="color:#fde047">250</b></span></div>
-<div class="whl-box">
-<div class="whl-ptr"></div>
-<div id="whl" class="whl">
-<div class="whl-lbl" style="transform:rotate(-60deg) translate(36px,-8px)">+100🪙</div>
-<div class="whl-lbl" style="transform:rotate(0deg) translate(42px,-8px)">+1❤️</div>
-<div class="whl-lbl" style="transform:rotate(60deg) translate(36px,-8px)">+250🪙</div>
-<div class="whl-lbl" style="transform:rotate(120deg) translate(36px,-8px)">+500P</div>
-<div class="whl-lbl" style="transform:rotate(180deg) translate(36px,-8px)">+50🪙</div>
-<div class="whl-lbl" style="transform:rotate(240deg) translate(42px,-8px)">+2❤️</div>
-</div>
-<div class="whl-mid">⭐</div>
-</div>
-<div id="w-msg" style="text-align:center;font-size:12.5px;color:#fde68a;min-height:18px;margin-bottom:6px;font-weight:700">Çevirme Ücreti: 50 Altın</div>
-<button class="bgold" onclick="spinW()">🎡 ÇARKI ÇEVİR (50 🪙)</button>
-</div>
-<button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+<div id="scr-wheel" class="screen">
+  <div class="top-bar">
+    <button class="lang-btn" onclick="goHome()">← <span id="wh-back">Back</span></button>
+    <div style="font-weight:900;color:var(--gold)" id="wh-title">FORTUNE WHEEL</div>
+    <div class="pill">🪙 <span id="wh-coins">100</span></div>
+  </div>
+  <div class="hero-box" style="margin-top:10px;">
+    <div class="hero-sub" id="wh-desc">Watch a short video to spin the royal wheel and win up to 250 Coins or Jokers!</div>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">🔻</div>
+      <div class="wheel-disc" id="wheel-disc"><div class="wheel-center">👑</div></div>
+    </div>
+    <button class="btn-ad" id="wh-spin-btn" onclick="spinWheelWithAd()">🎬 WATCH VIDEO & SPIN</button>
+  </div>
 </div>
 
-<div id="s-shop" class="scr">
-<div>
-<div class="sec-title">🛒 ALTIN MARKETİ</div>
-<div class="pill"><span>Mevcut Altınınız:</span><span>🪙 <b id="s-coin" style="color:#fde047">250</b></span></div>
-<div class="srow"><div><b>❤️ +1 Ekstra Can</b><br><small style="color:#94a3b8">Hata yaptığınızda korur</small></div><button class="buy" onclick="buyLife()">100 🪙</button></div>
-<div class="srow"><div><b>❤️ Canları Tamamla (5)</b><br><small style="color:#94a3b8">Can sayınızı 5 yapar</small></div><button class="buy" onclick="buyFull()">350 🪙</button></div>
-<div class="srow"><div><b>🎁 Günlük Hediye Altın</b><br><small style="color:#94a3b8">Her oturumda +100 Altın</small></div><button id="btn-gift" class="buy" onclick="claimGift()">AL (+100)</button></div>
-</div>
-<button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
-</div>
-
-<div id="s-lead" class="scr">
-<div>
-<div class="sec-title">🏆 HAFTALIK LİDERLİK TABLOSU</div>
-<div id="lead-list"></div>
-</div>
-<button class="bdark" onclick="go('s-home')">⬅️ ANA MENÜYE DÖN</button>
+<div id="scr-puzzle" class="screen">
+  <div class="top-bar">
+    <button class="lang-btn" onclick="goHome()">← <span id="pz-back">Back</span></button>
+    <div style="font-weight:900;color:var(--gold)" id="pz-title">WONDER PUZZLE</div>
+    <div class="pill">🪙 <span id="pz-coins">100</span></div>
+  </div>
+  <div class="hero-box">
+    <div class="hero-sub" id="pz-desc">Order tiles 1 to 8 to earn +150 Coins!</div>
+    <div class="pz-grid" id="pz-grid"></div>
+    <button class="btn-ad" onclick="solvePuzzleWithAd()" id="pz-ad-btn">🎬 WATCH VIDEO TO AUTO-SOLVE (+150 🪙)</button>
+    <button class="btn-sec" onclick="initPuzzle()" id="pz-shuf-btn">Shuffle Tiles</button>
+  </div>
 </div>
 
-</div></div>
+<div id="mod-chest" class="modal">
+  <div class="modal-box">
+    <div id="ch-sub" style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:1.5px">3 STREAK BONUS!</div>
+    <h2 id="ch-title" style="margin:6px 0;font-size:22px">MYSTERY CHEST</h2>
+    <div id="ch-icon" class="chest-emoji">🧰</div>
+    <p id="ch-desc" style="font-size:13px;color:var(--muted)">Unlocking ancient lock...</p>
+    <div id="ch-reward-box" style="display:none;margin-top:10px;">
+      <div style="background:rgba(251,191,36,0.14);border:1px solid var(--gold);border-radius:14px;padding:12px;">
+        <div id="ch-rew-name" style="font-weight:900;color:var(--gold);font-size:16px">📜 Wax-Sealed Scroll Found!</div>
+        <div id="ch-rew-desc" style="font-size:12px;color:#e2e8f0;margin-top:4px">+50 Coins &amp; a rare European/US Relic Scroll!</div>
+      </div>
+      <button id="ch-action-btn" class="btn-ad" onclick="claimChestScroll()">🎬 WATCH VIDEO TO BREAK SEAL (+100 🪙)</button>
+      <button id="ch-later-btn" class="btn-sec" onclick="closeChestModal()">Save Scroll &amp; Continue</button>
+    </div>
+  </div>
+</div>
+
+<div id="mod-fail" class="modal">
+  <div class="modal-box">
+    <div style="font-size:52px">💔</div>
+    <h2 id="fl-title" style="margin:8px 0;font-size:22px">SO CLOSE!</h2>
+    <p id="fl-desc" style="font-size:13px;color:var(--muted);line-height:1.45">Don't lose your Mystery Chest progress! Watch a quick video to continue right now.</p>
+    <button id="fl-revive" class="btn-ad" onclick="watchAdReward('revive')">🎬 WATCH VIDEO &amp; CONTINUE</button>
+    <button id="fl-end" class="btn-sec" onclick="endRun()">Back to Menu</button>
+  </div>
+</div>
 
 <script>
-const DB={coin:250,life:5,scr:0,ok:0,tot:0,snd:true,gift:false,seen:[],pz:{tarih:0,cografya:0,bilim:0,kultur:0,islam:0,spor:0},pzB:{tarih:false,cografya:false,bilim:false,kultur:false,islam:false,spor:false}};
-try{const s=JSON.parse(localStorage.getItem('bk_v3'));if(s)Object.assign(DB,s);if(!Array.isArray(DB.seen))DB.seen=[];}catch(e){}
-function save(){try{localStorage.setItem('bk_v3',JSON.stringify(DB));}catch(e){}updUI();}
-
-const QS=[
-['tarih','Anadolu Selçuklu Devleti’nin uzun yıllar başkentliğini yapmış şehrimiz hangisidir?','Konya','Sivas','Kayseri','Erzurum'],
-['tarih','İstanbul hangi yılda Fatih Sultan Mehmet tarafından fethedilmiştir?','1453','1071','1299','1517'],
-['tarih','Malazgirt Meydan Muharebesi hangi yılda yapılmıştır?','1071','1040','1176','1243'],
-['tarih','Osmanlı Devleti’nin kurucusu kimdir?','Osman Bey','Orhan Bey','Ertuğrul Gazi','I. Murat'],
-['tarih','Türkiye Cumhuriyeti hangi tarihte ilan edilmiştir?','29 Ekim 1923','23 Nisan 1920','30 Ağustos 1922','19 Mayıs 1919'],
-['tarih','Tarihte parayı icat eden ilk uygarlık hangisidir?','Lidyalılar','Sümerler','Hititler','Urartular'],
-['tarih','Yazıyı tarihte ilk kez bulan uygarlık hangisidir?','Sümerler','Babiller','Asurlular','Mısırlılar'],
-['tarih','Mısır’daki ünlü piramitler hangi uygarlık döneminde inşa edilmiştir?','Antik Mısır','Roma','Bizans','Pers'],
-['tarih','Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?','Hititler ve Mısırlılar','Sümerler ve Babiller','Roma ve Kartaca','Osmanlı ve Avusturya'],
-['tarih','Orhun Yazıtları hangi Türk devletine aittir?','Göktürkler','Uygurlar','Hunlar','Karahanlılar'],
-['tarih','İslamiyet’i kabul eden ilk büyük Türk devleti hangisidir?','Karahanlılar','Gazneliler','Büyük Selçuklu','Harzemşahlar'],
-['tarih','Miryokefalon Savaşı hangi devletler arasında yapılmıştır?','Anadolu Selçuklu - Bizans','Osmanlı - Haçlılar','Büyük Selçuklu - Gazneliler','Osmanlı - Memlükler'],
-['tarih','Osmanlı Devleti’nde ilk düzenli ordu (Yaya ve Müsellem) kimin zamanında kuruldu?','Orhan Bey','Osman Bey','Yıldırım Bayezid','Fatih Sultan Mehmet'],
-['tarih','Ankara Savaşı (1402) hangi iki hükümdar arasında gerçekleşmiştir?','Yıldırım Bayezid - Timur','Fatih - Uzun Hasan','Yavuz - Şah İsmail','Kanuni - Şarlken'],
-['tarih','Mısır Seferi ile halifeliği Osmanlı’ya getiren padişah kimdir?','Yavuz Sultan Selim','Kanuni Sultan Süleyman','Fatih Sultan Mehmet','II. Bayezid'],
-['tarih','Osmanlı tarihinde en uzun süre tahtta kalan padişah kimdir?','Kanuni Sultan Süleyman','II. Abdülhamid','IV. Mehmet','Orhan Gazi'],
-['tarih','Preveze Deniz Zaferi hangi Osmanlı kaptan-ı deryası komutasında kazanıldı?','Barbaros Hayrettin Paşa','Piri Reis','Turgut Reis','Kılıç Ali Paşa'],
-['tarih','Ünlü dünya haritasını çizen Osmanlı denizcisi kimdir?','Piri Reis','Seydi Ali Reis','Murat Reis','Uluç Ali Reis'],
-['tarih','TBMM hangi tarihte açılmıştır?','23 Nisan 1920','19 Mayıs 1919','29 Ekim 1923','10 Kasım 1938'],
-['tarih','Kurtuluş Savaşı’nın başkomutanı kimdir?','Mustafa Kemal Atatürk','İsmet İnönü','Fevzi Çakmak','Kazım Karabekir'],
-['tarih','Sakarya Meydan Muharebesi hangi yılda kazanılmıştır?','1921','1919','1920','1922'],
-['tarih','Lozan Barış Antlaşması hangi yılda imzalanmıştır?','1923','1920','1921','1924'],
-['tarih','İlk Türk kadın savaş pilotu kimdir?','Sabiha Gökçen','Halide Edip Adıvar','Nene Hatun','Şerife Bacı'],
-['tarih','Kavimler Göçü hangi yılda gerçekleşmiştir?','375','476','1071','1453'],
-['tarih','Matbaayı Avrupa’da modern anlamda geliştiren kişi kimdir?','Johannes Gutenberg','Galileo Galilei','Leonardo da Vinci','Isaac Newton'],
-['tarih','Fransız İhtilali hangi yılda gerçekleşmiştir?','1789','1776','1815','1914'],
-['tarih','I. Dünya Savaşı hangi yıllar arasında sürmüştür?','1914 - 1918','1939 - 1945','1911 - 1912','1919 - 1922'],
-['tarih','Çanakkale Deniz Zaferi hangi tarihte kazanılmıştır?','18 Mart 1915','25 Nisan 1915','30 Ağustos 1922','23 Nisan 1920'],
-['tarih','Tarihte bilinen ilk yazılı kanunları hazırlayan Babil kralı kimdir?','Hammurabi','Nabukadnezar','Sargon','Asurbanipal'],
-['tarih','Anadolu’da kurulan ilk medeniyetlerden olan Hititlerin başkenti neresidir?','Hattuşaş','Tuşpa','Sardes','Gordion'],
-['tarih','Urartuların başkenti olan Tuşpa günümüzde hangi ilimiz sınırlarındadır?','Van','Kars','Erzurum','Bitlis'],
-['tarih','Frigyalıların ünlü kralı Midas’ın başkenti neresidir?','Gordion','Efes','Bergama','Truva'],
-['tarih','Yerleşik hayata geçen ilk Türk devleti hangisidir?','Uygurlar','Göktürkler','Avarlar','Hazarlar'],
-['tarih','Dandanakan Savaşı ile kuruluşunu tamamlayan Türk devleti hangisidir?','Büyük Selçuklu Devleti','Anadolu Selçuklu','Osmanlı Devleti','Altın Orda'],
-['tarih','Osmanlı’da Lale Devri hangi antlaşma ile başlamıştır?','Pasarofça Antlaşması','Karlofça Antlaşması','Belgrad Antlaşması','Küçük Kaynarca'],
-['tarih','Tanzimat Fermanı hangi padişah döneminde ilan edilmiştir?','Abdülmecid','II. Mahmut','Abdülaziz','II. Abdülhamid'],
-['tarih','Osmanlı’da ilk anayasa olan Kanun-i Esasi hangi yılda ilan edildi?','1876','1839','1856','1908'],
-['tarih','Mimar Sinan’ın “ustalık eserim” dediği cami hangisidir?','Selimiye Camii','Süleymaniye Camii','Şehzade Camii','Mihrimah Sultan Camii'],
-['tarih','Mimar Sinan’ın “kalfalık eserim” dediği İstanbul’daki cami hangisidir?','Süleymaniye Camii','Selimiye Camii','Şehzade Camii','Sultanahmet Camii'],
-['tarih','Kurtuluş Savaşı’nda Doğu Cephesi komutanı kimdir?','Kazım Karabekir','İsmet İnönü','Refet Bele','Ali Fuat Cebesoy'],
-['tarih','Büyük Taarruz hangi tarihte başlamıştır?','26 Ağustos 1922','19 Mayıs 1919','23 Nisan 1920','29 Ekim 1923'],
-['tarih','Türkiye’de Harf İnkılabı hangi yılda yapılmıştır?','1928','1924','1926','1934'],
-['tarih','Türk kadınına milletvekili seçme ve seçilme hakkı hangi yılda verildi?','1934','1930','1926','1938'],
-['tarih','Tarihte “İpek Yolu” hangi kıtaları birbirine bağlayan ticaret yoludur?','Asya ve Avrupa','Afrika ve Avrupa','Amerika ve Asya','Avustralya ve Asya'],
-['cografya','Türkiye’nin yüzölçümü bakımından en büyük gölü hangisidir?','Van Gölü','Tuz Gölü','Beyşehir Gölü','Eğirdir Gölü'],
-['cografya','Dünyanın en uzun nehri olarak bilinen akarsu hangisidir?','Nil Nehri','Amazon Nehri','Fırat Nehri','Tuna Nehri'],
-['cografya','Türkiye’nin en yüksek dağı hangisidir?','Ağrı Dağı','Erciyes Dağı','Uludağ','Kaçkar Dağı'],
-['cografya','Dünyanın en yüksek dağı olan Everest hangi sıradağlardadır?','Himalayalar','Alpler','And Dağları','Kayalık Dağları'],
-['cografya','Türkiye’nin en uzun akarsuyu hangisidir?','Kızılırmak','Fırat','Sakarya','Yeşilırmak'],
-['cografya','Dünyanın yüzölçümü bakımından en büyük okyanusu hangisidir?','Büyük Okyanus (Pasifik)','Atlas Okyanusu','Hint Okyanusu','Arktik Okyanusu'],
-['cografya','Türkiye kaç coğrafi bölgeye ayrılmıştır?','7','6','8','5'],
-['cografya','Dünyanın en büyük çölü hangisidir?','Sahra Çölü','Gobi Çölü','Kalahari Çölü','Atacama Çölü'],
-['cografya','Yüzölçümü bakımından dünyanın en büyük ülkesi hangisidir?','Rusya','Kanada','Çin','ABD'],
-['cografya','Türkiye’nin yüzölçümü bakımından en büyük ili hangisidir?','Konya','Sivas','Ankara','Erzurum'],
-['cografya','Türkiye’nin yüzölçümü bakımından en küçük ili hangisidir?','Yalova','Bayburt','Kilis','Bartın'],
-['cografya','Ekvator ile kutupların tam ortasından geçen hayali çizgiye ne denir?','Ekvator','Başlangıç Meridyeni','Yengeç Dönencesi','Oğlak Dönencesi'],
-['cografya','Başlangıç meridyeni hangi şehirden geçer?','Londra (Greenwich)','Paris','İstanbul','New York'],
-['cografya','Türkiye hangi yarım kürede yer alır?','Kuzey Yarım Küre','Güney Yarım Küre','Batı Yarım Küre','Güneybatı'],
-['cografya','Dünyanın en derin noktası olan Mariana Çukuru hangi okyanustadır?','Büyük Okyanus','Atlas Okyanusu','Hint Okyanusu','Kuzey Buz Denizi'],
-['cografya','Pamukkale Travertenleri hangi ilimizdedir?','Denizli','Aydın','Muğla','Afyonkarahisar'],
-['cografya','Peri Bacaları ile ünlü Kapadokya bölgesi ağırlıklı olarak hangi ilimizdedir?','Nevşehir','Kayseri','Aksaray','Niğde'],
-['cografya','Türkiye’nin en kalabalık şehri hangisidir?','İstanbul','Ankara','İzmir','Bursa'],
-['cografya','Karadeniz’i Marmara Denizi’ne bağlayan boğaz hangisidir?','İstanbul Boğazı','Çanakkale Boğazı','Cebelitarık Boğazı','Hürmüz Boğazı'],
-['cografya','Akdeniz ile Atlas Okyanusu’nu birbirine bağlayan boğaz hangisidir?','Cebelitarık Boğazı','Bering Boğazı','Malakka Boğazı','Dover Boğazı'],
-['cografya','Asya ile Amerika kıtalarını birbirine en çok yaklaştıran boğaz hangisidir?','Bering Boğazı','Macellan Boğazı','Hürmüz Boğazı','Babülmendep'],
-['cografya','Dünyanın en büyük adası hangisidir?','Grönland','Madagaskar','Borneo','Yeni Gine'],
-['cografya','Türkiye’de çay tarımının en yoğun yapıldığı ilimiz hangisidir?','Rize','Trabzon','Artvin','Ordu'],
-['cografya','Türkiye’de fındık üretiminin en fazla yapıldığı bölge hangisidir?','Karadeniz Bölgesi','Marmara Bölgesi','Ege Bölgesi','İç Anadolu Bölgesi'],
-['cografya','İç Anadolu Bölgesi’nin en yüksek volkanik dağı hangisidir?','Erciyes Dağı','Hasan Dağı','Melendiz Dağı','Karadağ'],
-['cografya','Beyşehir Gölü hangi iki ilimizin sınırları içinde yer alır?','Konya - Isparta','Burdur - Antalya','Afyon - Eskişehir','Ankara - Aksaray'],
-['cografya','Türkiye’nin en güney ucu hangi ilimiz sınırlarındadır?','Hatay','Mersin','Antalya','Muğla'],
-['cografya','Türkiye’nin en kuzey ucu olan İnceburun hangi ilimizdedir?','Sinop','Samsun','Kastamonu','Bartın'],
-['cografya','Japonya’nın başkenti hangi şehirdir?','Tokyo','Osaka','Kyoto','Seul'],
-['cografya','Avustralya kıtasının başkenti neresidir?','Kanberra','Sidney','Melbourne','Perth'],
-['cografya','Brezilya’nın başkenti hangi şehirdir?','Brasilia','Rio de Janeiro','Sao Paulo','Buenos Aires'],
-['cografya','Kanada’nın başkenti neresidir?','Ottawa','Toronto','Vancouver','Montreal'],
-['cografya','İsviçre’nin resmi başkenti olarak kabul edilen şehir hangisidir?','Bern','Zürih','Cenevre','Basel'],
-['cografya','Nil Nehri hangi denize dökülür?','Akdeniz','Kızıldeniz','Atlas Okyanusu','Hint Okyanusu'],
-['cografya','Amazon Ormanları hangi kıtada yer alır?','Güney Amerika','Afrika','Asya','Kuzey Amerika'],
-['cografya','Dünyada en çok komşu ülkeye sahip olan devlet hangisidir?','Çin (ve Rusya)','Brezilya','Almanya','Türkiye'],
-['cografya','Türkiye’nin kara sınırı en uzun olduğu komşusu hangisidir?','Suriye','İran','Irak','Yunanistan'],
-['cografya','Türkiye’nin kara sınırı en kısa olduğu komşusu hangisidir?','Nahçıvan (Azerbaycan)','Gürcistan','Bulgaristan','Ermenistan'],
-['cografya','Fırat ve Dicle nehirleri birleştikten sonra hangi körfeze dökülür?','Basra Körfezi','İskenderun Körfezi','Kızıldeniz','Umman Denizi'],
-['cografya','Süveyş Kanalı hangi iki denizi birbirine bağlar?','Akdeniz ve Kızıldeniz','Karadeniz ve Ege','Atlas ve Büyük Okyanus','Kuzey Denizi ve Baltık'],
-['cografya','Panama Kanalı hangi iki okyanusu birbirine bağlar?','Atlas ve Büyük Okyanus','Hint ve Atlas Okyanusu','Büyük Okyanus ve Hint','Arktik ve Atlas'],
-['cografya','Türkiye’de en az yağış alan bölge hangisidir?','İç Anadolu Bölgesi','Güneydoğu Anadolu','Doğu Anadolu','Ege Bölgesi'],
-['cografya','Atmosferde en yüksek oranda bulunan gaz hangisidir?','Azot (%78)','Oksijen (%21)','Karbondioksit','Hidrojen'],
-['cografya','Depremin büyüklüğünü ölçmek için kullanılan ölçek hangisidir?','Richter Ölçeği','Beaufort Ölçeği','Celsius Ölçeği','Kelvin Ölçeği'],
-['bilim','Güneş sistemindeki en büyük gezegen hangisidir?','Jüpiter','Satürn','Uranüs','Neptün'],
-['bilim','Güneş’e en yakın gezegen hangisidir?','Merkür','Venüs','Mars','Dünya'],
-['bilim','Halkalarıyla ünlü gaz devi gezegen hangisidir?','Satürn','Mars','Merkür','Venüs'],
-['bilim','Kızıl Gezegen olarak bilinen gezegen hangisidir?','Mars','Jüpiter','Venüs','Neptün'],
-['bilim','Suyun deniz seviyesindeki kaynama sıcaklığı kaç santigrat derecedir?','100 °C','90 °C','80 °C','120 °C'],
-['bilim','Suyun kimyasal formülü nedir?','H2O','CO2','O2','NaCl'],
-['bilim','Işık hızı saniyede yaklaşık kaç bin kilometredir?','300 bin km','150 bin km','30 bin km','1 milyon km'],
-['bilim','İnsan vücudundaki en büyük organ hangisidir?','Deri','Karaciğer','Akciğer','Beyin'],
-['bilim','Yetişkin bir insanın vücudunda normalde kaç kemik bulunur?','206','180','250','300'],
-['bilim','Kanı vücuda pompalayan hayati organımız hangisidir?','Kalp','Akciğer','Böbrek','Mide'],
-['bilim','Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne denir?','Fotosentez','Solunum','Terleme','Buharlaşma'],
-['bilim','Yer çekimi kanununu sistemleştiren ünlü bilim insanı kimdir?','Isaac Newton','Albert Einstein','Nikola Tesla','Galileo Galilei'],
-['bilim','Görelilik (İzafiyet) teorisini geliştiren bilim insanı kimdir?','Albert Einstein','Stephen Hawking','Max Planck','Niels Bohr'],
-['bilim','Telefonun icadıyla tanınan mucit kimdir?','Alexander Graham Bell','Thomas Edison','Nikola Tesla','Guglielmo Marconi'],
-['bilim','Elektrik ampulünü ticari olarak yaygınlaştıran mucit kimdir?','Thomas Edison','Benjamin Franklin','Michael Faraday','James Watt'],
-['bilim','Radyum ve polonyum elementlerini keşfeden iki Nobel ödüllü bilim kadını kimdir?','Marie Curie','Rosalind Franklin','Ada Lovelace','Jane Goodall'],
-['bilim','Periyodik tabloda “O” sembolü hangi elementi gösterir?','Oksijen','Altın','Osmium','Gümüş'],
-['bilim','Periyodik tabloda “Au” sembolü hangi elementi gösterir?','Altın','Gümüş','Bakır','Alüminyum'],
-['bilim','Periyodik tabloda “Fe” sembolü hangi elementi gösterir?','Demir','Flor','Fosfor','Kurşun'],
-['bilim','Dünyanın uydusu olan Ay’a ilk ayak basan astronot kimdir?','Neil Armstrong','Buzz Aldrin','Yuri Gagarin','Alan Shepard'],
-['bilim','Uzaya çıkan ilk insan kimdir?','Yuri Gagarin','Neil Armstrong','John Glenn','Valentina Tereşkova'],
-['bilim','DNA’nın çift sarmal yapısını keşfeden bilim insanları kimlerdir?','Watson ve Crick','Curie ve Becquerel','Newton ve Leibniz','Tesla ve Edison'],
-['bilim','Ses dalgaları en hızlı hangi ortamda yayılır?','Katı','Sıvı','Gaz','Boşluk'],
-['bilim','Ses hangi ortamda kesinlikle yayılmaz?','Uzay boşluğu','Su','Demir','Hava'],
-['bilim','Elektrik akımının birimi nedir?','Amper','Volt','Watt','Ohm'],
-['bilim','Elektrik direncinin birimi nedir?','Ohm','Amper','Volt','Joule'],
-['bilim','Kuvvetin SI birim sistemindeki birimi nedir?','Newton','Watt','Pascal','Kelvin'],
-['bilim','İnsan kanına kırmızı rengini veren madde hangisidir?','Hemoglobin','Klorofil','Melanin','Keratin'],
-['bilim','Bitkilere yeşil rengini veren pigment hangisidir?','Klorofil','Hemoglobin','Karoten','Ksantofil'],
-['bilim','Güneş ışığından vücudumuzda sentezlenen vitamin hangisidir?','D Vitamini','C Vitamini','A Vitamini','B12 Vitamini'],
-['bilim','Penisilini keşfederek tıp tarihinde devrim yaratan bilim insanı kimdir?','Alexander Fleming','Louis Pasteur','Robert Koch','Edward Jenner'],
-['bilim','Kuduz aşısını geliştiren ünlü Fransız bilim insanı kimdir?','Louis Pasteur','Alexander Fleming','Gregor Mendel','Charles Darwin'],
-['bilim','Kalıtım biliminin (genetiğin) kurucusu sayılan bilim insanı kimdir?','Gregor Mendel','Louis Pasteur','Alfred Nobel','Carl Linnaeus'],
-['bilim','Bilgisayarların temel işlem birimi olan CPU’nun Türkçe karşılığı nedir?','Merkezi İşlem Birimi','Ana Bellek','Sabit Disk','Ekran Kartı'],
-['bilim','1 Kilobayt (KB) ikilik sistemde kaç Bayt’a eşittir?','1024 Bayt','1000 Bayt','512 Bayt','2048 Bayt'],
-['bilim','Dünya’nın kendi ekseni etrafında bir tam dönüşü ne kadar sürer?','24 saat','365 gün','30 gün','12 saat'],
-['bilim','Dünya’nın Güneş etrafında bir tam dolanımı ne kadar sürer?','365 gün 6 saat','24 saat','29.5 gün','180 gün'],
-['bilim','Ay’ın Dünya etrafındaki bir turu yaklaşık kaç gün sürer?','29.5 gün','365 gün','7 gün','14 gün'],
-['bilim','Termometre ile ne ölçülür?','Sıcaklık','Basınç','Nem','Rüzgar hızı'],
-['bilim','Barometre hangi fiziksel büyüklüğü ölçmek için kullanılır?','Açık hava basıncı','Sıcaklık','Elektrik akımı','Ses şiddeti'],
-['bilim','Elmas hangi elementin kristalize olmuş saf halidir?','Karbon','Silisyum','Kuvars','Titanyum'],
-['bilim','Oda sıcaklığında sıvı halde bulunan tek metal element hangisidir?','Cıva','Kurşun','Kalay','Çinko'],
-['bilim','Gökkuşağında kaç ana renk görülür?','7','5','6','8'],
-['bilim','Dünyanın ilk yapay uydusu olan Sputnik 1 hangi yıl uzaya fırlatıldı?','1957','1961','1969','1975'],
-['kultur','İstiklal Marşı’mızın şairi kimdir?','Mehmet Akif Ersoy','Ziya Gökalp','Namık Kemal','Yahya Kemal Beyatlı'],
-['kultur','İstiklal Marşı’mızın günümüzdeki bestecisi kimdir?','Osman Zeki Üngör','Ali Rıfat Çağatay','Cemal Reşit Rey','Adnan Saygun'],
-['kultur','Mona Lisa tablosu hangi ünlü İtalyan ressama aittir?','Leonardo da Vinci','Michelangelo','Raphael','Donatello'],
-['kultur','Bir satranç tahtasında toplam kaç kare bulunur?','64','32','48','81'],
-['kultur','Satranç oyununda “L” şeklinde hareket eden taş hangisidir?','At','Fil','Kale','Vezir'],
-['kultur','“Suç ve Ceza” romanının yazarı kimdir?','Fyodor Dostoyevski','Lev Tolstoy','Anton Çehov','Nikolay Gogol'],
-['kultur','“Savaş ve Barış” romanının yazarı kimdir?','Lev Tolstoy','Fyodor Dostoyevski','Maksim Gorki','İvan Turgenyev'],
-['kultur','“Sefiller” romanının ünlü Fransız yazarı kimdir?','Victor Hugo','Honore de Balzac','Alexandre Dumas','Emile Zola'],
-['kultur','“Küçük Prens” kitabının yazarı kimdir?','Antoine de Saint-Exupery','Jules Verne','Albert Camus','Jean-Paul Sartre'],
-['kultur','“Çalıkuşu” romanının yazarı olan Türk edebiyatçımız kimdir?','Reşat Nuri Güntekin','Halide Edip Adıvar','Yakup Kadri','Peyami Safa'],
-['kultur','“İnce Memed” romanının yazarı kimdir?','Yaşar Kemal','Orhan Kemal','Kemal Tahir','Sabahattin Ali'],
-['kultur','“Kürk Mantolu Madonna” romanının yazarı kimdir?','Sabahattin Ali','Oğuz Atay','Ahmet Hamdi Tanpınar','Sait Faik Abasıyanık'],
-['kultur','Türk lirasının alt birimi nedir?','Kuruş','Para','Akçe','Mangır'],
-['kultur','Bir yılda kaç hafta vardır?','52','48','50','54'],
-['kultur','Artık yıllarda Şubat ayı kaç gün çeker?','29','28','30','31'],
-['kultur','Romen rakamlarında “X” harfi hangi sayıyı ifade eder?','10','5','50','100'],
-['kultur','Romen rakamlarında “L” harfi hangi sayıyı ifade eder?','50','100','500','1000'],
-['kultur','Romen rakamlarında “C” harfi hangi sayıyı ifade eder?','100','50','500','1000'],
-['kultur','Mevlana Celaleddin-i Rumi’nin türbesi hangi ilimizdedir?','Konya','Karaman','Eskişehir','Bursa'],
-['kultur','Nasreddin Hoca’nın türbesi Konya’nın hangi ilçesindedir?','Akşehir','Beyşehir','Ereğli','Seydişehir'],
-['kultur','Hacı Bektaş-ı Veli’nin türbesi hangi ilimizdedir?','Nevşehir','Kırşehir','Amasya','Tokat'],
-['kultur','Geleneksel Türk gölge oyununun iki ana karakteri kimlerdir?','Karagöz ve Hacivat','Kavuklu ve Pişekar','İbiş ve Efendi','Keloğlan ve Cankız'],
-['kultur','Müzikte notaları yazmak için kullanılan 5 paralel çizgiye ne ad verilir?','Porte (Dizek)','Solfec','Akor','Oktav'],
-['kultur','Bir müzik oktavında kaç temel nota vardır?','7','5','8','12'],
-['kultur','Geleneksel Türk süsleme sanatında su üzerine yapılan resim sanatına ne denir?','Ebru','Hat','Tezhip','Minyatür'],
-['kultur','Güzel yazı yazma sanatına geleneksel kültürümüzde ne ad verilir?','Hat Sanatı','Tezhip','Çini','Kakmacılık'],
-['kultur','Kitap sayfalarını altın tozu ve boyalarla süsleme sanatına ne denir?','Tezhip','Ebru','Minyatür','Katı'],
-['kultur','Dünyanın yedi harikasından günümüze ayakta kalan tek eser hangisidir?','Keops Piramidi','Babil Asma Bahçeleri','Artemis Tapınağı','Rodos Heykeli'],
-['kultur','Anadolu’da yer alan Dünyanın Yedi Harikası’ndan iki eser hangileridir?','Artemis Tapınağı ve Halikarnas Mozolesi','Keops ve İskenderiye Feneri','Rodos Heykeli ve Zeus Heykeli','Babil Bahçeleri ve Artemis'],
-['kultur','Taç Mahal anıt mezarı hangi ülkededir?','Hindistan','Pakistan','İran','Özbekistan'],
-['kultur','Eyfel Kulesi hangi Avrupa şehrindedir?','Paris','Londra','Roma','Madrid'],
-['kultur','Kolezyum amfitiyatrosu hangi şehirdedir?','Roma','Atina','Venedik','Floransa'],
-['kultur','“Düşünen Adam” heykeli hangi ünlü heykeltıraşa aittir?','Auguste Rodin','Michelangelo','Donatello','Bernini'],
-['kultur','“Yıldızlı Gece” tablosu hangi ressama aittir?','Vincent van Gogh','Claude Monet','Salvador Dali','Pablo Picasso'],
-['kultur','“Guernica” tablosu hangi ünlü İspanyol ressama aittir?','Pablo Picasso','Salvador Dali','Francisco Goya','Joan Miro'],
-['kultur','Nobel Ödülleri hangi ülkede düzenlenen törenle verilir?','İsveç (ve Norveç)','İsviçre','Almanya','İngiltere'],
-['kultur','Sinema dünyasının en prestijli ödülü olan Oscar heykelciğinin resmi adı nedir?','Akademi Ödülü','Altın Palmiye','Altın Aslan','Altın Küre'],
-['kultur','Türk sinemasında “Hababam Sınıfı” eserinin yazarı kimdir?','Rıfat Ilgaz','Aziz Nesin','Muzaffer İzgü','Haldun Taner'],
-['kultur','“Vatan Yahut Silistre” tiyatro eserinin yazarı kimdir?','Namık Kemal','Şinasi','Ziya Paşa','Ahmet Vefik Paşa'],
-['kultur','Türk edebiyatında ilk yerli roman kabul edilen “Taaşşuk-ı Talat ve Fitnat” kime aittir?','Şemsettin Sami','Namık Kemal','Recaizade Mahmut Ekrem','Halit Ziya'],
-['kultur','Bir üçgenin iç açıları toplamı kaç derecedir?','180 derece','360 derece','90 derece','270 derece'],
-['kultur','Bir karenin iç açıları toplamı kaç derecedir?','360 derece','180 derece','270 derece','540 derece'],
-['kultur','Pi (π) sayısının ilk üç basamağı nedir?','3,14','3,16','3,12','3,41'],
-['kultur','Asal sayıların en küçüğü ve tek çift olanı hangisidir?','2','1','3','0'],
-['islam','Kur’an-ı Kerim’in ilk inen suresi hangisidir?','Alak Suresi','Fatiha Suresi','İhlas Suresi','Bakara Suresi'],
-['islam','Kur’an-ı Kerim’in kalbi olarak nitelendirilen sure hangisidir?','Yasin Suresi','Mülk Suresi','Rahman Suresi','Fetih Suresi'],
-['islam','Kur’an-ı Kerim’in en uzun suresi hangisidir?','Bakara Suresi','Al-i İmran Suresi','Nisa Suresi','Maide Suresi'],
-['islam','Kur’an-ı Kerim’in en kısa suresi hangisidir?','Kevser Suresi','İhlas Suresi','Asr Suresi','Nas Suresi'],
-['islam','Kur’an-ı Kerim toplam kaç cüzden oluşur?','30 cüz','20 cüz','40 cüz','114 cüz'],
-['islam','Kur’an-ı Kerim’de toplam kaç sure vardır?','114 sure','110 sure','120 sure','99 sure'],
-['islam','Kur’an-ı Kerim hangi gecede indirilmeye başlanmıştır?','Kadir Gecesi','Berat Gecesi','Miraç Gecesi','Regaip Gecesi'],
-['islam','Kabe hangi şehirde bulunmaktadır?','Mekke','Medine','Kudüs','Taif'],
-['islam','Peygamber Efendimiz Hz. Muhammed (s.a.v.) hangi yılda doğmuştur?','571','610','622','632'],
-['islam','Peygamber Efendimiz’e ilk vahiy hangi mağarada gelmiştir?','Hira Mağarası','Sevr Mağarası','Ashab-ı Kehf','Uhud Mağarası'],
-['islam','Hicret hangi yılda gerçekleşmiştir?','622','610','624','630'],
-['islam','Hicri takvimin ilk ayı hangisidir?','Muharrem','Ramazan','Recep','Şaban'],
-['islam','İslam’ın beş şartından biri olan oruç hangi ayda tutulur?','Ramazan','Muharrem','Şevval','Zilhicce'],
-['islam','Kurban Bayramı Hicri takvimin hangi ayında idrak edilir?','Zilhicce','Ramazan','Muharrem','Rebiülevvel'],
-['islam','İslam tarihindeki ilk büyük zafer olan Bedir Savaşı hangi yılda yapıldı?','624','625','627','630'],
-['islam','Hendek Savaşı’nda hendek kazma fikrini veren sahabi kimdir?','Selman-ı Farisi','Hz. Ali','Hz. Ömer','Bilal-i Habeşi'],
-['islam','İslam’da ilk ezanı okuyan sahabi kimdir?','Bilal-i Habeşi','Zeyd bin Harise','Musab bin Umeyr','Ebu Hureyre'],
-['islam','Dört Büyük Halife’nin ilki kimdir?','Hz. Ebubekir','Hz. Ömer','Hz. Osman','Hz. Ali'],
-['islam','Kur’an-ı Kerim’i kitap (Mushaf) haline getiren halife kimdir?','Hz. Ebubekir','Hz. Ömer','Hz. Osman','Hz. Ali'],
-['islam','Kur’an-ı Kerim’i çoğaltarak önemli İslam merkezlerine gönderen halife kimdir?','Hz. Osman','Hz. Ebubekir','Hz. Ömer','Hz. Ali'],
-['islam','Adaletiyle meşhur olan ve Hicri takvimi başlatan halife kimdir?','Hz. Ömer','Hz. Osman','Hz. Ebubekir','Hz. Ali'],
-['islam','“İlim şehrinin kapısı” olarak nitelendirilen dördüncü halife kimdir?','Hz. Ali','Hz. Osman','Hz. Ömer','Hz. Ebubekir'],
-['islam','Mescid-i Aksa hangi şehirde yer almaktadır?','Kudüs','Mekke','Medine','Şam'],
-['islam','Peygamber Efendimiz’in kabrinin (Ravza-i Mutahhara) bulunduğu mescit hangisidir?','Mescid-i Nebevi','Mescid-i Haram','Mescid-i Aksa','Kuba Mescidi'],
-['islam','İslam tarihinde inşa edilen ilk mescit hangisidir?','Kuba Mescidi','Mescid-i Nebevi','Mescid-i Kıbleteyn','Mescid-i Cuma'],
-['islam','Kıblenin Kudüs’ten Kabe’ye çevrildiği mescide ne ad verilir?','Mescid-i Kıbleteyn','Kuba Mescidi','Mescid-i Haram','Mescid-i Aksa'],
-['islam','Kabe’nin etrafında yedi kez dönmeye ne ad verilir?','Tavaf','Say','İhram','Vakfe'],
-['islam','Safa ile Merve tepeleri arasında yedi kez gidip gelmeye ne denir?','Say','Tavaf','Vakfe','Telbiye'],
-['islam','Hac ibadetinde Arafat’ta bulunma farzına ne ad verilir?','Vakfe','Tavaf','Say','İhram'],
-['islam','Zekat ibadeti yılda kaç kez ve hangi oranda (altın/para için) verilir?','40’ta 1 (%2,5)','10’da 1 (%10)','20’de 1 (%5)','5’te 1 (%20)'],
-['islam','Allah’ın 99 güzel ismine genel olarak ne ad verilir?','Esma-ül Hüsna','Sıfat-ı Zatiye','İsm-i Azam','Kelime-i Tevhid'],
-['islam','Dört büyük melekten vahiy getirmekle görevli olan melek hangisidir?','Cebrail (a.s.)','Mikail (a.s.)','İsrafil (a.s.)','Azrail (a.s.)'],
-['islam','Tabiat olaylarını ve rızıkları idare etmekle görevli büyük melek hangisidir?','Mikail (a.s.)','Cebrail (a.s.)','İsrafil (a.s.)','Azrail (a.s.)'],
-['islam','Sur’a üflemekle görevli olan büyük melek hangisidir?','İsrafil (a.s.)','Mikail (a.s.)','Cebrail (a.s.)','Azrail (a.s.)'],
-['islam','Kabirde insanlara soru sormakla görevli iki meleğin adı nedir?','Münker ve Nekir','Kiramen Katibin','Hamele-i Arş','Hafaza'],
-['islam','İnsanların sağında ve solunda bulunup iyilik ve kötülükleri yazan melekler kimlerdir?','Kiramen Katibin','Münker ve Nekir','Hafaza','Mukarrebun'],
-['islam','Hz. Musa’ya indirilen ilahi kitabın adı nedir?','Tevrat','Zebur','İncil','Kur’an-ı Kerim'],
-['islam','Hz. Davud’a indirilen ilahi kitabın adı nedir?','Zebur','Tevrat','İncil','Suhuf'],
-['islam','Hz. İsa’ya indirilen ilahi kitabın adı nedir?','İncil','Tevrat','Zebur','Kur’an-ı Kerim'],
-['islam','“Mesnevi” adlı ünlü eserin yazarı olan büyük mutasavvıf kimdir?','Mevlana Celaleddin-i Rumi','Yunus Emre','Hacı Bektaş-ı Veli','Ahmet Yesevi'],
-['islam','“Divan-ı Hikmet” adlı eserin sahibi olan Türkistan piri kimdir?','Hoca Ahmet Yesevi','Yunus Emre','Mevlana','Şems-i Tebrizi'],
-['islam','“İnsanı yaşat ki devlet yaşasın” sözüyle tanınan Osmanlı’nın manevi kurucusu kimdir?','Şeyh Edebali','Akşemseddin','Somuncu Baba','Aziz Mahmud Hüdayi'],
-['islam','Fatih Sultan Mehmet’in hocası olan büyük İslam alimi kimdir?','Akşemseddin','Molla Gürani','Şeyh Edebali','Ali Kuşçu'],
-['islam','Sabır timsali olarak bilinen ve hastalığına sabreden peygamber kimdir?','Hz. Eyüp (a.s.)','Hz. Yunus (a.s.)','Hz. Yusuf (a.s.)','Hz. İbrahim (a.s.)'],
-['spor','Modern olimpiyat oyunları kaç yılda bir düzenlenir?','4 yılda bir','2 yılda bir','3 yılda bir','5 yılda bir'],
-['spor','Bir futbol maçında her takım sahada kaleci dahil kaç oyuncuyla yer alır?','11','10','12','9'],
-['spor','Bir futbol maçının normal süresi uzatmalar hariç toplam kaç dakikadır?','90 dakika','80 dakika','60 dakika','100 dakika'],
-['spor','Futbolda penaltı noktası kale çizgisinden kaç metre uzaklıktadır?','11 metre','9 metre','16 metre','18 metre'],
-['spor','Basketbolda bir takım sahada kaç oyuncuyla mücadele eder?','5','6','7','11'],
-['spor','Basketbolda serbest atış çizgisinden yapılan başarılı atış kaç puandır?','1 puan','2 puan','3 puan','4 puan'],
-['spor','Basketbol potasının yerden yüksekliği kaç metredir?','3,05 metre','2,80 metre','3,20 metre','2,50 metre'],
-['spor','Voleybolda bir takım sahada kaç oyuncuyla oynar?','6','5','7','8'],
-['spor','Voleybolda normal bir set kaç puanda (en az 2 farkla) kazanılır?','25 puan','21 puan','15 puan','30 puan'],
-['spor','Voleybolda karar seti (5. set) kaç puanda biter?','15 puan','25 puan','21 puan','11 puan'],
-['spor','Tenis tarihinde en çok Grand Slam kazanan erkek tenisçilerden Novak Djokovic hangi ülkelidir?','Sırbistan','İspanya','İsviçre','Rusya'],
-['spor','“Toprak Kortun Kralı” lakabıyla bilinen ünlü İspanyol tenisçi kimdir?','Rafael Nadal','Roger Federer','Carlos Alcaraz','Andy Murray'],
-['spor','Wimbledon Tenis Turnuvası hangi zemin üzerinde oynanır?','Çim kort','Toprak kort','Sert kort','Halı saha'],
-['spor','Maraton koşusunun resmi mesafesi kaç kilometredir?','42,195 km','40 km','21,1 km','50 km'],
-['spor','100 metre dünya rekorunu (9.58 sn) elinde bulunduran efsane atlet kimdir?','Usain Bolt','Tyson Gay','Yohan Blake','Carl Lewis'],
-['spor','“Cep Herkülü” lakabıyla tanınan efsane milli haltercimiz kimdir?','Naim Süleymanoğlu','Halil Mutlu','Taner Sağır','Nurcan Taylan'],
-['spor','Olimpiyatlarda 3 kez altın madalya kazanan diğer efsane haltercimiz kimdir?','Halil Mutlu','Naim Süleymanoğlu','Hamza Yerlikaya','Rıza Kayaalp'],
-['spor','“Asrın Güreşçisi” unvanına sahip milli güreşçimiz kimdir?','Hamza Yerlikaya','Yaşar Doğu','Koca Yusuf','Taha Akgül'],
-['spor','Olimpiyat madalyalı milli okçumuz Mete Gazoz hangi branşta yarışmaktadır?','Okçuluk','Atıcılık','Eskrim','Cirit Atma'],
-['spor','A Milli Kadın Voleybol Takımımızın uluslararası alandaki lakabı nedir?','Filenin Sultanları','Potanın Perileri','Ay-Yıldızlı Kızlar','Kırmızı Melekler'],
-['spor','A Milli Kadın Basketbol Takımımızın lakabı nedir?','Potanın Perileri','12 Dev Adam','Filenin Sultanları','Bizim Çocuklar'],
-['spor','A Milli Erkek Basketbol Takımımızın lakabı nedir?','12 Dev Adam','Potanın Perileri','Filenin Efeleri','Ay-Yıldızlılar'],
-['spor','FIFA Dünya Kupası’nı tarihte en çok kazanan ülke hangisidir?','Brezilya (5 kez)','Almanya','İtalya','Arjantin'],
-['spor','2002 FIFA Dünya Kupası’nda Türkiye Milli Futbol Takımı kaçıncı olmuştur?','3. (Üçüncü)','2. (İkinci)','4. (Dördüncü)','Çeyrek Finalist'],
-['spor','UEFA Kupası ve UEFA Süper Kupa’yı 2000 yılında kazanan Türk futbol kulübü hangisidir?','Galatasaray','Fenerbahçe','Beşiktaş','Trabzonspor'],
-['spor','Şampiyonlar Ligi kupasını tarihte en çok kazanan kulüp hangisidir?','Real Madrid','Milan','Bayern Münih','Liverpool'],
-['spor','Formula 1 yarışlarında 7 kez dünya şampiyonu olan Alman pilot kimdir?','Michael Schumacher','Sebastian Vettel','Nico Rosberg','Mika Hakkinen'],
-['spor','Formula 1’de 7 kez dünya şampiyonluğuna ulaşan İngiliz pilot kimdir?','Lewis Hamilton','Max Verstappen','Jenson Button','Lando Norris'],
-['spor','Boks tarihinde “Kelebek gibi uçarım, arı gibi sokarım” sözüyle tanınan efsane kimdir?','Muhammed Ali','Mike Tyson','George Foreman','Joe Frazier'],
-['spor','Hentbol maçında her takım sahada kaleci dahil kaç oyuncuyla oynar?','7','6','8','11'],
-['spor','Sutopu (Water Polo) maçında her takım havuzda kaç oyuncuyla mücadele eder?','7','6','8','5'],
-['spor','Buz hokeyi maçında her takım buzda kaleci dahil kaç oyuncuyla oynar?','6','5','7','8'],
-['spor','Kırkpınar Yağlı Güreşleri geleneksel olarak hangi ilimizde düzenlenir?','Edirne','Bursa','Kırklareli','Balıkesir'],
-['spor','Kırkpınar Yağlı Güreşleri’nde şampiyon olan güreşçiye hangi unvan verilir?','Başpehlivan','Cihan Pehlivanı','Ağa','Kıspetçi'],
-['spor','Okçulukta hedefin tam merkezindeki sarı bölgeye ne ad verilir?','10 Puan (Tam İsabet)','12 Puan','9 Puan','5 Puan'],
-['spor','Yüzme yarışlarında dört stilin (kelebek, sırtüstü, kurbağalama, serbest) birlikte yüzüldüğü yarışa ne denir?','Karışık Yüzme','Bayrak Yarışı','Maraton Yüzme','Serbest Stil'],
-['spor','Bisiklet sporunun en prestijli yarışı olan “Tour de France” hangi ülkede düzenlenir?','Fransa','İtalya','İspanya','Belçika'],
-['spor','Judo, Karate ve Taekwondo gibi uzak doğu sporlarında en üst kemer rengi nedir?','Siyah Kemer','Kahverengi Kemer','Kırmızı Kemer','Mavi Kemer'],
-['spor','Bowling oyununda tek atışta 10 lobutun tamamını devirmeye ne ad verilir?','Strike','Spare','Split','Frame'],
-['spor','Bilardo oyununda toplara vurmak için kullanılan uzun sopaya ne ad verilir?','İsteka','Tebeşir','Üçgen','Bant'],
-['spor','Golf oyununda topun deliğe en az vuruşla sokulması hedeflenir; peki standart bir golf sahası kaç deliklidir?','18 delik','9 delik','12 delik','24 delik'],
-['spor','Satrançta rakip şahın tehdit altında olması ve kaçacak yerinin kalmaması durumuna ne denir?','Şah Mat','Pat','Rok','Terfi'],
-['spor','Satrançta sırası gelen oyuncunun şahı tehdit altında değilken yapabileceği hiçbir yasal hamle kalmaması durumuna ne denir?','Pat (Beraberlik)','Şah Mat','Rok','Geçerken Alma'],
-['spor','Olimpiyat meşalesi geleneksel olarak hangi ülkede yakılarak yolculuğuna başlar?','Yunanistan (Olimpia)','İtalya','Fransa','İsviçre']
-];
-
-const CARDS = [
-{c:'TARİH & MİMARİ',t:'Selçuklu Sekiz Köşeli Yıldızı',b:'Selçuklu mimarisinde sekiz köşeli yıldız; merhamet, şefkat, sabır, doğruluk, sır tutmak, sadakat, cömertlik ve şükretmek ilkelerini simgeler.'},
-{c:'BİLİM & UZAY',t:'Güneş Işığının Yolculuğu',b:'Güneş’ten çıkan bir ışık fotonunun Dünya’ya ulaşması ortalama 8 dakika 20 saniye sürer.'},
-{c:'COĞRAFYA',t:'Kıtaları Birleştiren Şehir',b:'İstanbul, hem Asya hem de Avrupa kıtaları üzerinde toprağı bulunan dünyadaki tek metropoldür.'},
-{c:'İSLAM KÜLTÜRÜ',t:'İlk Rasathane ve Astronomi',b:'İslam medeniyetinde astronomi çalışmalarına büyük önem verilmiş, Semerkant ve İstanbul’da dev rasathaneler kurulmuştur.'},
-{c:'GENEL KÜLTÜR',t:'Bal Arılarının Emeği',b:'Bir kavanoz bal üretebilmek için arılar yaklaşık 2 milyon çiçeği ziyaret eder ve binlerce kilometre kanat çırpar.'},
-{c:'SPOR TARİHİ',t:'Olimpiyat Halkaları',b:'Olimpiyat bayrağındaki iç içe geçmiş 5 halka, dünyanın 5 yerleşik kıtasının birlikteliğini temsil eder.'},
-{c:'TARİH',t:'Piri Reis’in Dünya Haritası',b:'1513 yılında ceylan derisi üzerine çizilen Piri Reis haritası, o dönemki Amerika kıyılarını şaşırtıcı bir doğrulukla göstermiştir.'},
-{c:'BİLİM',t:'İnsan Beyninin Enerjisi',b:'İnsan beyni vücut ağırlığının yalnızca %2’sini oluşturmasına rağmen vücudun toplam enerjisinin yaklaşık %20’sini tüketir.'},
-{c:'COĞRAFYA',t:'Van Gölü’nün Sodalı Suyu',b:'Dünyanın en büyük sodalı gölü olan Van Gölü, yüksek tuzluluk ve soda oranı nedeniyle kışın en sert soğuklarda bile donmaz.'},
-{c:'GENEL KÜLTÜR',t:'Mevlana ve Şeb-i Arus',b:'Hz. Mevlana ölüm gününü Rabbine kavuşma gecesi olarak gördüğü için bu geceye “Düğün Gecesi” anlamına gelen Şeb-i Arus demiştir.'},
-{c:'BİLİM & DOĞA',t:'Ağaçların İletişim Ağı',b:'Ormanlardaki ağaçlar köklerindeki mantar ağları (mikoriza) sayesinde birbirlerine su, besin ve tehlike sinyalleri gönderebilir.'},
-{c:'SPOR',t:'Naim Süleymanoğlu Mucizesi',b:'1988 Seul Olimpiyatları’nda kendi vücut ağırlığının 3 katından fazlasını (190 kg) kaldırarak dünya spor tarihine adını altın harflerle yazdırmıştır.'},
-{c:'TARİH',t:'Göbeklitepe’nin Sırrı',b:'Şanlıurfa’daki Göbeklitepe, günümüzden yaklaşık 12.000 yıl önce inşa edilmiş olup bilinen en eski anıtsal tapınak merkezidir.'},
-{c:'BİLİM',t:'Işık Yılı Nedir?',b:'Işık yılı bir zaman birimi değil, ışığın boşlukta bir yılda katettiği yaklaşık 9,46 trilyon kilometrelik mesafe birimidir.'},
-{c:'COĞRAFYA',t:'Mariana Çukuru',b:'Büyük Okyanus’taki Mariana Çukuru yaklaşık 11.000 metre derinliğiyle okyanus tabanının bilinen en derin noktasıdır.'},
-{c:'İSLAM KÜLTÜRÜ',t:'El-Cezeri ve Sibernetik',b:'12. yüzyılda Artuklu sarayında yaşayan El-Cezeri, su saatleri ve otomatik makineler tasarlayarak sibernetiğin öncüsü olmuştur.'},
-{c:'GENEL KÜLTÜR',t:'Parmak İzinin Eşsizliği',b:'Dünyadaki her insanın, hatta tek yumurta ikizlerinin bile parmak izi desenleri birbirinden tamamen farklıdır.'},
-{c:'BİLİM',t:'Su ve Buzun Yoğunluğu',b:'Suyun katı hali olan buz, sıvı halinden daha az yoğun olduğu için suyun üzerinde yüzer ve deniz canlılarının donmasını önler.'},
-{c:'TARİH',t:'İlk Yazılı Antlaşma: Kadeş',b:'MÖ 1259 yılında Hititler ile Mısırlılar arasında imzalanan Kadeş Antlaşması, tarihin bilinen ilk yazılı barış antlaşmasıdır.'},
-{c:'COĞRAFYA',t:'Dünyanın En Tuzlu Denizi',b:'Ürdün ve Filistin arasındaki Lut Gölü (Ölü Deniz), yüksek tuz oranı sayesinde insanların hiç yüzme bilmeden su yüzeyinde kalmasını sağlar.'},
-{c:'BİLİM',t:'Venüs’ün Ters Dönüşü',b:'Güneş sistemindeki gezegenlerin aksine Venüs kendi ekseni etrafında doğudan batıya doğru döner; bu yüzden Güneş batıdan doğar.'},
-{c:'İSLAM KÜLTÜRÜ',t:'İbn-i Sina ve Tıp Kanunu',b:'İbn-i Sina’nın yazdığı “El-Kanun fi’t-Tıb” eseri Avrupa üniversitelerinde 600 yıl boyunca temel tıp ders kitabı olarak okutulmuştur.'},
-{c:'GENEL KÜLTÜR',t:'Satrançtaki Hamle İhtimali',b:'Bir satranç oyunundaki olası farklı hamle dizilimlerinin sayısı, gözlemlenebilir evrendeki atom sayısından bile fazladır.'},
-{c:'SPOR',t:'İlk Modern Olimpiyatlar',b:'Modern Olimpiyat Oyunları ilk kez 1896 yılında Yunanistan’ın başkenti Atina’da 14 ülkenin katılımıyla düzenlenmiştir.'},
-{c:'BİLİM & DOĞA',t:'Mavi Balinaların Kalbi',b:'Dünyanın en büyük canlısı olan mavi balinaların kalbi küçük bir otomobil büyüklüğündedir ve atışları kilometrelerce öteden duyulabilir.'},
-{c:'TARİH',t:'Hattuşaş Aslanlı Kapı',b:'Çorum Boğazkale’de bulunan Hitit başkenti Hattuşaş, devasa surları ve taş işçiliğiyle UNESCO Dünya Mirası Listesi’ndedir.'},
-{c:'COĞRAFYA',t:'Ekvator’un Uzunluğu',b:'Dünya’yı tam ortadan ikiye bölen Ekvator çizgisinin toplam uzunluğu yaklaşık 40.075 kilometredir.'},
-{c:'BİLİM',t:'Altının Paslanmaz Yapısı',b:'Saf altın hava ve suyla tepkimeye girmediği için binlerce yıl toprak veya deniz altında kalsa bile asla paslanmaz ve kararmaz.'},
-{c:'GENEL KÜLTÜR',t:'Türk Kahvesinin Telvesi',b:'Türk kahvesi, telvesiyle birlikte ikram edilen ve pişirme yöntemiyle UNESCO Somut Olmayan Kültürel Miras listesine giren tek kahve türüdür.'},
-{c:'İSLAM KÜLTÜRÜ',t:'Ali Kuşçu ve Semerkant',b:'Ünlü astronom ve matematikçi Ali Kuşçu, Ay’ın ilk haritalarından birini çıkarmış ve Fatih Sultan Mehmet’in davetiyle İstanbul’da dersler vermiştir.'}
-];
-
-const PZ_ARTS={
-tarih:{name:'Kapadokya & Tarihi Vadiler',bg:'linear-gradient(180deg,#f59e0b 0%,#b45309 55%,#451a03 100%)',ico:'🏛️🌄'},
-cografya:{name:'Pamukkale Travertenleri',bg:'linear-gradient(180deg,#38bdf8 0%,#e0f2fe 65%,#0284c7 100%)',ico:'🏔️💧'},
-bilim:{name:'Kuzey Işıkları & Gökyüzü',bg:'linear-gradient(180deg,#064e3b 0%,#10b981 50%,#090d16 100%)',ico:'🌌✨'},
-kultur:{name:'Anadolu Lale Bahçeleri',bg:'linear-gradient(180deg,#be123c 0%,#fb7185 55%,#14532d 100%)',ico:'🌷🌿'},
-islam:{name:'Kudüs & Kubbet-üs Sahra',bg:'linear-gradient(180deg,#0284c7 0%,#facc15 60%,#1e293b 100%)',ico:'🕌🌙'},
-spor:{name:'Olimpos Dağı Zirvesi',bg:'linear-gradient(180deg,#1d4ed8 0%,#60a5fa 60%,#0f172a 100%)',ico:'⛰️🏅'}
+const I18N = {
+  en: {
+    spSub: "World Trivia & Mystery Vaults",
+    hmTitle: "RELIC QUEST",
+    hmSub: "Answer 3 tough questions to unlock Mystery Vaults!",
+    lblRelics: "RELICS", lblSolved: "SOLVED", lblRank: "WORLD RANK",
+    btnStart: "▶ PLAY & WIN CHESTS",
+    mnMap: "Secret Vaults", mnMapD: "Break wax seals & claim relics",
+    mnWheel: "Fortune Wheel", mnWheelD: "Watch video & win big prizes",
+    mnPuz: "Wonder Puzzle", mnPuzD: "Solve 3x3 landmark grid",
+    mnShop: "Daily Gift Box", mnShopD: "Watch video for 2X Coins & Jokers",
+    gmBack: "Menu", gChestLbl: "🧰 Mystery Chest Progress", jkSkipLbl: "Skip", btnHint: "💡 Hint (Ad)",
+    mpBack: "Back", mpTitle: "SECRET RELIC VAULTS",
+    whBack: "Back", whTitle: "FORTUNE WHEEL", whDesc: "Watch a short video to spin the royal wheel and win up to 250 Coins or Jokers!", whSpinBtn: "🎬 WATCH VIDEO & SPIN",
+    pzBack: "Back", pzTitle: "WONDER PUZZLE", pzDesc: "Arrange tiles 1 to 8 in order to earn +150 Coins!", pzAdBtn: "🎬 WATCH VIDEO TO AUTO-SOLVE (+150 🪙)", pzShufBtn: "Shuffle Tiles",
+    chSub: "3 STREAK BONUS!", chTitle: "MYSTERY CHEST", chWait: "Breaking ancient lock...",
+    chFound: "📜 Wax-Sealed Scroll Found!", chFoundDesc: "+50 Coins & an encrypted Relic Scroll!",
+    chBreak: "🎬 WATCH VIDEO TO BREAK SEAL (+100 🪙)", chLater: "Keep in Vault & Continue",
+    sealedBadge: "SEALED", lockedHint: "Open Mystery Chests in trivia to discover this relic.",
+    flTitle: "DON'T GIVE UP!", flDesc: "Keep your chest streak alive! Watch a short video for a second chance.",
+    flRevive: "🎬 WATCH VIDEO & CONTINUE", flEnd: "End Run",
+    leagues: ["🥉 BRONZE LEAGUE", "🥈 SILVER LEAGUE", "🥇 GOLD LEAGUE", "💎 DIAMOND LEAGUE", "👑 WORLD LEGEND"],
+    cats: { all: "🌍 All World", history: "🏛️ History", geo: "🗽 USA & Europe", science: "🔬 Science", culture: "🎭 Culture", sports: "🏆 Sports" }
+  },
+  tr: {
+    spSub: "Dünya Bilgi Yarışması & Gizemli Kasalar",
+    hmTitle: "RELIC QUEST",
+    hmSub: "Her 3 doğru cevapta Gizemli Sandık kazan!",
+    lblRelics: "ESERLER", lblSolved: "ÇÖZÜLEN", lblRank: "DÜNYA SIRASI",
+    btnStart: "▶ OYNA VE SANDIK KAZAN",
+    mnMap: "Gizli Kasalar", mnMapD: "Mühürleri kır, eserleri aç",
+    mnWheel: "Şans Çarkı", mnWheelD: "Video izle, büyük ödül kap",
+    mnPuz: "3x3 Anıt Yapboz", mnPuzD: "Bulmacayı tamamla, altın kap",
+    mnShop: "Günlük Hediye Kutusu", mnShopD: "Video izle 2X Altın & Joker al",
+    gmBack: "Menü", gChestLbl: "🧰 Gizemli Sandık İlerlemesi", jkSkipLbl: "Pas Geç", btnHint: "💡 İpucu (Video)",
+    mpBack: "Geri", mpTitle: "GİZLİ ESER KASALARI",
+    whBack: "Geri", whTitle: "ŞANS ÇARKI", whDesc: "Kısa bir video izleyerek çarkı çevir, 250 Altın veya Joker kazan!", whSpinBtn: "🎬 VİDEO İZLE VE ÇEVİR",
+    pzBack: "Geri", pzTitle: "3x3 ANIT BULMACA", pzDesc: "1'den 8'e kadar sırala, +150 Altın kazan!", pzAdBtn: "🎬 VİDEO İZLE VE OTOMATİK ÇÖZ (+150 🪙)", pzShufBtn: "Karıştır",
+    chSub: "3 SERİ BONUSU!", chTitle: "GİZEMLİ SANDIK", chWait: "Antik kilit açılıyor...",
+    chFound: "📜 Balmumu Mühürlü Parşömen!", chFoundDesc: "+50 Altın ve nadir bir Avrupa/ABD Eser Parşömeni çıktı!",
+    chBreak: "🎬 VİDEO İZLE VE MÜHRÜ KIR (+100 🪙)", chLater: "Kasaya Koy ve Devam Et",
+    sealedBadge: "MÜHÜRLÜ", lockedHint: "Bu eseri bulmak için yarışmada Gizemli Sandık aç.",
+    flTitle: "TAM YAKLAŞMIŞTIN!", flDesc: "Sandık serini kaybetme! Kısa bir video izleyerek kaldığın yerden devam et.",
+    flRevive: "🎬 VİDEO İZLE VE DEVAM ET", flEnd: "Ana Menüye Dön",
+    leagues: ["🥉 BRONZ LİG", "🥈 GÜMÜŞ LİG", "🥇 ALTIN LİG", "💎 ELMAS LİG", "👑 DÜNYA EFSANESİ"],
+    cats: { all: "🌍 Tüm Dünya", history: "🏛️ Tarih", geo: "🗽 ABD & Avrupa", science: "🔬 Bilim", culture: "🎭 Kültür", sports: "🏆 Spor" }
+  }
 };
 
-let curCard=0,qList=[],qIdx=0,qTm=null,tmLeft=20,isSurp=false,locked=false,whlDeg=0;
+const RELICS_DATA = [
+  { en: { title: "Statue of Liberty Torch", loc: "New York, USA", desc: "Gifted by France in 1886, its copper skin is only 2.4mm thick—about the thickness of two pennies." }, tr: { title: "Özgürlük Heykeli Meşalesi", loc: "New York, ABD", desc: "1886'da Fransa tarafından hediye edilen heykelin bakır kaplaması yalnızca 2.4 mm kalınlığındadır." } },
+  { en: { title: "Colosseum Gladiator Key", loc: "Rome, Italy", desc: "Built in 80 AD, it held up to 80,000 spectators and featured retractable sun awnings." }, tr: { title: "Kolezyum Gladyatör Anahtarı", loc: "Roma, İtalya", desc: "MS 80 yılında tamamlanan yapı 80.000 seyirci alıyordu ve açılır kapanır güneş tentelerine sahipti." } },
+  { en: { title: "Stonehenge Solstice Stone", loc: "Wiltshire, England", desc: "Some bluestones were transported over 150 miles from Wales around 2500 BC without wheels." }, tr: { title: "Stonehenge Gündönümü Taşı", loc: "Wiltshire, İngiltere", desc: "MÖ 2500 civarında dikilen bu dev taşların bazıları 240 km uzaklıktaki Galler'den taşındı." } },
+  { en: { title: "Eiffel Tower Iron Rivet", loc: "Paris, France", desc: "Composed of 18,038 iron parts held together by 2.5 million rivets; it grows 15 cm taller in summer." }, tr: { title: "Eyfel Kulesi Demir Perçini", loc: "Paris, Fransa", desc: "2.5 milyon perçinle birleştirilen kule, yaz sıcaklarında genleşme nedeniyle 15 cm uzar." } },
+  { en: { title: "Grand Canyon Compass", loc: "Arizona, USA", desc: "Carved by the Colorado River over 6 million years, exposing rocks nearly 2 billion years old." }, tr: { title: "Büyük Kanyon Pusulası", loc: "Arizona, ABD", desc: "Colorado Nehri tarafından 6 milyon yılda oyulan kanyonda 2 milyar yıllık kaya katmanları görülür." } },
+  { en: { title: "Acropolis Athena Owl Coin", loc: "Athens, Greece", desc: "Ancient Athenian silver tetradrachms served as the universal currency of the Mediterranean." }, tr: { title: "Akropolis Athena Baykuş Sikkesi", loc: "Atina, Yunanistan", desc: "Atina'nın gümüş baykuş sikkeleri Antik Akdeniz dünyasının en güvenilir ortak para birimiydi." } },
+  { en: { title: "Alhambra Geometric Tile", loc: "Granada, Spain", desc: "Its mathematical tessellations inspired Dutch artist M.C. Escher's impossible geometry." }, tr: { title: "Elhamra Geometrik Çinisi", loc: "Granada, İspanya", desc: "Kusursuz matematiksel desenleri ünlü ressam M.C. Escher'in eserlerine ilham kaynağı olmuştur." } },
+  { en: { title: "Mount Rushmore Chisel", loc: "South Dakota, USA", desc: "Over 90% of the 60-foot granite presidential faces were carved using controlled dynamite blasts." }, tr: { title: "Rushmore Dağı Keskisi", loc: "Güney Dakota, ABD", desc: "18 metrelik başkan yüzlerinin %90'ından fazlası kontrollü dinamit patlatmalarıyla şekillendirildi." } },
+  { en: { title: "Rosetta Decree Fragment", loc: "British Museum, London", desc: "Written in three scripts, it allowed scholars to crack Egyptian hieroglyphs in 1822." }, tr: { title: "Rosetta Taşı Yazıtı", loc: "Londra, İngiltere", desc: "Üç farklı yazıyla yazılan bu taş, 1822'de Mısır hiyerogliflerinin çözülmesini sağladı." } },
+  { en: { title: "Apollo 11 Lunar Plaque", loc: "Sea of Tranquility", desc: "Left on the Moon in July 1969, bearing the message: 'We came in peace for all mankind.'" }, tr: { title: "Apollo 11 Ay Plaketi", loc: "Sükunet Denizi, Ay", desc: "Temmuz 1969'da Ay'a bırakılan plakette 'Tüm insanlık için barış içinde geldik' yazar." } },
+  { en: { title: "Neuschwanstein Swan Crest", loc: "Bavaria, Germany", desc: "King Ludwig II's fairy-tale castle directly inspired Disney's Sleeping Beauty Castle." }, tr: { title: "Neuschwanstein Kuğu Arması", loc: "Bavyera, Almanya", desc: "Kral II. Ludwig'in masalsı şatosu, Disney'in Uyuyan Güzel şatosuna ilham vermiştir." } },
+  { en: { title: "Golden Gate Steel Cable", loc: "San Francisco, USA", desc: "Its two main cables contain 80,000 miles of steel wire—enough to wrap around Earth three times." }, tr: { title: "Golden Gate Asma Kablosu", loc: "San Francisco, ABD", desc: "İki ana kablosunda Dünya'nın çevresini üç kez dolaşacak kadar, 128.000 km çelik tel bulunur." } }
+];
+const QUESTIONS = [
+  /* GEOGRAPHY (USA & EUROPE) */
+  { cat: "geo", en: "Which US state has the longest coastline?", tr: "ABD'de en uzun kıyı şeridine sahip eyalet hangisidir?", optsEn: ["Florida", "California", "Alaska", "Hawaii"], optsTr: ["Florida", "Kaliforniya", "Alaska", "Hawaii"], ans: 2, note: { en: "Alaska has over 6,600 miles of coastline—more than all other US states combined.", tr: "Alaska'nın kıyı şeridi 10.600 km'yi aşar; diğer tüm ABD eyaletlerinin toplamından uzundur." } },
+  { cat: "geo", en: "Which European capital is built across 14 islands connected by 57 bridges?", tr: "57 köprüyle birbirine bağlanan 14 ada üzerine kurulu Avrupa başkenti hangisidir?", optsEn: ["Amsterdam", "Stockholm", "Venice", "Copenhagen"], optsTr: ["Amsterdam", "Stockholm", "Venedik", "Kopenhag"], ans: 1, note: { en: "Stockholm is known as the 'Venice of the North' due to its archipelago geography.", tr: "Stockholm, takımada yapısı nedeniyle 'Kuzeyin Venedik'i' olarak anılır." } },
+  { cat: "geo", en: "Which river flows through Vienna, Budapest, and Belgrade?", tr: "Viyana, Budapeşte ve Belgrad şehirlerinden geçen nehir hangisidir?", optsEn: ["Rhine", "Danube", "Elbe", "Seine"], optsTr: ["Ren", "Tuna", "Elbe", "Sen"], ans: 1, note: { en: "The Danube passes through 10 European countries—more than any other river.", tr: "Tuna Nehri 10 Avrupa ülkesinden geçerek dünyada en fazla ülkeden geçen nehir unvanını taşır." } },
+  { cat: "geo", en: "What is the smallest independent state in the world by area?", tr: "Yüzölçümü bakımından dünyanın en küçük bağımsız devleti hangisidir?", optsEn: ["Monaco", "San Marino", "Vatican City", "Liechtenstein"], optsTr: ["Monako", "San Marino", "Vatikan", "Lihtenştayn"], ans: 2, note: { en: "Covering just 0.49 square kilometers inside Rome, Vatican City has its own post office.", tr: "Roma içinde yalnızca 0.49 km² alan kaplayan Vatikan'ın kendi posta teşkilatı vardır." } },
+  { cat: "geo", en: "Which strait separates Europe from Africa at their closest point?", tr: "Avrupa ile Afrika kıtalarını en yakın noktada birbirinden ayıran boğaz hangisidir?", optsEn: ["Bosphorus", "Strait of Gibraltar", "Strait of Dover", "Strait of Messina"], optsTr: ["İstanbul Boğazı", "Cebelitarık Boğazı", "Dover Boğazı", "Messina Boğazı"], ans: 1, note: { en: "At its narrowest point, Spain and Morocco are separated by just 14.3 kilometers.", tr: "En dar noktasında İspanya ile Fas arasında yalnızca 14.3 kilometrelik mesafe vardır." } },
+  { cat: "geo", en: "Which US state borders only one other US state?", tr: "ABD'de yalnızca tek bir komşu eyaletle sınırı bulunan eyalet hangisidir?", optsEn: ["Florida", "Maine", "Washington", "Rhode Island"], optsTr: ["Florida", "Maine", "Washington", "Rhode Island"], ans: 1, note: { en: "Maine shares its sole US land border with New Hampshire; the rest borders Canada and the Atlantic.", tr: "Maine yalnızca New Hampshire ile komşudur; diğer sınırları Kanada ve Atlas Okyanusu'dur." } },
+  { cat: "geo", en: "Which European country has around 188,000 lakes within its borders?", tr: "Sınırları içinde yaklaşık 188.000 göl barındıran Avrupa ülkesi hangisidir?", optsEn: ["Norway", "Sweden", "Finland", "Switzerland"], optsTr: ["Norveç", "İsveç", "Finlandiya", "İsviçre"], ans: 2, note: { en: "Finland is famous worldwide as the 'Land of a Thousand Lakes'.", tr: "Finlandiya tüm dünyada 'Bin Göller Ülkesi' olarak tanınır." } },
+  { cat: "geo", en: "In which US state is Yellowstone National Park primarily located?", tr: "Yellowstone Ulusal Parkı'nın büyük bölümü hangi ABD eyaletinde yer alır?", optsEn: ["Colorado", "Wyoming", "Utah", "Oregon"], optsTr: ["Colorado", "Wyoming", "Utah", "Oregon"], ans: 1, note: { en: "Established in 1872, Yellowstone was the very first national park in the world.", tr: "1872 yılında kurulan Yellowstone, dünyanın ilk ulusal parkıdır." } },
+  { cat: "geo", en: "Which mountain range forms a natural border between France and Spain?", tr: "Fransa ile İspanya arasında doğal sınır oluşturan sıradağlar hangisidir?", optsEn: ["The Alps", "The Pyrenees", "The Apennines", "The Carpathians"], optsTr: ["Alpler", "Pireneler", "Apeninler", "Karpatlar"], ans: 1, note: { en: "The tiny principality of Andorra is tucked high inside the eastern Pyrenees.", tr: "Küçük Andorra prensliği doğu Pireneler'in yüksek vadileri arasında yer alır." } },
+  { cat: "geo", en: "Which Great Lake is located entirely within the United States?", tr: "Beş Büyük Göl arasında tamamı ABD sınırları içinde yer alan tek göl hangisidir?", optsEn: ["Lake Superior", "Lake Huron", "Lake Michigan", "Lake Erie"], optsTr: ["Superior Gölü", "Huron Gölü", "Michigan Gölü", "Erie Gölü"], ans: 2, note: { en: "The other four Great Lakes all share a border between the United States and Canada.", tr: "Diğer dört büyük gölün tamamı ABD ile Kanada arasında sınır oluşturur." } },
+  { cat: "geo", en: "Which European river passes directly through London?", tr: "Londra şehrinin tam ortasından geçen ünlü nehir hangisidir?", optsEn: ["River Severn", "River Thames", "River Mersey", "River Clyde"], optsTr: ["Severn Nehri", "Thames Nehri", "Mersey Nehri", "Clyde Nehri"], ans: 1, note: { en: "Over 200 bridges and tunnels cross the River Thames along its 346 km course.", tr: "346 km uzunluğundaki Thames Nehri üzerinde 200'den fazla köprü ve tünel bulunur." } },
+  { cat: "geo", en: "Which US city is famously nicknamed 'The Windy City'?", tr: "ABD'de 'Rüzgarlı Şehir' (The Windy City) lakabıyla bilinen şehir hangisidir?", optsEn: ["Boston", "Seattle", "Chicago", "Denver"], optsTr: ["Boston", "Seattle", "Chicago", "Denver"], ans: 2, note: { en: "Located on the shores of Lake Michigan, Chicago is the third-largest city in the US.", tr: "Michigan Gölü kıyısında yer alan Chicago, ABD'nin üçüncü büyük şehridir." } },
 
-function beep(f,d){if(!DB.snd)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.stop(c.currentTime+d);}catch(e){}}
-function go(id){clearInterval(qTm);document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));const el=document.getElementById(id);if(el)el.classList.add('act');if(id==='s-lead')renderLead();updUI();}
+  /* HISTORY */
+  { cat: "history", en: "Which country gifted the Statue of Liberty to the United States in 1886?", tr: "Özgürlük Heykeli'ni 1886'da ABD'ye hangi ülke hediye etmiştir?", optsEn: ["United Kingdom", "France", "Spain", "Italy"], optsTr: ["Birleşik Krallık", "Fransa", "İspanya", "İtalya"], ans: 1, note: { en: "Its internal iron skeleton was engineered by Gustave Eiffel.", tr: "Heykelin iç demir iskeleti Eyfel Kulesi'nin mimarı Gustave Eiffel tarafından tasarlandı." } },
+  { cat: "history", en: "In which year did the Berlin Wall fall?", tr: "Berlin Duvarı hangi yılda yıkılmıştır?", optsEn: ["1987", "1989", "1991", "1985"], optsTr: ["1987", "1989", "1991", "1985"], ans: 1, note: { en: "On November 9, 1989, citizens from East and West Berlin dismantled the wall together.", tr: "9 Kasım 1989'da Doğu ve Batı Berlin halkı duvarı birlikte yıkmaya başladı." } },
+  { cat: "history", en: "Who was the first President of the United States?", tr: "Amerika Birleşik Devletleri'nin ilk başkanı kimdir?", optsEn: ["Thomas Jefferson", "Abraham Lincoln", "George Washington", "John Adams"], optsTr: ["Thomas Jefferson", "Abraham Lincoln", "George Washington", "John Adams"], ans: 2, note: { en: "Washington served from 1789 to 1797 and is the only US president elected unanimously.", tr: "1789-1797 arasında görev yapan Washington, oy birliğiyle seçilen tek ABD başkanıdır." } },
+  { cat: "history", en: "Which Roman Emperor legalized Christianity with the Edict of Milan in 313 AD?", tr: "MS 313 yılında Milano Fermanı ile Hristiyanlığı serbest bırakan Roma İmparatoru kimdir?", optsEn: ["Augustus", "Nero", "Constantine the Great", "Marcus Aurelius"], optsTr: ["Augustus", "Nero", "Büyük Konstantin", "Marcus Aurelius"], ans: 2, note: { en: "He later moved the imperial capital to Byzantium, renaming it Constantinople.", tr: "Daha sonra imparatorluk başkentini Byzantion'a taşıyarak şehre Konstantinopolis adını verdi." } },
+  { cat: "history", en: "From which country did the United States purchase Alaska in 1867?", tr: "ABD, 1867 yılında Alaska'yı hangi ülkeden satın almıştır?", optsEn: ["Canada", "Russia", "United Kingdom", "Denmark"], optsTr: ["Kanada", "Rusya", "Birleşik Krallık", "Danimarka"], ans: 1, note: { en: "Purchased for $7.2 million—about two cents per acre!", tr: "Dönümü yaklaşık 2 sente denk gelecek şekilde 7.2 milyon dolara satın alındı." } },
+  { cat: "history", en: "Which ancient Greek city-state was famous for its elite warrior society?", tr: "Sert askeri eğitimi ve savaşçı toplumuyla ünlü Antik Yunan şehir devleti hangisidir?", optsEn: ["Athens", "Corinth", "Sparta", "Thebes"], optsTr: ["Atina", "Korint", "Sparta", "Tebai"], ans: 2, note: { en: "Spartan boys entered military training, known as the Agoge, at seven years old.", tr: "Spartalı erkek çocuklar henüz 7 yaşındayken 'Agoge' adı verilen sıkı askeri eğitime başlardı." } },
+  { cat: "history", en: "Who was the British Prime Minister during most of World War II?", tr: "II. Dünya Savaşı'nın büyük bölümünde görev yapan İngiltere Başbakanı kimdir?", optsEn: ["Neville Chamberlain", "Winston Churchill", "Clement Attlee", "Anthony Eden"], optsTr: ["Neville Chamberlain", "Winston Churchill", "Clement Attlee", "Anthony Eden"], ans: 1, note: { en: "Churchill also won the Nobel Prize in Literature in 1953 for his historical writings.", tr: "Churchill, tarihi eserleri nedeniyle 1953 yılında Nobel Edebiyat Ödülü'nü de kazanmıştır." } },
+  { cat: "history", en: "In which city was the Magna Carta sealed in 1215?", tr: "1215 yılında kralın yetkilerini sınırlayan Magna Carta nerede imzalandı?", optsEn: ["London", "Runnymede", "Canterbury", "Oxford"], optsTr: ["Londra", "Runnymede", "Canterbury", "Oxford"], ans: 1, note: { en: "Signed near Windsor, it laid the foundation for modern constitutional law.", tr: "Windsor yakınlarında onaylanan belge modern anayasa hukukunun temelini attı." } },
+  { cat: "history", en: "Which civilization built Machu Picchu in the 15th century?", tr: "15. yüzyılda And Dağları'nda Machu Picchu şehrini inşa eden uygarlık hangisidir?", optsEn: ["Aztec", "Maya", "Inca", "Olmec"], optsTr: ["Aztek", "Maya", "İnka", "Olmek"], ans: 2, note: { en: "Built without mortar, the granite stones fit together with millimeter precision.", tr: "Harç kullanılmadan örülen granit taşların arasına bir bıçak ucu bile giremez." } },
+  { cat: "history", en: "Which explorer's expedition completed the first circumnavigation of the Earth in 1522?", tr: "1522 yılında Dünya'nın çevresini gemiyle ilk kez dolaşan sefer hangi kaşifin adıyla anılır?", optsEn: ["Christopher Columbus", "Vasco da Gama", "Ferdinand Magellan", "James Cook"], optsTr: ["Kristof Kolomb", "Vasco da Gama", "Ferdinand Macellan", "James Cook"], ans: 2, note: { en: "Although Magellan died in the Philippines, Juan Sebastián Elcano brought the ship Victoria back to Spain.", tr: "Macellan Filipinler'de hayatını kaybetse de sefer Juan Sebastián Elcano komutasında İspanya'da tamamlandı." } },
 
-function updUI(){
-const rnk=DB.scr>=6000?'Bilge Üstat':DB.scr>=3000?'Alim':DB.scr>=1200?'Araştırmacı':DB.scr>=400?'Talebe':'Çaylak';
-const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v;};
-set('u-rnk',rnk);set('u-coin',DB.coin);set('w-coin',DB.coin);set('s-coin',DB.coin);
-set('u-life',DB.life);set('g-life',DB.life);set('u-scr',DB.scr);
-set('u-acc','%'+(DB.tot?Math.round((DB.ok/DB.tot)*100):0));set('u-snd',DB.snd?'🔊':'🔇');
-let dp=0;
-Object.keys(DB.pz).forEach(k=>{if(DB.pz[k]>=9)dp++;set('c-'+k,'Parça: '+DB.pz[k]+'/9');});
-set('u-pz',dp+'/6');
+  /* SCIENCE */
+  { cat: "science", en: "What is the only metal that is liquid at standard room temperature?", tr: "Oda sıcaklığında sıvı halde bulunan tek metal hangisidir?", optsEn: ["Gallium", "Mercury", "Cesium", "Lead"], optsTr: ["Galyum", "Cıva", "Sezyum", "Kurşun"], ans: 1, note: { en: "Mercury freezes at -38.8°C, making it ideal for early thermometers.", tr: "Cıva -38.8°C'de donar; bu özelliği onu eski termometreler için ideal kılmıştır." } },
+  { cat: "science", en: "How long does it take sunlight to reach Earth?", tr: "Güneş ışığının Dünya'ya ulaşması yaklaşık ne kadar sürer?", optsEn: ["8 minutes 20 seconds", "1 minute 15 seconds", "45 minutes", "2 seconds"], optsTr: ["8 dakika 20 saniye", "1 dakika 15 saniye", "45 dakika", "2 saniye"], ans: 0, note: { en: "Light travels at 299,792 km per second across 150 million km of space.", tr: "Işık saniyede 299.792 km hızla 150 milyon km mesafeyi 8 dakika 20 saniyede kat eder." } },
+  { cat: "science", en: "Which planet has the strongest winds in our solar system, reaching 2,100 km/h?", tr: "Güneş Sistemi'nde hızı saatte 2.100 km'ye ulaşan en şiddetli rüzgarlara sahip gezegen hangisidir?", optsEn: ["Jupiter", "Saturn", "Neptune", "Mars"], optsTr: ["Jüpiter", "Satürn", "Neptün", "Mars"], ans: 2, note: { en: "Neptune's supersonic winds blow faster than the speed of sound on Earth.", tr: "Neptün'deki süpersonik rüzgarlar Dünya'daki ses hızından bile daha hızlı eser." } },
+  { cat: "science", en: "What gas makes up about 78% of Earth's atmosphere?", tr: "Dünya atmosferinin yaklaşık %78'ini oluşturan gaz hangisidir?", optsEn: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"], optsTr: ["Oksijen", "Karbondioksit", "Azot (Nitrojen)", "Argon"], ans: 2, note: { en: "Oxygen accounts for around 21%, while Nitrogen makes up 78%.", tr: "Atmosferin %21'ini oksijen oluştururken, %78'ini azot gazı oluşturur." } },
+  { cat: "science", en: "What is the hardest natural substance found on Earth?", tr: "Dünya üzerinde doğal olarak bulunan en sert madde hangisidir?", optsEn: ["Quartz", "Titanium", "Diamond", "Graphene"], optsTr: ["Kuvars", "Titanyum", "Elmas", "Grafen"], ans: 2, note: { en: "Diamonds form deep within Earth's mantle under extreme heat and pressure.", tr: "Elmaslar yer kabuğunun çok derinlerinde aşırı sıcaklık ve basınç altında oluşur." } },
+  { cat: "science", en: "How many bones does an adult human skeleton normally have?", tr: "Yetişkin bir insan iskeletinde normalde kaç kemik bulunur?", optsEn: ["186", "206", "226", "254"], optsTr: ["186", "206", "226", "254"], ans: 1, note: { en: "Babies are born with around 270 bones, which fuse together as they grow.", tr: "Bebekler yaklaşık 270 kemikle doğar; büyüdükçe bu kemiklerin bir kısmı birleşerek 206'ya düşer." } },
+  { cat: "science", en: "What is the chemical symbol for Gold on the periodic table?", tr: "Periyodik tabloda Altın elementinin kimyasal sembolü nedir?", optsEn: ["Ag", "Gd", "Au", "Go"], optsTr: ["Ag", "Gd", "Au", "Go"], ans: 2, note: { en: "The symbol Au comes from 'Aurum', the ancient Latin word for gold.", tr: "Au sembolü, altının antik Latince karşılığı olan 'Aurum' kelimesinden gelir." } },
+  { cat: "science", en: "Which planet rotates on its side at a 98-degree axial tilt?", tr: "Güneş Sistemi'nde 98 derecelik eğimle adeta yan yatmış biçimde dönen gezegen hangisidir?", optsEn: ["Uranus", "Venus", "Mercury", "Saturn"], optsTr: ["Uranüs", "Venüs", "Merkür", "Satürn"], ans: 0, note: { en: "A massive collision billions of years ago likely knocked Uranus onto its side.", tr: "Milyarlarca yıl önce yaşanan dev bir çarpışmanın Uranüs'ü yan yatırdığı düşünülmektedir." } },
+  { cat: "science", en: "Who discovered penicillin in 1928, revolutionizing modern medicine?", tr: "1928 yılında penisilini keşfederek modern tıpta devrim yaratan bilim insanı kimdir?", optsEn: ["Louis Pasteur", "Alexander Fleming", "Robert Koch", "Marie Curie"], optsTr: ["Louis Pasteur", "Alexander Fleming", "Robert Koch", "Marie Curie"], ans: 1, note: { en: "Scottish bacteriologist Alexander Fleming noticed mold killing bacteria in a petri dish.", tr: "İskoç bakteriyolog Alexander Fleming, petri kabındaki küfün bakterileri yok ettiğini fark etti." } },
+
+  /* CULTURE */
+  { cat: "culture", en: "In which museum is Leonardo da Vinci's Mona Lisa displayed?", tr: "Leonardo da Vinci'nin Mona Lisa tablosu hangi müzede sergilenmektedir?", optsEn: ["Prado Museum", "The Louvre", "Uffizi Gallery", "British Museum"], optsTr: ["Prado Müzesi", "Louvre Müzesi", "Uffizi Galerisi", "British Museum"], ans: 1, note: { en: "Protected behind bulletproof glass in Paris, it draws over 10 million visitors yearly.", tr: "Paris'teki Louvre Müzesi'nde korunan eser yılda 10 milyondan fazla ziyaretçi çeker." } },
+  { cat: "culture", en: "Which classical composer became completely deaf yet wrote his famous 9th Symphony?", tr: "Tamamen sağır olmasına rağmen ünlü 9. Senfoni'yi besteleyen müzisyen kimdir?", optsEn: ["Mozart", "Beethoven", "Bach", "Chopin"], optsTr: ["Mozart", "Beethoven", "Bach", "Chopin"], ans: 1, note: { en: "Beethoven could hear music internally and felt piano vibrations through the floor.", tr: "Beethoven notaları zihninde duyabiliyor ve piyano titreşimlerini zeminden hissedebiliyordu." } },
+  { cat: "culture", en: "Which Spanish architect designed the famous Sagrada Família in Barcelona?", tr: "Barselona'daki ünlü Sagrada Família bazilikasını tasarlayan İspanyol mimar kimdir?", optsEn: ["Salvador Dalí", "Antoni Gaudí", "Pablo Picasso", "Santiago Calatrava"], optsTr: ["Salvador Dalí", "Antoni Gaudí", "Pablo Picasso", "Santiago Calatrava"], ans: 1, note: { en: "Construction began in 1882, blending Gothic forms with organic nature curves.", tr: "İnşası 1882'de başlayan yapı, Gotik mimariyi doğadan esinlenen organik kıvrımlarla birleştirir." } },
+  { cat: "culture", en: "Who painted the ceiling of the Sistine Chapel in Vatican City?", tr: "Vatikan'daki Sistina Şapeli'nin tavan fresklerini hangi sanatçı yapmıştır?", optsEn: ["Raphael", "Donatello", "Michelangelo", "Caravaggio"], optsTr: ["Raphael", "Donatello", "Michelangelo", "Caravaggio"], ans: 2, note: { en: "Michelangelo painted standing up on custom scaffolding between 1508 and 1512.", tr: "Michelangelo 1508-1512 yılları arasında özel kurduğu iskele üzerinde ayakta çalışarak eseri tamamladı." } },
+  { cat: "culture", en: "Which Dutch painter created 'The Starry Night' in 1889?", tr: "1889 yılında 'Yıldızlı Gece' tablosunu yapan Hollandalı ressam kimdir?", optsEn: ["Rembrandt", "Johannes Vermeer", "Vincent van Gogh", "Piet Mondrian"], optsTr: ["Rembrandt", "Johannes Vermeer", "Vincent van Gogh", "Piet Mondrian"], ans: 2, note: { en: "The original painting is housed at the Museum of Modern Art (MoMA) in New York.", tr: "Tablonun orijinali New York'taki Modern Sanat Müzesi'nde (MoMA) sergilenmektedir." } },
+  { cat: "culture", en: "In which European city is the famous Prado National Museum located?", tr: "Dünyaca ünlü Prado Ulusal Müzesi hangi Avrupa şehrindedir?", optsEn: ["Lisbon", "Madrid", "Milan", "Vienna"], optsTr: ["Lizbon", "Madrid", "Milano", "Viyana"], ans: 1, note: { en: "It holds the world's finest collection of Spanish art, including works by Goya.", tr: "Velázquez ve Goya başta olmak üzere İspanyol sanatının en seçkin koleksiyonuna ev sahipliği yapar." } },
+  { cat: "culture", en: "Which classic American novel begins with the line 'Call me Ishmael'?", tr: "'Bana İsmail deyin' cümlesiyle başlayan klasik Amerikan romanı hangisidir?", optsEn: ["The Great Gatsby", "Moby-Dick", "To Kill a Mockingbird", "The Catcher in the Rye"], optsTr: ["Muhteşem Gatsby", "Moby-Dick", "Bülbülü Öldürmek", "Çavdar Tarlasında Çocuklar"], ans: 1, note: { en: "Written by Herman Melville in 1851, inspired by real Pacific whaling voyages.", tr: "Herman Melville tarafından 1851'de yazılan roman, Pasifik'teki gerçek balina avı seferlerinden esinlenmiştir." } },
+
+  /* SPORTS */
+  { cat: "sports", en: "Which country has won the most FIFA World Cup titles?", tr: "FIFA Dünya Kupası'nı en çok kazanan ülke hangisidir?", optsEn: ["Germany", "Argentina", "Brazil", "Italy"], optsTr: ["Almanya", "Arjantin", "Brezilya", "İtalya"], ans: 2, note: { en: "Brazil has lifted the trophy five times: 1958, 1962, 1970, 1994, and 2002.", tr: "Brezilya kupayı 1958, 1962, 1970, 1994 ve 2002 yıllarında tam 5 kez kazandı." } },
+  { cat: "sports", en: "In which city were the first modern Olympic Games held in 1896?", tr: "1896 yılında ilk modern Olimpiyat Oyunları hangi şehirde düzenlendi?", optsEn: ["Paris", "London", "Athens", "Rome"], optsTr: ["Paris", "Londra", "Atina", "Roma"], ans: 2, note: { en: "241 athletes from 14 nations competed in Athens in 1896.", tr: "1896 Atina Olimpiyatları'na 14 ülkeden 241 sporcu katıldı." } },
+  { cat: "sports", en: "Which Grand Slam tennis tournament is played on grass courts in London?", tr: "Londra'da çim kortta oynanan Grand Slam tenis turnuvası hangisidir?", optsEn: ["Roland Garros", "US Open", "Wimbledon", "Australian Open"], optsTr: ["Roland Garros", "ABD Açık", "Wimbledon", "Avustralya Açık"], ans: 2, note: { en: "Founded in 1877, Wimbledon is the oldest tennis tournament in the world.", tr: "1877 yılında başlayan Wimbledon, dünyanın en eski tenis turnuvasıdır." } },
+  { cat: "sports", en: "Which NBA legend won six championships with the Chicago Bulls in the 1990s?", tr: "1990'larda Chicago Bulls ile 6 NBA şampiyonluğu kazanan efsane basketbolcu kimdir?", optsEn: ["Kobe Bryant", "Michael Jordan", "Magic Johnson", "Larry Bird"], optsTr: ["Kobe Bryant", "Michael Jordan", "Magic Johnson", "Larry Bird"], ans: 1, note: { en: "Jordan was named NBA Finals MVP in all six of his championship series.", tr: "Jordan kazandığı 6 şampiyonluk serisinin tamamında Finallerin En Değerli Oyuncusu seçildi." } },
+  { cat: "sports", en: "How long is an official Olympic marathon race?", tr: "Resmi bir Olimpiyat maraton koşusunun mesafesi ne kadardır?", optsEn: ["40.00 km", "42.195 km", "45.50 km", "38.20 km"], optsTr: ["40.00 km", "42.195 km", "45.50 km", "38.20 km"], ans: 1, note: { en: "Standardized at the 1908 London Olympics to finish in front of the Royal Box.", tr: "Bu mesafe 1908 Londra Olimpiyatları'nda yarışın kraliyet locası önünde bitmesi için sabitlendi." } },
+  { cat: "sports", en: "Which football club has won the most UEFA Champions League titles?", tr: "UEFA Şampiyonlar Ligi kupasını en çok kazanan futbol kulübü hangisidir?", optsEn: ["AC Milan", "Bayern Munich", "Real Madrid", "Liverpool"], optsTr: ["AC Milan", "Bayern Münih", "Real Madrid", "Liverpool"], ans: 2, note: { en: "Real Madrid won the first five editions of the European Cup from 1956 to 1960.", tr: "Real Madrid 1956-1960 yılları arasında düzenlenen ilk 5 turnuvayı üst üste kazanmıştır." } },
+  { cat: "sports", en: "In which sport do athletes compete for the Stanley Cup?", tr: "Sporcuların Stanley Kupası için mücadele ettiği spor dalı hangisidir?", optsEn: ["Baseball", "American Football", "Ice Hockey", "Golf"], optsTr: ["Beyzbol", "Amerikan Futbolu", "Buz Hokeyi", "Golf"], ans: 2, note: { en: "Donated in 1892, it is the oldest trophy competed for by professional athletes in North America.", tr: "1892'de bağışlanan Stanley Kupası, Kuzey Amerika'nın en eski profesyonel spor kupasıdır." } }
+];
+
+let state = JSON.parse(localStorage.getItem('nahre42_rq_v3')) || {
+  lang: (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en',
+  coins: 100,
+  hearts: 3,
+  solved: 0,
+  bestStreak: 0,
+  jokers: { '50': 1, time: 1, skip: 1 },
+  relics: Array(RELICS_DATA.length).fill(0),
+  seenQuestions: []
+};
+
+if (!Array.isArray(state.seenQuestions)) state.seenQuestions = [];
+if (typeof state.hearts !== 'number') state.hearts = 3;
+if (state.relics.length < RELICS_DATA.length) {
+  while (state.relics.length < RELICS_DATA.length) state.relics.push(0);
 }
 
-function tglSnd(){DB.snd=!DB.snd;save();}
-function openPuz(cat){
-go('s-puz');document.querySelectorAll('.pz-tab').forEach(t=>t.classList.remove('act'));
-const tb=document.getElementById('tab-'+cat);if(tb)tb.classList.add('act');
-const cnt=DB.pz[cat]||0;document.getElementById('pz-cnt').textContent=cnt+' / 9';
-const art=PZ_ARTS[cat],artEl=document.getElementById('pz-art');artEl.style.background=art.bg;
-artEl.innerHTML=`<div style="text-align:center"><div style="font-size:48px">${art.ico}</div><div style="font-weight:900;font-size:15px;color:#fff;text-shadow:0 2px 6px #000">${art.name}</div></div>`;
-const gr=document.getElementById('pz-grid');gr.innerHTML='';
-for(let i=0;i<9;i++){const d=document.createElement('div');d.className='pz-tile'+(i<cnt?' open':'');d.textContent=i<cnt?'':(i+1);gr.appendChild(d);}
-document.getElementById('pz-go').setAttribute('onclick',`startQ('${cat}')`);
+let selectedCat = 'all';
+let currentQ = null;
+let currentQIndex = -1;
+let currentStreak = 0;
+let chestStep = 0;
+let timerVal = 20;
+let timerInt = null;
+let pendingScrollRelicId = -1;
+let wheelDeg = 0;
+let pzTiles =;
+
+function saveState() {
+  localStorage.setItem('nahre42_rq_v3', JSON.stringify(state));
+  updateUI();
 }
 
-function openCards(){go('s-cards');renderCard();}
-function renderCard(){const c=CARDS[curCard];document.getElementById('k-idx').textContent=curCard+1;document.getElementById('k-tot').textContent=CARDS.length;document.getElementById('k-cat').textContent=c.c;document.getElementById('k-title').textContent=c.t;document.getElementById('k-body').textContent=c.b;}
-function mvCard(d){curCard=(curCard+d+CARDS.length)%CARDS.length;renderCard();}
-function rndCard(){curCard=Math.floor(Math.random()*CARDS.length);renderCard();}
-
-function startQ(cat,surp=false){
-if(DB.life<=0){alert('Canınız kalmadı! Marketten veya Çarktan can alabilirsiniz.');go('s-shop');return;}
-isSurp=surp;
-const indexed=QS.map((q,idx)=>({q,idx})).filter(x=>cat==='all'||x.q[0]===cat);
-let fresh=indexed.filter(x=>!DB.seen.includes(x.idx));
-if(fresh.length<(surp?1:10)){
-const catIds=indexed.map(x=>x.idx);
-DB.seen=DB.seen.filter(id=>!catIds.includes(id));
-fresh=[...indexed];
-}
-fresh.sort(()=>Math.random()-.5);
-qList=surp?fresh.slice(0,1):fresh.slice(0,10);
-qIdx=0;
-['jk-50','jk-tm','jk-sk'].forEach(id=>document.getElementById(id).classList.remove('used'));
-go('s-game');loadQ();
+function toggleLang() {
+  state.lang = state.lang === 'en' ? 'tr' : 'en';
+  saveState();
+  renderCategories();
+  if (document.getElementById('scr-map').classList.contains('active')) renderMap();
 }
 
-function loadQ(){
-clearInterval(qTm);locked=false;
-const wrap=qList[qIdx],it=wrap.q;
-if(!DB.seen.includes(wrap.idx)){DB.seen.push(wrap.idx);save();}
-document.getElementById('q-info').innerHTML=isSurp?'🎁 <b>SÜRPRİZ 2X SORU</b>':`Soru <b>${qIdx+1}</b>/${qList.length}`;
-document.getElementById('q-txt').textContent=it[1];
-const opEl=document.getElementById('opts');opEl.innerHTML='';
-const arr=[{t:it[2],ok:1},{t:it[3],ok:0},{t:it[4],ok:0},{t:it[5],ok:0}].sort(()=>Math.random()-.5);
-arr.forEach((m,i)=>{const b=document.createElement('button');b.className='opt';b.dataset.ok=m.ok;b.textContent=['A) ','B) ','C) ','D) '][i]+m.t;b.onclick=()=>ansQ(b,it[0]);opEl.appendChild(b);});
-tmLeft=20;document.getElementById('g-tm').textContent=tmLeft;
-qTm=setInterval(()=>{tmLeft--;document.getElementById('g-tm').textContent=tmLeft;if(tmLeft<=0){clearInterval(qTm);ansQ(null,it[0]);}},1000);
+function showScreen(id) {
+  clearInterval(timerInt);
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  updateUI();
 }
 
-function ansQ(btn,cat){
-if(locked)return;locked=true;clearInterval(qTm);DB.tot++;
-const ok=btn&&btn.dataset.ok==='1';
-document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.ok==='1')b.classList.add('ok');else if(b===btn)b.classList.add('no');});
-if(ok){beep(660,.25);DB.ok++;const m=isSurp?2:1;DB.scr+=100*m;DB.coin+=25*m;if(DB.pz[cat]<9){DB.pz[cat]++;if(DB.pz[cat]===9&&!DB.pzB[cat]){DB.pzB[cat]=true;DB.scr+=1000;DB.coin+=300;}}}
-else{beep(200,.35);DB.life=Math.max(0,DB.life-1);}
-save();
-setTimeout(()=>{if(DB.life<=0){alert('Canınız tükendi! Ana menüye dönülüyor.');go('s-home');return;}qIdx++;if(qIdx<qList.length)loadQ();else{alert(isSurp?'🎉 Tebrikler! 2X Sürpriz Ödülü Kazandınız!':'🏁 Tur Tamamlandı!');go('s-home');}},1000);
+function goHome() {
+  showScreen('scr-home');
 }
 
-function use50(){const e=document.getElementById('jk-50');if(e.classList.contains('used')||locked)return;e.classList.add('used');[...document.querySelectorAll('.opt')].filter(b=>b.dataset.ok==='0').slice(0,2).forEach(b=>b.classList.add('hid'));}
-function useTm(){const e=document.getElementById('jk-tm');if(e.classList.contains('used')||locked)return;e.classList.add('used');tmLeft+=15;document.getElementById('g-tm').textContent=tmLeft;}
-function useSk(){const e=document.getElementById('jk-sk');if(e.classList.contains('used')||locked)return;e.classList.add('used');clearInterval(qTm);qIdx++;if(qIdx<qList.length)loadQ();else go('s-home');}
+function showToast(title, sub) {
+  const el = document.getElementById('toast');
+  el.textContent = sub ? `${title} • ${sub}` : title;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+function updateUI() {
+  const l = state.lang;
+  const t = I18N[l];
+  document.getElementById('ui-hearts').textContent = `${state.hearts}/3`;
+  document.getElementById('g-hearts').textContent = state.hearts;
+  document.getElementById('ui-coins').textContent = state.coins;
+  document.getElementById('g-coins').textContent = state.coins;
+  document.getElementById('mp-coins').textContent = state.coins;
+  document.getElementById('wh-coins').textContent = state.coins;
+  document.getElementById('pz-coins').textContent = state.coins;
+  document.getElementById('ui-streak').textContent = state.bestStreak;
 
-let spinLock=false;
-function spinW(){
-if(spinLock)return;if(DB.coin<50){document.getElementById('w-msg').textContent='❌ Yetersiz Altın!';return;}
-DB.coin-=50;save();spinLock=true;document.getElementById('w-msg').textContent='Çark dönüyor...';
-whlDeg+=1440+Math.floor(Math.random()*360);document.getElementById('whl').style.transform=`rotate(${whlDeg}deg)`;
-setTimeout(()=>{spinLock=false;const r=[{t:'+100 Altın Kazandınız!',f:()=>DB.coin+=100},{t:'+1 Can Kazandınız!',f:()=>DB.life++},{t:'+250 Altın Kazandınız!',f:()=>DB.coin+=250},{t:'+500 Puan Kazandınız!',f:()=>DB.scr+=500},{t:'+50 Altın Kazandınız!',f:()=>DB.coin+=50},{t:'+2 Can Kazandınız!',f:()=>DB.life+=2}];const w=r[Math.floor(Math.random()*r.length)];w.f();beep(780,.3);document.getElementById('w-msg').textContent='🎉 '+w.t;save();},3300);
+  const leagueIdx = Math.min(t.leagues.length - 1, Math.floor(state.solved / 10));
+  document.getElementById('ui-league').textContent = `${t.leagues[leagueIdx]} • USA & EUROPE`;
+
+  const unlockedCount = state.relics.filter(r => r === 2).length;
+  const sealedCount = state.relics.filter(r => r === 1).length;
+  document.getElementById('st-relics').textContent = `${unlockedCount}/${RELICS_DATA.length}`;
+  document.getElementById('st-solved').textContent = state.solved;
+  document.getElementById('st-rank').textContent = '#' + Math.max(1, 500 - state.solved * 3);
+  document.getElementById('sealed-dot').style.display = sealedCount > 0 ? 'block' : 'none';
+
+  document.getElementById('sp-sub').textContent = t.spSub;
+  document.getElementById('hm-title').textContent = t.hmTitle;
+  document.getElementById('hm-sub').textContent = t.hmSub;
+  document.getElementById('lbl-relics').textContent = t.lblRelics;
+  document.getElementById('lbl-solved').textContent = t.lblSolved;
+  document.getElementById('lbl-rank').textContent = t.lblRank;
+  document.getElementById('btn-start').textContent = t.btnStart;
+  document.getElementById('mn-map').textContent = t.mnMap;
+  document.getElementById('mn-map-d').textContent = t.mnMapD;
+  document.getElementById('mn-wheel').textContent = t.mnWheel;
+  document.getElementById('mn-wheel-d').textContent = t.mnWheelD;
+  document.getElementById('mn-puz').textContent = t.mnPuz;
+  document.getElementById('mn-puz-d').textContent = t.mnPuzD;
+  document.getElementById('mn-shop').textContent = t.mnShop;
+  document.getElementById('mn-shop-d').textContent = t.mnShopD;
+  document.getElementById('gm-back').textContent = t.gmBack;
+  document.getElementById('g-chest-lbl').textContent = t.gChestLbl;
+  document.getElementById('jk-skip-lbl').textContent = t.jkSkipLbl;
+  document.getElementById('btn-hint').textContent = t.btnHint;
+  document.getElementById('mp-back').textContent = t.mpBack;
+  document.getElementById('mp-title').textContent = t.mpTitle;
+  document.getElementById('wh-back').textContent = t.whBack;
+  document.getElementById('wh-title').textContent = t.whTitle;
+  document.getElementById('wh-desc').textContent = t.whDesc;
+  document.getElementById('wh-spin-btn').textContent = t.whSpinBtn;
+  document.getElementById('pz-back').textContent = t.pzBack;
+  document.getElementById('pz-title').textContent = t.pzTitle;
+  document.getElementById('pz-desc').textContent = t.pzDesc;
+  document.getElementById('pz-ad-btn').textContent = t.pzAdBtn;
+  document.getElementById('pz-shuf-btn').textContent = t.pzShufBtn;
+
+  ['50', 'time', 'skip'].forEach(k => {
+    const el = document.getElementById('jk-' + k);
+    if (state.jokers[k] > 0) {
+      el.textContent = state.jokers[k];
+      el.classList.remove('ad');
+    } else {
+      el.textContent = '🎬';
+      el.classList.add('ad');
+    }
+  });
 }
 
-function buyLife(){if(DB.coin<100)return alert('Yetersiz altın!');DB.coin-=100;DB.life++;save();}
-function buyFull(){if(DB.coin<350)return alert('Yetersiz altın!');if(DB.life>=5)return alert('Canlarınız zaten tam!');DB.coin-=350;DB.life=5;save();}
-function claimGift(){if(DB.gift)return;DB.gift=true;DB.coin+=100;document.getElementById('btn-gift').textContent='ALINDI ✓';save();}
-
-function renderLead(){
-const list=[{n:'Alparslan_42',s:5400},{n:'BilgeHatun',s:3850},{n:'SelçukluTorunu',s:2100},{n:'Karatay_TR',s:1150},{n:'Siz (Oyuncu)',s:DB.scr,me:1}].sort((a,b)=>b.s-a.s);
-document.getElementById('lead-list').innerHTML=list.map((b,i)=>`<div class="lrow ${b.me?'me':''}"><span><b>#${i+1}</b> ${b.n}</span><strong style="color:#fde047">${b.s} P</strong></div>`).join('');
+function renderCategories() {
+  const cats = I18N[state.lang].cats;
+  const strip = document.getElementById('cat-strip');
+  strip.innerHTML = '';
+  Object.keys(cats).forEach(key => {
+    const chip = document.createElement('div');
+    chip.className = 'cat-chip' + (selectedCat === key ? ' active' : '');
+    chip.textContent = cats[key];
+    chip.onclick = () => { selectedCat = key; renderCategories(); };
+    strip.appendChild(chip);
+  });
 }
 
-if(DB.gift)document.getElementById('btn-gift').textContent='ALINDI ✓';
-updUI();
+function startGame() {
+  if (state.hearts <= 0) {
+    refillHeartsWithAd();
+    return;
+  }
+  currentStreak = 0;
+  chestStep = 0;
+  document.getElementById('g-chest-count').textContent = '0 / 3';
+  document.getElementById('g-chest-fill').style.width = '0%';
+  showScreen('scr-game');
+  nextQuestion();
+}
+
+function nextQuestion() {
+  clearInterval(timerInt);
+  const noteEl = document.getElementById('g-note');
+  noteEl.classList.remove('show');
+
+  let pool = QUESTIONS.map((q, i) => ({ q, i })).filter(item => selectedCat === 'all' || item.q.cat === selectedCat);
+  let avail = pool.filter(item => !state.seenQuestions.includes(item.i));
+
+  if (avail.length === 0) {
+    const poolIds = pool.map(p => p.i);
+    state.seenQuestions = state.seenQuestions.filter(id => !poolIds.includes(id));
+    avail = pool;
+  }
+
+  const pick = avail[Math.floor(Math.random() * avail.length)];
+  currentQ = pick.q;
+  currentQIndex = pick.i;
+
+  if (!state.seenQuestions.includes(currentQIndex)) {
+    state.seenQuestions.push(currentQIndex);
+    saveState();
+  }
+
+  const l = state.lang;
+  document.getElementById('g-cat').textContent = I18N[l].cats[currentQ.cat];
+  document.getElementById('g-q').textContent = currentQ[l];
+
+  const optsWrap = document.getElementById('g-opts');
+  optsWrap.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const optsArr = l === 'en' ? currentQ.optsEn : currentQ.optsTr;
+
+  optsArr.forEach((txt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${txt}</span>`;
+    btn.onclick = () => handleAnswer(idx, btn);
+    optsWrap.appendChild(btn);
+  });
+
+  timerVal = 20;
+  const tEl = document.getElementById('g-timer');
+  tEl.textContent = timerVal;
+  tEl.classList.remove('danger');
+
+  timerInt = setInterval(() => {
+    timerVal--;
+    tEl.textContent = timerVal;
+    if (timerVal <= 5) tEl.classList.add('danger');
+    if (timerVal <= 0) {
+      clearInterval(timerInt);
+      loseHeartAndFail();
+    }
+  }, 1000);
+}
+function handleAnswer(idx, btnEl) {
+  clearInterval(timerInt);
+  const allOpts = document.querySelectorAll('.opt');
+  allOpts.forEach(o => o.style.pointerEvents = 'none');
+
+  const l = state.lang;
+  if (idx === currentQ.ans) {
+    btnEl.classList.add('ok');
+    currentStreak++;
+    chestStep++;
+    state.solved++;
+    state.coins += 15;
+    if (currentStreak > state.bestStreak) state.bestStreak = currentStreak;
+    saveState();
+
+    const noteEl = document.getElementById('g-note');
+    noteEl.textContent = "💡 " + currentQ.note[l];
+    noteEl.classList.add('show');
+
+    document.getElementById('g-chest-count').textContent = `${chestStep} / 3`;
+    document.getElementById('g-chest-fill').style.width = `${(chestStep / 3) * 100}%`;
+
+    setTimeout(() => {
+      if (chestStep >= 3) {
+        chestStep = 0;
+        document.getElementById('g-chest-count').textContent = `0 / 3`;
+        document.getElementById('g-chest-fill').style.width = `0%`;
+        openMysteryChest();
+      } else {
+        nextQuestion();
+      }
+    }, 1600);
+  } else {
+    btnEl.classList.add('no');
+    allOpts[currentQ.ans].classList.add('ok');
+    setTimeout(() => loseHeartAndFail(), 1100);
+  }
+}
+
+function loseHeartAndFail() {
+  if (state.hearts > 0) state.hearts--;
+  saveState();
+  triggerFail();
+}
+
+function useJoker(type) {
+  if (state.jokers[type] <= 0) {
+    watchAdReward(type);
+    return;
+  }
+  state.jokers[type]--;
+  saveState();
+
+  if (type === '50') {
+    const opts = Array.from(document.querySelectorAll('.opt'));
+    let wrong = opts.map((_, i) => i).filter(i => i !== currentQ.ans);
+    wrong.sort(() => Math.random() - 0.5);
+    opts[wrong[0]].classList.add('hide');
+    opts[wrong[1]].classList.add('hide');
+  } else if (type === 'time') {
+    timerVal += 15;
+    document.getElementById('g-timer').textContent = timerVal;
+    document.getElementById('g-timer').classList.remove('danger');
+  } else if (type === 'skip') {
+    nextQuestion();
+  }
+}
+
+function watchHintAd() {
+  showRewardedAd(() => {
+    const noteEl = document.getElementById('g-note');
+    noteEl.textContent = "🔍 " + currentQ.note[state.lang];
+    noteEl.classList.add('show');
+  });
+}
+
+function openMysteryChest() {
+  const t = I18N[state.lang];
+  document.getElementById('ch-sub').textContent = t.chSub;
+  document.getElementById('ch-title').textContent = t.chTitle;
+  document.getElementById('ch-desc').textContent = t.chWait;
+  document.getElementById('ch-desc').style.display = 'block';
+  document.getElementById('ch-icon').textContent = "🧰";
+  document.getElementById('ch-icon').classList.add('chest-tremble');
+  document.getElementById('ch-reward-box').style.display = 'none';
+  document.getElementById('mod-chest').classList.add('show');
+
+  setTimeout(() => {
+    document.getElementById('ch-icon').classList.remove('chest-tremble');
+    document.getElementById('ch-icon').textContent = "✨";
+    document.getElementById('ch-desc').style.display = 'none';
+
+    state.coins += 50;
+    const nextLocked = state.relics.findIndex(r => r === 0);
+    if (nextLocked !== -1) {
+      state.relics[nextLocked] = 1;
+      pendingScrollRelicId = nextLocked;
+    } else {
+      pendingScrollRelicId = -1;
+    }
+    saveState();
+
+    document.getElementById('ch-rew-name').textContent = t.chFound;
+    document.getElementById('ch-rew-desc').textContent = t.chFoundDesc;
+    document.getElementById('ch-action-btn').textContent = t.chBreak;
+    document.getElementById('ch-later-btn').textContent = t.chLater;
+    document.getElementById('ch-reward-box').style.display = 'block';
+  }, 2200);
+}
+
+function claimChestScroll() {
+  document.getElementById('mod-chest').classList.remove('show');
+  if (pendingScrollRelicId !== -1) {
+    breakSealWithAd(pendingScrollRelicId, true);
+  } else {
+    showRewardedAd(() => {
+      state.coins += 100;
+      saveState();
+      showToast("🪙 +100 Coins", "Vault Bonus!");
+      nextQuestion();
+    });
+  }
+}
+
+function closeChestModal() {
+  document.getElementById('mod-chest').classList.remove('show');
+  nextQuestion();
+}
+
+function openMap() {
+  renderMap();
+  showScreen('scr-map');
+}
+
+function renderMap() {
+  const l = state.lang;
+  const t = I18N[l];
+  const list = document.getElementById('map-list');
+  list.innerHTML = '';
+
+  RELICS_DATA.forEach((item, idx) => {
+    const status = state.relics[idx];
+    const card = document.createElement('div');
+    card.className = 'relic-card ' + (status === 2 ? 'unlocked' : (status === 1 ? 'sealed' : ''));
+
+    if (status === 2) {
+      card.innerHTML = `<div class="relic-head"><span class="relic-title">🏛️ ${item[l].title}</span><span style="font-size:11px;color:#4ade80;font-weight:800">✓ UNLOCKED</span></div><div class="relic-loc">${item[l].loc}</div><div class="relic-desc">${item[l].desc}</div>`;
+    } else if (status === 1) {
+      card.innerHTML = `<div class="relic-head"><span class="relic-title">📜 ??? (${t.sealedBadge})</span><span style="font-size:11px;color:#fbbf24;font-weight:800">WAX SEALED</span></div><div class="relic-loc">${item[l].loc}</div><button class="btn-ad" onclick="breakSealWithAd(${idx}, false)">${t.chBreak}</button>`;
+    } else {
+      card.innerHTML = `<div class="relic-head"><span class="relic-title" style="color:#64748b">🔒 ${l === 'en' ? 'Hidden Vault #' + (idx+1) : 'Gizli Kasa #' + (idx+1)}</span></div><div class="relic-loc">${t.lockedHint}</div>`;
+    }
+    list.appendChild(card);
+  });
+}
+
+/* REWARDED VIDEO AD HOOK */
+function showRewardedAd(onComplete) {
+  const msg = state.lang === 'en' ? "Playing Rewarded Video..." : "Ödüllü Video Oynatılıyor...";
+  showToast("🎬 AD", msg);
+  setTimeout(() => {
+    onComplete();
+  }, 1500);
+}
+
+function breakSealWithAd(relicIdx, resumeTrivia) {
+  showRewardedAd(() => {
+    state.relics[relicIdx] = 2;
+    state.coins += 100;
+    saveState();
+    const relic = RELICS_DATA[relicIdx][state.lang];
+    showToast("🏛️ " + relic.title, "+100 🪙");
+    if (resumeTrivia) {
+      nextQuestion();
+    } else {
+      renderMap();
+    }
+  });
+}
+
+function refillHeartsWithAd() {
+  showRewardedAd(() => {
+    state.hearts = 3;
+    saveState();
+    showToast("❤️ 3/3", state.lang === 'en' ? "Hearts refilled!" : "Canlar doldu!");
+  });
+}
+
+function watchAdReward(rewardType) {
+  showRewardedAd(() => {
+    if (rewardType === 'revive') {
+      state.hearts = Math.max(1, state.hearts);
+      saveState();
+      document.getElementById('mod-fail').classList.remove('show');
+      nextQuestion();
+    } else {
+      state.jokers[rewardType]++;
+      saveState();
+      showToast("🎁 +1 Joker", state.lang === 'en' ? "Lifeline restored!" : "Joker eklendi!");
+    }
+  });
+}
+
+function openDailyGift() {
+  showRewardedAd(() => {
+    state.coins += 200;
+    state.jokers['50']++;
+    state.jokers['time']++;
+    state.jokers['skip']++;
+    saveState();
+    showToast("🎁 2X BONUS", "+200 🪙 & +3 Jokers!");
+  });
+}
+
+function openWheel() {
+  showScreen('scr-wheel');
+}
+
+function spinWheelWithAd() {
+  const btn = document.getElementById('wh-spin-btn');
+  btn.disabled = true;
+  showRewardedAd(() => {
+    const prizes = [
+      { coins: 100, label: "+100 🪙" },
+      { coins: 250, label: "+250 🪙 JACKPOT!" },
+      { coins: 75, label: "+75 🪙" },
+      { joker: '50', label: "+1 50/50 Joker!" },
+      { coins: 150, label: "+150 🪙" },
+      { joker: 'skip', label: "+1 Skip Joker!" }
+    ];
+    const winIdx = Math.floor(Math.random() * prizes.length);
+    wheelDeg += 1440 + (winIdx * 60);
+    document.getElementById('wheel-disc').style.transform = `rotate(${wheelDeg}deg)`;
+
+    setTimeout(() => {
+      const p = prizes[winIdx];
+      if (p.coins) state.coins += p.coins;
+      if (p.joker) state.jokers[p.joker]++;
+      saveState();
+      showToast("🎉 WON", p.label);
+      btn.disabled = false;
+    }, 3300);
+  });
+}
+
+function openPuzzle() {
+  initPuzzle();
+  showScreen('scr-puzzle');
+}
+
+function initPuzzle() {
+  pzTiles =;
+  for (let i = 0; i < 40; i++) {
+    const empty = pzTiles.indexOf(0);
+    const moves = getValidMoves(empty);
+    const rnd = moves[Math.floor(Math.random() * moves.length)];
+    [pzTiles[empty], pzTiles[rnd]] = [pzTiles[rnd], pzTiles[empty]];
+  }
+  renderPuzzle();
+}
+
+function getValidMoves(empty) {
+  const m = [];
+  const r = Math.floor(empty / 3), c = empty % 3;
+  if (r > 0) m.push(empty - 3);
+  if (r < 2) m.push(empty + 3);
+  if (c > 0) m.push(empty - 1);
+  if (c < 2) m.push(empty + 1);
+  return m;
+}
+
+function renderPuzzle() {
+  const grid = document.getElementById('pz-grid');
+  grid.innerHTML = '';
+  const icons = ['', '🗽', '🗼', '🏛️', '🏰', '🌉', '🗿', '⛩️', '🎡'];
+  pzTiles.forEach((val, idx) => {
+    const tile = document.createElement('div');
+    tile.className = 'pz-tile' + (val === 0 ? ' empty' : '');
+    if (val !== 0) {
+      tile.innerHTML = `<span>${icons[val]}</span><span style="font-size:11px;color:var(--gold)">${val}</span>`;
+      tile.onclick = () => moveTile(idx);
+    }
+    grid.appendChild(tile);
+  });
+}
+
+function moveTile(idx) {
+  const empty = pzTiles.indexOf(0);
+  if (getValidMoves(empty).includes(idx)) {
+    [pzTiles[empty], pzTiles[idx]] = [pzTiles[idx], pzTiles[empty]];
+    renderPuzzle();
+    if (pzTiles.join(',') === '1,2,3,4,5,6,7,8,0') {
+      state.coins += 150;
+      saveState();
+      showToast("🧩 SOLVED!", "+150 🪙");
+    }
+  }
+}
+
+function solvePuzzleWithAd() {
+  showRewardedAd(() => {
+    pzTiles =;
+    renderPuzzle();
+    state.coins += 150;
+    saveState();
+    showToast("🧩 AUTO-SOLVED!", "+150 🪙");
+  });
+}
+
+function triggerFail() {
+  const t = I18N[state.lang];
+  document.getElementById('fl-title').textContent = t.flTitle;
+  document.getElementById('fl-desc').textContent = t.flDesc;
+  document.getElementById('fl-revive').textContent = t.flRevive;
+  document.getElementById('fl-end').textContent = t.flEnd;
+  document.getElementById('mod-fail').classList.add('show');
+}
+
+function endRun() {
+  document.getElementById('mod-fail').classList.remove('show');
+  goHome();
+}
+
+window.onload = () => {
+  renderCategories();
+  updateUI();
+  setTimeout(() => { document.getElementById('sp-fill').style.width = '100%'; }, 100);
+  setTimeout(() => { showScreen('scr-home'); }, 1800);
+};
 </script>
 </body>
 </html>
