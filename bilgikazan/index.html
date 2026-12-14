@@ -120,7 +120,6 @@
 </head>
 <body>
 <div id="toast" class="toast-banner"><h4 id="toast-t"></h4><p id="toast-p"></p></div>
-<!-- HOME SCREEN -->
 <div id="scr-home" class="screen active">
   <div class="seljuk-frame">
     <svg class="corner c-tl" viewBox="0 0 30 30"><path d="M2,28 L2,2 L28,2 M8,28 L8,8 L28,8" fill="none" stroke="#f5c542" stroke-width="2"/></svg>
@@ -160,7 +159,6 @@
   </div>
 </div>
 
-<!-- GAME SCREEN -->
 <div id="scr-game" class="screen">
   <div class="seljuk-frame">
     <div class="qtop">
@@ -193,7 +191,6 @@
   </div>
 </div>
 
-<!-- HERITAGE MAP SCREEN -->
 <div id="scr-map" class="screen">
   <div class="seljuk-frame">
     <div class="qtop">
@@ -208,7 +205,6 @@
   </div>
 </div>
 
-<!-- MYSTERY CHEST MODAL -->
 <div id="mod-chest" class="modal">
   <div class="mbox">
     <div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800" id="ch-sub">ANCIENT RELIC DETECTED</div>
@@ -225,7 +221,6 @@
   </div>
 </div>
 
-<!-- FAIL / REVIVE MODAL -->
 <div id="mod-fail" class="modal">
   <div class="mbox">
     <div style="font-size:44px;margin-bottom:6px">⏳</div>
@@ -374,39 +369,11 @@ const QUESTIONS = [
     note: { en: "Seawater seeping into volcanic ash grew interlocking mineral crystals that healed cracks automatically.", tr: "Volkanik küle sızan deniz suyu, çatlakları kendi kendine onaran mineral kristaller oluşturdu." }
   },
   {
-    cat: { en: "WORLD GEOGRAPHY", tr: "DÜNYA COĞRAFYASI" },
-    q: { en: "Which European city spans two continents, separated by the Bosphorus Strait?", tr: "İstanbul Boğazı ile birbirinden ayrılan ve iki kıtaya yayılan şehir hangisidir?" },
-    opts: { en: ["Istanbul", "Vienna", "Athens", "Lisbon"], tr: ["İstanbul", "Viyana", "Atina", "Lizbon"] },
-    ans: 0,
-    note: { en: "Served as the capital of the Roman, Byzantine, and Ottoman Empires over 1,600 years.", tr: "1.600 yılı aşkın süre boyunca Roma, Bizans ve Osmanlı İmparatorluklarına başkentlik yaptı." }
-  },
-  {
-    cat: { en: "HUMAN MIND", tr: "İNSAN ZİHNİ" },
-    q: { en: "What is the psychological phenomenon called when you suddenly feel you've already lived through the exact present moment?", tr: "Şu an yaşadığınız bir anı daha önce birebir yaşamış gibi hissetmenize yol açan psikolojik duruma ne ad verilir?" },
-    opts: { en: ["Déjà vu", "Jamais vu", "Capgras", "Synesthesia"], tr: ["Déjà vu", "Jamais vu", "Capgras", "Sinestezi"] },
-    ans: 0,
-    note: { en: "Neuroscientists link it to a brief split-second overlap between short-term and long-term memory circuits.", tr: "Sinirbilimciler bunu kısa ve uzun süreli hafıza devreleri arasındaki anlık bir örtüşmeye bağlar." }
-  },
-  {
     cat: { en: "SILK ROAD LEGACY", tr: "İPEK YOLU MİRASI" },
     q: { en: "What were the fortified roadside inns built by the Seljuk Empire every 30–40 km to protect Silk Road merchants free of charge?", tr: "Selçuklu Devleti'nin İpek Yolu tüccarlarını ücretsiz korumak için her 30-40 km'de bir inşa ettiği kaleli konaklama yapılarına ne denir?" },
     opts: { en: ["Caravanserais", "Aqueducts", "Ziggurats", "Citadels"], tr: ["Kervansaray", "Su Kemeri", "Ziggurat", "İç Kale"] },
     ans: 0,
     note: { en: "Travelers received free food, baths, medical care, and even shoe repairs for three days regardless of background.", tr: "Yolcular kim olursa olsun 3 gün boyunca ücretsiz yemek, hamam, sağlık ve hatta ayakkabı tamiri hizmeti alırdı." }
-  },
-  {
-    cat: { en: "MUSIC LEGENDS", tr: "MÜZİK EFSANELERİ" },
-    q: { en: "Which iconic rock band recorded their 1973 masterpiece 'The Dark Side of the Moon' at Abbey Road Studios?", tr: "1973 tarihli efsanevi 'The Dark Side of the Moon' albümünü Abbey Road Stüdyolarında kaydeden grup hangisidir?" },
-    opts: { en: ["Pink Floyd", "Led Zeppelin", "Queen", "The Rolling Stones"], tr: ["Pink Floyd", "Led Zeppelin", "Queen", "The Rolling Stones"] },
-    ans: 0,
-    note: { en: "The album remained on the Billboard 200 chart for an astonishing 980+ weeks.", tr: "Albüm, Billboard 200 listesinde 980 haftadan fazla kalarak kırılması zor bir rekora imza attı." }
-  },
-  {
-    cat: { en: "NATURE'S WONDERS", tr: "DOĞA HARİKALARI" },
-    q: { en: "Which ocean creature has three hearts, blue blood, and can squeeze through a hole the size of a coin?", tr: "Üç kalbi ve mavi kanı olan, bozuk para büyüklüğündeki bir delikten bile geçebilen deniz canlısı hangisidir?" },
-    opts: { en: ["Octopus", "Manta Ray", "Moray Eel", "Nautilus"], tr: ["Ahtapot", "Vatoz", "Müren Balığı", "Notilus"] },
-    ans: 0,
-    note: { en: "Two hearts pump blood to the gills, while the third stops beating whenever the octopus swims.", tr: "İki kalp solungaçlara kan pompalar; üçüncü kalp ise ahtapot yüzerken durur." }
   }
 ];
 let currentStreak = 0;
@@ -542,7 +509,6 @@ function nextQuestion() {
     }
   }, 1000);
 }
-
 function handleAnswer(idx, btnEl) {
   clearInterval(timerInt);
   const allOpts = document.querySelectorAll('.opt');
