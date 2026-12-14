@@ -349,10 +349,10 @@ const rew=Array.of(100,250,75,150,200,125);const ix=Math.floor(Math.random()*6);
 setTimeout(()=>{st.coins+=rew[ix];save();toast('🎉 WON +'+rew[ix]+' 🪙');b.disabled=false;},3100);
 });
 }
-
 function openPuzzle(){initPz();show('scr-puzzle');}
-let tmp=pz[e];pz[e]=pz[r];pz[r]=tmp;
-
+function initPz(){
+pz=Array.of(1,2,3,4,5,6,7,8,0);
+for(let i=0;i<30;i++){const e=pz.indexOf(0),m=moves(e),r=m[Math.floor(Math.random()*m.length)];let t=pz[e];pz[e]=pz[r];pz[r]=t;}
 renderPz();
 }
 function moves(e){const m=Array.of(),r=Math.floor(e/3),c=e%3;if(r>0)m.push(e-3);if(r<2)m.push(e+3);if(c>0)m.push(e-1);if(c<2)m.push(e+1);return m;}
@@ -361,10 +361,11 @@ const g=document.getElementById('pz-grid');g.innerHTML='';
 const ic=Array.of('','🗽','🗼','🏛️','🏰','🌉','🗿','⛩️','🎡');
 pz.forEach((v,i)=>{const t=document.createElement('div');t.className='tile'+(v===0?' empty':'');if(v){t.innerHTML=`<span>${ic[v]}</span><small style="font-size:11px;color:var(--gold)">${v}</small>`;t.onclick=()=>mvPz(i);}g.appendChild(t);});
 }
-function mvPz(i){const e=pz.indexOf(0);if(moves(e).includes(i)){[pz[e],pz[i]]=[pz[i],pz[e]];renderPz();if(pz.join(',')==='1,2,3,4,5,6,7,8,0'){st.coins+=150;save();toast('🧩 SOLVED +150 🪙');}}}
+function mvPz(i){const e=pz.indexOf(0);if(moves(e).includes(i)){let t=pz[e];pz[e]=pz[i];pz[i]=t;renderPz();if(pz.join(',')==='1,2,3,4,5,6,7,8,0'){st.coins+=150;save();toast('🧩 SOLVED +150 🪙');}}}
 function autoPuzzle(){playAd(()=>{pz=Array.of(1,2,3,4,5,6,7,8,0);renderPz();st.coins+=150;save();toast('🧩 AUTO-SOLVED +150 🪙');});}
-
 renderCats();ui();
+
+
 setTimeout(()=>show('scr-home'),1400);
 </script>
 </body>
