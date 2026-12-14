@@ -2,709 +2,371 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MindVault • Seljuk Relics & Trivia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>RELIC QUEST — NAHRE42 STUDIO</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
-  body{background:radial-gradient(circle at top,#182854 0%,#050811 92%);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;opacity:0.06;z-index:0;
-    background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://w3.org' fill='none' stroke='%23f5c542' stroke-width='1.5'%3E%3Cpolygon points='40,5 50,30 75,40 50,50 40,75 30,50 5,40 30,30'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/svg%3E");
-  }
-  .toast-banner{
-    position:fixed;top:14%;left:50%;transform:translate(-50%,-20px) scale(0.85);
-    background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);
-    border:2px solid #f5c542;border-radius:16px;padding:12px 22px;
-    text-align:center;z-index:140;opacity:0;pointer-events:none;width:88%;max-width:360px;
-    box-shadow:0 10px 35px rgba(245,197,66,0.45);
-    transition:all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-  .toast-banner.show{opacity:1;transform:translate(-50%,0) scale(1)}
-  .toast-banner h4{color:#fde047;font-size:17px;font-weight:900;margin-bottom:3px}
-  .toast-banner p{color:#e2e8f0;font-size:12px;font-weight:600}
-
-  .screen{display:none;flex-direction:column;flex:1;padding:14px;max-width:480px;width:100%;margin:0 auto;position:relative;z-index:1}
-  .screen.active{display:flex}
-  .seljuk-frame{
-    position:relative;border:1.5px solid rgba(245,197,66,0.55);border-radius:20px;
-    padding:16px 14px;background:linear-gradient(180deg,rgba(16,24,48,0.9) 0%,rgba(9,14,28,0.96) 100%);
-    box-shadow:0 10px 30px rgba(0,0,0,0.65), inset 0 0 24px rgba(245,197,66,0.08);
-    flex:1;display:flex;flex-direction:column;
-  }
-  .corner{position:absolute;width:26px;height:26px;pointer-events:none;opacity:0.9}
-  .c-tl{top:6px;left:6px}.c-tr{top:6px;right:6px;transform:rotate(90deg)}
-  .c-bl{bottom:6px;left:6px;transform:rotate(-90deg)}.c-br{bottom:6px;right:6px;transform:rotate(180deg)}
-
-  .top-bar{display:flex;justify-content:space-between;align-items:center;z-index:2;margin-bottom:8px}
-  .langs{display:flex;gap:6px}
-  .lbtn{background:#101830;border:1px solid rgba(245,197,66,.4);color:#cbd5e1;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}
-  .lbtn.act{background:#f5c542;color:#090d16;box-shadow:0 0 10px rgba(245,197,66,0.5)}
-  .coin-pill{background:#0b1124;border:1px solid #f5c542;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:800;color:#fde047}
-
-  .header{text-align:center;margin:8px 0 14px}
-  .emblem{
-    width:68px;height:68px;margin:0 auto 8px;border-radius:50%;
-    background:radial-gradient(circle,#263b7a 0%,#0f172a 75%);
-    border:2px solid #f5c542;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 22px rgba(245,197,66,0.35);animation:pulseGlow 3s infinite ease-in-out;font-size:30px;
-  }
-  @keyframes pulseGlow{0%,100%{box-shadow:0 0 16px rgba(245,197,66,0.3)}50%{box-shadow:0 0 28px rgba(245,197,66,0.65)}}
-  .studio{font-size:9px;letter-spacing:3.5px;color:#f5c542;font-weight:800}
-  .title{font-size:31px;font-weight:900;background:linear-gradient(180deg,#fff3b0 0%,#f5c542 60%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:2px}
-  .hook-tag{display:inline-block;margin-top:6px;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.35);color:#fef08a;font-size:11px;padding:4px 10px;border-radius:12px;font-weight:600}
-
-  .stats{background:rgba(16,24,48,0.9);border:1px solid rgba(245,197,66,0.5);border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;text-align:center}
-  .stats div{border-right:1px solid rgba(245,197,66,0.2)}
-  .stats div:last-child{border-right:none}
-  .stats span{display:block;font-size:10px;color:#94a3b8;margin-bottom:2px}
-  .stats strong{font-size:16px;color:#f5c542}
-
-  .btn-gold{background:linear-gradient(180deg,#fde047 0%,#f5c542 100%);color:#090d16;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:900;width:100%;margin-bottom:10px;cursor:pointer;box-shadow:0 4px 18px rgba(245,197,66,0.35);transition:transform 0.1s}
-  .btn-gold:active{transform:scale(0.98)}
-  .btn-out{background:rgba(16,24,48,0.9);color:#ffe082;border:1px solid rgba(245,197,66,0.6);border-radius:14px;padding:12px;font-size:14px;font-weight:700;width:100%;margin-bottom:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-  .btn-out:active{background:#1e2d5a}
-  .badge-new{background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:8px;font-weight:900;animation:pulseGlow 1.5s infinite}
-
-  .chest-bar-wrap{background:#0b1124;border:1px solid rgba(245,197,66,0.45);border-radius:12px;padding:8px 12px;margin-bottom:12px}
-  .chest-bar-top{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#fde047;margin-bottom:5px}
-  .chest-track{height:8px;background:#1e293b;border-radius:6px;overflow:hidden}
-  .chest-fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#fde047);transition:width 0.4s ease}
-
-  .qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .timer{width:44px;height:44px;border-radius:50%;border:3px solid #f5c542;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:#0b1124}
-  .timer.danger{border-color:#dc2626;color:#fca5a5;animation:shake 0.35s infinite}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-
-  .jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-  .joker{background:#162244;border:1px solid #f5c542;color:#ffe082;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700;cursor:pointer;position:relative}
-  .joker.empty{border-style:dashed;color:#94a3b8;background:#0f172a}
-  .joker small{display:block;font-size:9px;color:#4ade80;margin-top:2px}
-
-  .qcard{background:linear-gradient(145deg,#131f40,#0c142b);border:2px solid #f5c542;border-radius:16px;padding:18px 14px;text-align:center;min-height:118px;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,0.4)}
-  .qcat{font-size:10px;letter-spacing:1.5px;color:#f5c542;margin-bottom:6px;font-weight:800;text-transform:uppercase}
-  .qtxt{font-size:16px;font-weight:600;line-height:1.45}
-
-  .opts{display:flex;flex-direction:column;gap:9px}
-  .opt{background:#101830;border:1.5px solid rgba(245,197,66,0.7);border-radius:12px;padding:12px 14px;color:#fff;font-size:14px;font-weight:600;text-align:left;display:flex;gap:10px;cursor:pointer;transition:all 0.15s}
-  .opt b{color:#f5c542}
-  .opt.ok{background:#16a34a;border-color:#4ade80}
-  .opt.no{background:#dc2626;border-color:#f87171}
-  .opt.hide{opacity:.18;pointer-events:none}
-
-  .lore-note{display:none;margin-top:12px;background:rgba(245,197,66,0.1);border-left:3px solid #f5c542;padding:10px;border-radius:8px;font-size:12px;color:#fef08a;line-height:1.4}
-  .lore-note.show{display:block}
-
-  .map-grid{display:grid;grid-template-columns:1fr;gap:10px;overflow-y:auto;max-height:62vh;padding-right:2px}
-  .relic-card{background:#0f172a;border:1.5px solid rgba(245,197,66,0.4);border-radius:14px;padding:12px;position:relative}
-  .relic-card.sealed{border-color:#f59e0b;background:linear-gradient(135deg,#1e1b18,#0f172a)}
-  .relic-card.unlocked{border-color:#4ade80;background:linear-gradient(135deg,#0f291e,#0f172a)}
-  .relic-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-  .relic-title{font-size:15px;font-weight:800;color:#fde047}
-  .relic-loc{font-size:11px;color:#94a3b8}
-  .relic-desc{font-size:12px;color:#e2e8f0;line-height:1.45;margin-top:6px}
-  .btn-ad{background:linear-gradient(90deg,#16a34a,#15803d);color:#fff;border:none;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;width:100%;margin-top:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-
-  .modal{position:fixed;inset:0;background:rgba(3,6,15,.94);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
-  .modal.show{display:flex}
-  .mbox{background:#101830;border:2px solid #f5c542;border-radius:20px;padding:22px 18px;width:100%;max-width:360px;text-align:center;box-shadow:0 0 40px rgba(245,197,66,0.28)}
-  .chest-icon{font-size:74px;margin:10px 0;display:inline-block}
-  .chest-tremble{animation:chestHeartbeat 0.45s infinite}
-  @keyframes chestHeartbeat{
-    0%,100%{transform:scale(1) rotate(0deg)}
-    25%{transform:scale(1.12) rotate(-4deg)}
-    50%{transform:scale(1.04) rotate(4deg)}
-    75%{transform:scale(1.15) rotate(-3deg)}
-  }
-  .wax-seal{width:64px;height:64px;margin:10px auto;border-radius:50%;background:radial-gradient(circle,#dc2626,#7f1d1d);border:3px solid #fca5a5;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 20px rgba(220,38,38,0.6)}
+:root{--bg1:#162447;--bg2:#060913;--card:rgba(17,25,48,.92);--border:rgba(251,191,36,.32);--gold:#fbbf24;--gold2:#d97706;--cyan:#38bdf8;--green:#22c55e;--red:#ef4444;--text:#f8fafc;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+body{background:radial-gradient(circle at top,var(--bg1) 0%,var(--bg2) 92%);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;user-select:none}
+.screen{display:none;flex-direction:column;flex:1;padding:14px;max-width:520px;width:100%;margin:0 auto;animation:fade .25s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#scr-splash{justify-content:center;align-items:center;text-align:center}
+.emblem{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 35px rgba(251,191,36,.4);margin-bottom:16px}
+.st-name{font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:800}
+.logo{font-size:32px;font-weight:900;margin:6px 0;background:linear-gradient(to right,#fff,#fde68a,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px}
+.pill{background:var(--card);border:1px solid var(--border);padding:6px 11px;border-radius:99px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px;cursor:pointer}
+.btn-sm{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 10px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(160deg,rgba(30,41,59,.92),rgba(15,23,42,.96));border:1px solid var(--border);border-radius:22px;padding:16px;text-align:center;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.badge{display:inline-block;background:rgba(251,191,36,.16);color:var(--gold);border:1px solid rgba(251,191,36,.4);font-size:10.5px;font-weight:900;padding:4px 11px;border-radius:99px;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:8px 5px}
+.stat b{font-size:16px;color:var(--gold);display:block}
+.stat span{font-size:10px;color:var(--muted)}
+.btn-play{width:100%;padding:16px;border:none;border-radius:18px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(245,158,11,.4);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px 11px;cursor:pointer;position:relative}
+.card b{font-size:13.5px;display:block;margin-top:4px}
+.card small{font-size:11px;color:var(--muted)}
+.dot{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px}
+.cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:7px 12px;border-radius:11px;font-size:12px;font-weight:800;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--muted);cursor:pointer}
+.chip.on{background:rgba(251,191,36,.2);border-color:var(--gold);color:var(--gold)}
+.timer{width:44px;height:44px;border-radius:50%;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+.timer.bad{border-color:var(--red);color:var(--red)}
+.bar-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 12px;margin-bottom:10px}
+.track{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:5px}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#fde047);transition:width .35s}
+.q-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:11px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.opt{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:13px;color:#fff;font-size:14.5px;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt.ok{background:rgba(34,197,94,.25);border-color:var(--green)}
+.opt.no{background:rgba(239,68,68,.25);border-color:var(--red)}
+.opt.hide{opacity:.15;pointer-events:none}
+.note{display:none;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:9px 11px;font-size:12px;color:#e0f2fe;margin-bottom:10px}
+.note.show{display:block}
+.jokers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.jk{background:var(--card);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:9px 5px;color:#fff;cursor:pointer;text-align:center;position:relative}
+.jk span{position:absolute;top:-6px;right:-3px;background:var(--gold);color:#000;font-size:10px;font-weight:900;padding:1px 6px;border-radius:99px}
+.jk span.ad{background:var(--green);color:#fff}
+.relic{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:15px;padding:12px;margin-bottom:9px}
+.relic.sealed{border-color:var(--gold)}
+.relic.open{border-color:var(--green)}
+.wheel{width:220px;height:220px;border-radius:50%;border:6px solid var(--gold);margin:14px auto;background:conic-gradient(#f59e0b 0 60deg,#1e293b 60deg 120deg,#0ea5e9 120deg 180deg,#7c3aed 180deg 240deg,#10b981 240deg 300deg,#e11d48 300deg 360deg);transition:transform 3s cubic-bezier(.17,.67,.14,.99);display:flex;align-items:center;justify-content:center;font-size:32px}
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:255px;margin:12px auto}
+.tile{aspect-ratio:1;background:linear-gradient(135deg,#1e3a8a,#0f172a);border:2px solid var(--gold);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:900;cursor:pointer}
+.tile.empty{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.2)}
+.modal{display:none;position:fixed;inset:0;background:rgba(3,7,18,.88);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.mbox{background:linear-gradient(180deg,#1e293b,#0f172a);border:1.5px solid var(--gold);border-radius:22px;padding:20px;max-width:360px;width:100%;text-align:center}
+.btn-ad{width:100%;padding:13px;border:none;border-radius:13px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;margin-top:9px}
+.btn-sec{width:100%;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;margin-top:7px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-90px);background:#0f172a;border:1.5px solid var(--gold);color:#fff;padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:800;z-index:999;transition:.3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div id="toast" class="toast-banner"><h4 id="toast-t"></h4><p id="toast-p"></p></div>
-<div id="scr-home" class="screen active">
-  <div class="seljuk-frame">
-    <svg class="corner c-tl" viewBox="0 0 30 30"><path d="M2,28 L2,2 L28,2 M8,28 L8,8 L28,8" fill="none" stroke="#f5c542" stroke-width="2"/></svg>
-    <svg class="corner c-tr" viewBox="0 0 30 30"><path d="M2,28 L2,2 L28,2 M8,28 L8,8 L28,8" fill="none" stroke="#f5c542" stroke-width="2"/></svg>
-    <svg class="corner c-bl" viewBox="0 0 30 30"><path d="M2,28 L2,2 L28,2 M8,28 L8,8 L28,8" fill="none" stroke="#f5c542" stroke-width="2"/></svg>
-    <svg class="corner c-br" viewBox="0 0 30 30"><path d="M2,28 L2,2 L28,2 M8,28 L8,8 L28,8" fill="none" stroke="#f5c542" stroke-width="2"/></svg>
+<div id="toast" class="toast"></div>
 
-    <div class="top-bar">
-      <div class="langs">
-        <button id="btn-en" class="lbtn" onclick="setLang('en')">EN • US/UK</button>
-        <button id="btn-tr" class="lbtn" onclick="setLang('tr')">TR</button>
-      </div>
-      <div class="coin-pill">🪙 <span id="ui-coins">150</span></div>
-    </div>
+<div id="scr-splash" class="screen active">
+  <div class="emblem">🧭</div>
+  <div class="st-name">NAHRE42 STUDIO</div>
+  <div class="logo">RELIC QUEST</div>
+  <div style="font-size:13px;color:var(--muted)">USA &amp; Europe Trivia Vaults</div>
+</div>
 
-    <div class="header">
-      <div class="emblem">🕌</div>
-      <div class="studio">NAHRE42 STUDIO ORGANIZATION</div>
-      <div class="title" id="ui-title">MindVault</div>
-      <div class="hook-tag" id="ui-hook">Only 4% unlock all Seljuk Heritage Seals</div>
-    </div>
-
-    <div class="stats">
-      <div><span id="lbl-streak">BEST STREAK</span><strong id="ui-streak">0</strong></div>
-      <div><span id="lbl-relics">RELICS</span><strong id="ui-relics">0 / 6</strong></div>
-      <div><span id="lbl-iq">IQ RANK</span><strong id="ui-iq">Top 18%</strong></div>
-    </div>
-
-    <button class="btn-gold" id="btn-play" onclick="startGame()">ENTER THE VAULT</button>
-    <button class="btn-out" onclick="openMap()">
-      <span>🗺️ <span id="btn-map-txt">Heritage Treasure Map</span></span>
-      <span id="seal-badge" class="badge-new" style="display:none">1 NEW</span>
-    </button>
-    <button class="btn-out" onclick="openStore()">
-      <span>🎁 <span id="btn-free-txt">Free Lifelines (Watch Ad)</span></span>
-    </button>
+<div id="scr-home" class="screen">
+  <div class="top-bar">
+    <div class="pill" onclick="refillHearts()">❤️ <span id="u-hp">3/3</span> <b style="color:var(--green)">+</b></div>
+    <div class="pill">🪙 <span id="u-coin">100</span></div>
+    <div class="pill">🔥 <span id="u-str">0</span></div>
+    <button class="btn-sm" onclick="toggleLang()">🇺🇸/🇹🇷</button>
   </div>
+  <div class="hero">
+    <div class="badge" id="u-lg">🥉 BRONZE LEAGUE • USA &amp; EUROPE</div>
+    <h1 style="font-size:24px;font-weight:900">RELIC QUEST</h1>
+    <p id="t-sub" style="font-size:12.5px;color:var(--muted);margin-top:3px">Answer 3 questions to unlock Mystery Chests!</p>
+    <div class="stats">
+      <div class="stat"><b id="s-rel">0/8</b><span id="l-rel">RELICS</span></div>
+      <div class="stat"><b id="s-sol">0</b><span id="l-sol">SOLVED</span></div>
+      <div class="stat"><b id="s-rnk">#500</b><span id="l-rnk">RANK</span></div>
+    </div>
+  </div>
+  <div class="cats" id="cat-bar"></div>
+  <button class="btn-play" id="b-play" onclick="startGame()">▶ PLAY &amp; WIN CHESTS</button>
+  <div class="grid">
+    <div class="card" onclick="openMap()"><span class="dot" id="s-dot" style="display:none">!</span><div style="font-size:24px">🗺️</div><b id="m-map">Secret Vaults</b><small id="m-mapd">Break wax seals</small></div>
+    <div class="card" onclick="openWheel()"><span class="dot" style="background:var(--green)">FREE</span><div style="font-size:24px">🎡</div><b id="m-whl">Fortune Wheel</b><small id="m-whld">Spin &amp; win coins</small></div>
+    <div class="card" onclick="openPuzzle()"><div style="font-size:24px">🧩</div><b id="m-puz">Wonder Puzzle</b><small id="m-puzd">3x3 landmark grid</small></div>
+    <div class="card" onclick="dailyGift()"><span class="dot" style="background:var(--gold);color:#000">2X</span><div style="font-size:24px">🎁</div><b id="m-gft">Daily 2X Box</b><small id="m-gftd">Watch video for bonus</small></div>
+  </div>
+  <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:auto">© 2026 NAHRE42 STUDIO</div>
 </div>
 
 <div id="scr-game" class="screen">
-  <div class="seljuk-frame">
-    <div class="qtop">
-      <button class="lbtn" onclick="goHome()">← <span id="btn-exit">Exit</span></button>
-      <div class="coin-pill">🔥 <span id="g-streak">0</span></div>
-      <div class="timer" id="g-timer">20</div>
+  <div class="top-bar">
+    <button class="btn-sm" onclick="goHome()">← Menu</button>
+    <div class="timer" id="g-tm">20</div>
+    <div class="pill">❤️ <span id="g-hp">3</span> &nbsp;|&nbsp; 🪙 <span id="g-cn">100</span></div>
+  </div>
+  <div class="bar-box">
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800"><span id="g-clbl">🧰 Mystery Chest</span><span style="color:var(--gold)" id="g-ccnt">0 / 3</span></div>
+    <div class="track"><div class="fill" id="g-cfill"></div></div>
+  </div>
+  <div class="q-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+      <span style="font-size:11px;font-weight:800;color:var(--cyan)" id="g-cat">WORLD</span>
+      <button class="btn-sm" style="border-color:var(--gold);color:var(--gold)" onclick="hintAd()">💡 Hint (Ad)</button>
     </div>
-
-    <div class="chest-bar-wrap">
-      <div class="chest-bar-top">
-        <span id="lbl-chest-prog">MYSTERY SELJUK CHEST</span>
-        <span id="g-chest-count">0 / 3</span>
-      </div>
-      <div class="chest-track"><div id="g-chest-fill" class="chest-fill"></div></div>
-    </div>
-
-    <div class="jokers">
-      <button class="joker" id="jk-50" onclick="useJoker('50')">50:50 (<span id="cnt-50">1</span>)<small id="ad-50"></small></button>
-      <button class="joker" id="jk-time" onclick="useJoker('time')">+15s (<span id="cnt-time">1</span>)<small id="ad-time"></small></button>
-      <button class="joker" id="jk-skip" onclick="useJoker('skip')">Skip (<span id="cnt-skip">1</span>)<small id="ad-skip"></small></button>
-    </div>
-
-    <div class="qcard">
-      <div class="qcat" id="g-cat">MYSTERY</div>
-      <div class="qtxt" id="g-q">Loading...</div>
-    </div>
-
-    <div class="opts" id="g-opts"></div>
-    <div class="lore-note" id="g-note"></div>
+    <div style="font-size:17px;font-weight:700;line-height:1.4" id="g-q">...</div>
+  </div>
+  <div class="opts" id="g-opts"></div>
+  <div class="note" id="g-note"></div>
+  <div class="jokers">
+    <button class="jk" onclick="joker('50')"><span id="j-50">1</span><div style="font-size:17px">🌗</div><small>50/50</small></button>
+    <button class="jk" onclick="joker('time')"><span id="j-time">1</span><div style="font-size:17px">⏳</div><small>+15s</small></button>
+    <button class="jk" onclick="joker('skip')"><span id="j-skip">1</span><div style="font-size:17px">⏭️</div><small>Skip</small></button>
   </div>
 </div>
 
 <div id="scr-map" class="screen">
-  <div class="seljuk-frame">
-    <div class="qtop">
-      <button class="lbtn" onclick="goHome()">← <span id="btn-back">Back</span></button>
-      <div style="font-weight:900;color:#fde047;font-size:15px" id="map-header-title">LOST HERITAGE MAP</div>
-      <div style="width:45px"></div>
-    </div>
-    <p style="font-size:12px;color:#cbd5e1;text-align:center;margin-bottom:12px" id="map-sub">
-      Find sealed scrolls inside Mystery Seljuk Chests, then break the wax seal to reveal ancient wonders.
-    </p>
-    <div class="map-grid" id="map-list"></div>
+  <div class="top-bar"><button class="btn-sm" onclick="goHome()">← Back</button><b style="color:var(--gold)">SECRET VAULTS</b><div class="pill">🪙 <span id="mp-cn">100</span></div></div>
+  <div id="map-list" style="overflow-y:auto"></div>
+</div>
+
+<div id="scr-wheel" class="screen">
+  <div class="top-bar"><button class="btn-sm" onclick="goHome()">← Back</button><b style="color:var(--gold)">FORTUNE WHEEL</b><div class="pill">🪙 <span id="wh-cn">100</span></div></div>
+  <div class="hero" style="margin-top:10px">
+    <p style="font-size:12.5px;color:var(--muted)">Watch a short video to spin and win up to 250 Coins!</p>
+    <div style="font-size:24px;margin-top:8px">🔻</div>
+    <div class="wheel" id="whl-disc">👑</div>
+    <button class="btn-ad" id="whl-btn" onclick="spinWheel()">🎬 WATCH VIDEO &amp; SPIN</button>
+  </div>
+</div>
+
+<div id="scr-puzzle" class="screen">
+  <div class="top-bar"><button class="btn-sm" onclick="goHome()">← Back</button><b style="color:var(--gold)">WONDER PUZZLE</b><div class="pill">🪙 <span id="pz-cn">100</span></div></div>
+  <div class="hero">
+    <p style="font-size:12.5px;color:var(--muted)">Order 1 to 8 to earn +150 Coins!</p>
+    <div class="pz" id="pz-grid"></div>
+    <button class="btn-ad" onclick="autoPuzzle()">🎬 WATCH VIDEO TO SOLVE (+150 🪙)</button>
+    <button class="btn-sec" onclick="initPz()">Shuffle</button>
   </div>
 </div>
 
 <div id="mod-chest" class="modal">
   <div class="mbox">
-    <div style="font-size:11px;letter-spacing:2px;color:#f5c542;font-weight:800" id="ch-sub">ANCIENT RELIC DETECTED</div>
-    <h3 style="font-size:21px;color:#fde047;margin:6px 0" id="ch-title">Mystery Seljuk Chest</h3>
-    <div id="ch-icon" class="chest-icon chest-tremble">🧰</div>
-    <p id="ch-desc" style="font-size:13px;color:#e2e8f0;margin-bottom:14px">Unlocking ancient mechanism...</p>
-    <div id="ch-reward-box" style="display:none">
-      <div class="wax-seal">📜</div>
-      <h4 id="ch-rew-name" style="color:#4ade80;font-size:16px;margin-bottom:4px">Sealed Scroll Found!</h4>
-      <p id="ch-rew-desc" style="font-size:12px;color:#cbd5e1;margin-bottom:14px"></p>
-      <button class="btn-gold" id="ch-action-btn" onclick="claimChestScroll()">BREAK SEAL (WATCH AD)</button>
-      <button class="btn-out" id="ch-later-btn" onclick="closeChestModal()">Save to Map for Later</button>
+    <div style="font-size:11px;font-weight:900;color:var(--gold)">3 STREAK BONUS!</div>
+    <h2 style="margin:5px 0">MYSTERY CHEST</h2>
+    <div style="font-size:56px;margin:8px 0" id="ch-ico">🧰</div>
+    <p id="ch-msg" style="font-size:13px;color:var(--muted)">Unlocking ancient lock...</p>
+    <div id="ch-rew" style="display:none;margin-top:8px">
+      <b style="color:var(--gold);font-size:15px">📜 Wax-Sealed Relic Scroll!</b>
+      <p style="font-size:12px;color:#cbd5e1;margin-top:4px">+50 Coins &amp; a rare European/US Relic!</p>
+      <button class="btn-ad" onclick="breakChestSeal()">🎬 WATCH VIDEO TO BREAK SEAL (+100 🪙)</button>
+      <button class="btn-sec" onclick="closeChest()">Save &amp; Continue</button>
     </div>
   </div>
 </div>
 
 <div id="mod-fail" class="modal">
   <div class="mbox">
-    <div style="font-size:44px;margin-bottom:6px">⏳</div>
-    <h3 id="fl-title" style="color:#fca5a5;font-size:20px;margin-bottom:6px">So Close!</h3>
-    <p id="fl-desc" style="font-size:13px;color:#e2e8f0;margin-bottom:16px">You are steps away from the Mystery Seljuk Chest.</p>
-    <button class="btn-gold" id="fl-revive" onclick="watchAdReward('revive')">🎬 Watch Ad to Save Streak</button>
-    <button class="btn-out" id="fl-end" onclick="endRun()">End Run</button>
+    <div style="font-size:48px">💔</div>
+    <h2 style="margin:6px 0">SO CLOSE!</h2>
+    <p style="font-size:12.5px;color:var(--muted)">Watch a short video to keep your chest streak alive!</p>
+    <button class="btn-ad" onclick="adReward('revive')">🎬 WATCH VIDEO &amp; CONTINUE</button>
+    <button class="btn-sec" onclick="endRun()">Back to Menu</button>
   </div>
 </div>
 <script>
-let state = JSON.parse(localStorage.getItem('mv_seljuk_v2')) || {
-  lang: (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en',
-  coins: 150,
-  bestStreak: 0,
-  jokers: { '50': 1, 'time': 1, 'skip': 1 },
-  relics: [0, 0, 0, 0, 0, 0]
-};
-
-function saveState() {
-  localStorage.setItem('mv_seljuk_v2', JSON.stringify(state));
-  updateUI();
-}
-
-const I18N = {
-  en: {
-    title: "MindVault",
-    hook: "Only 4% unlock all Seljuk Heritage Seals",
-    streak: "BEST STREAK",
-    relics: "RELICS",
-    iq: "IQ RANK",
-    play: "ENTER THE VAULT",
-    mapBtn: "Heritage Treasure Map",
-    freeBtn: "Free Lifelines (Watch Ad)",
-    exit: "Exit",
-    back: "Back",
-    chestProg: "MYSTERY SELJUK CHEST",
-    mapHeader: "LOST HERITAGE MAP",
-    mapSub: "Find sealed scrolls inside Mystery Chests, then break the wax seal to uncover legendary monuments.",
-    sealedBadge: "SEALED SCROLL",
-    chSub: "ANCIENT MECHANISM TRIGGERED",
-    chTitle: "Mystery Seljuk Chest",
-    chWait: "Hold tight... the ancient lock is turning...",
-    chFound: "Sealed Heritage Scroll Found!",
-    chFoundDesc: "Inside the chest lies a wax-sealed map leading to a lost architectural wonder, plus +50 Gold!",
-    chBreak: "🎬 Break Wax Seal (Watch Ad)",
-    chLater: "Keep in Map & Continue",
-    flTitle: "Missed It!",
-    flDesc: "Don't lose your progress toward the Mystery Seljuk Chest!",
-    flRevive: "🎬 Watch Ad to Continue",
-    flEnd: "Back to Vault",
-    watchAd: "🎬 +1 Ad",
-    lockedHint: "Win 3 questions in a row to find a Mystery Chest"
-  },
-  tr: {
-    title: "BilgiKazan",
-    hook: "Oyuncuların sadece %4'ü tüm Selçuklu Mühürlerini açabiliyor",
-    streak: "EN İYİ SERİ",
-    relics: "MİRASLAR",
-    iq: "ZEKA SIRASI",
-    play: "HAZİNEYE GİR",
-    mapBtn: "Kayıp Miras Haritası",
-    freeBtn: "Ücretsiz Joker Al (Reklam İzle)",
-    exit: "Çıkış",
-    back: "Geri",
-    chestProg: "GİZEMLİ SELÇUKLU SANDIĞI",
-    mapHeader: "KAYIP MİRAS HARİTASI",
-    mapSub: "Gizemli Sandıklardan çıkan mühürlü parşömenleri reklam izleyerek aç ve eşsiz tarihi mirasları keşfet.",
-    sealedBadge: "MÜHÜRLÜ PARŞÖMEN",
-    chSub: "ANTİK KİLİT HAREKETE GEÇTİ",
-    chTitle: "Gizemli Selçuklu Sandığı",
-    chWait: "Heyecanla bekle... Sandığın kilidi dönüyor...",
-    chFound: "Mühürlü Miras Haritası Çıktı!",
-    chFoundDesc: "Sandıktan +50 Altın ve seni eşsiz bir tarihi esere götürecek balmumu mühürlü harita çıktı!",
-    chBreak: "🎬 Mührü Kır ve Keşfet (Reklam İzle)",
-    chLater: "Haritada Sakla ve Devam Et",
-    flTitle: "Çok Yaklaşmıştın!",
-    flDesc: "Gizemli Selçuklu Sandığına giden serini kaybetme!",
-    flRevive: "🎬 Reklam İzle ve Devam Et",
-    flEnd: "Ana Menüye Dön",
-    watchAd: "🎬 +1 Reklam",
-    lockedHint: "Sandık bulmak için üst üste 3 soruyu doğru bil"
-  }
-};
-
-const RELICS_DATA = [
-  {
-    en: { title: "The Stone Cipher of Konya", loc: "Ince Minareli Medrese • 1265", desc: "Carved without a single drop of mortar, its monumental portal weaves stone ribbons into geometric knots that mirror the constellations." },
-    tr: { title: "Taşa İşlenmiş Sonsuzluk Şifresi", loc: "İnce Minareli Medrese • Konya", desc: "Tek bir damla harç kullanılmadan işlenen taç kapısındaki taş düğümler, gökyüzündeki takımyıldızlarının geometrik şifresini taşır." }
-  },
-  {
-    en: { title: "The First Temple Before Time", loc: "Gobeklitepe • 9600 BC", desc: "Built 6,000 years before Stonehenge, massive T-shaped pillars carved with wild beasts rewrite the origin of human civilization." },
-    tr: { title: "Tarihin Sıfır Noktası", loc: "Göbeklitepe • Şanlıurfa", desc: "Stonehenge'den 6.000 yıl önce inşa edilen ve üzerinde yabani hayvan kabartmaları bulunan T biçimli dikilitaşlar insanlık tarihini yeniden yazdı." }
-  },
-  {
-    en: { title: "The Shadow Miracle Portal", loc: "Divrigi Great Mosque • 1228", desc: "As the afternoon sun strikes the carved stone gate, an astonishing human silhouette appears in shadow—shifting as the sun moves." },
-    tr: { title: "Güneşin Çizdiği Gölge Mucizesi", loc: "Divriği Ulu Camii • Sivas", desc: "İkindi güneşi taç kapıya vurduğunda, taş oymaların gölgesi kapıda namaz kılan bir insan silüeti oluşturur." }
-  },
-  {
-    en: { title: "The Lost Star Tiles of the Sultan", loc: "Kubadabad Palace • Lake Beysehir", desc: "Buried for centuries by the turquoise waters, eight-pointed star tiles depict mythical griffins, double-headed eagles, and royal court life." },
-    tr: { title: "Sultanın Kayıp Yıldız Çinileri", loc: "Kubadabad Sarayı • Beyşehir Gölü", desc: "Yüzyıllarca göl kıyısında toprak altında saklı kalan sekiz köşeli yıldız çiniler, çift başlı kartal ve saray hayatının sırlarını günümüze taşır." }
-  },
-  {
-    en: { title: "The Subterranean City of 20,000", loc: "Derinkuyu Underground City", desc: "Plunging 85 meters beneath volcanic rock, 18 hidden levels held schools, stables, and rolling stone doors to shelter an entire civilization." },
-    tr: { title: "Yeraltındaki 18 Katlı Gizli Şehir", loc: "Derinkuyu Yeraltı Şehri • Kapadokya", desc: "Volkanik kayaların 85 metre altına oyulan 18 gizli kat, dev sürgülü taş kapılarıyla 20.000 kişiyi aylarca dış dünyadan saklayabiliyordu." }
-  },
-  {
-    en: { title: "The Observatory of Twin Minarets", loc: "Cifte Minareli Medrese • Erzurum", desc: "Crowned with turquoise tiles and the Tree of Life relief, medieval scholars tracked planetary orbits from its silent stone courtyard." },
-    tr: { title: "Hayat Ağacının Turkuaz Muhafızı", loc: "Çifte Minareli Medrese • Erzurum", desc: "Taç kapısındaki Hayat Ağacı kabartması ve turkuaz çinileriyle yüzyıllar boyunca gökbilimcilerin ve alimlerin ilim merkezi oldu." }
-  }
+const RELICS=[
+{en:{t:"Statue of Liberty Torch",l:"New York, USA",d:"Gifted by France in 1886, its copper skin is only 2.4mm thick."},tr:{t:"Özgürlük Heykeli Meşalesi",l:"New York, ABD",d:"1886'da Fransa tarafından hediye edildi, bakır kaplaması 2.4 mm'dir."}},
+{en:{t:"Colosseum Gladiator Key",l:"Rome, Italy",d:"Built in 80 AD, it held up to 80,000 spectators."},tr:{t:"Kolezyum Gladyatör Anahtarı",l:"Roma, İtalya",d:"MS 80 yılında tamamlanan yapı 80.000 seyirci alıyordu."}},
+{en:{t:"Stonehenge Solstice Stone",l:"Wiltshire, England",d:"Transported over 150 miles from Wales around 2500 BC."},tr:{t:"Stonehenge Gündönümü Taşı",l:"Wiltshire, İngiltere",d:"MÖ 2500 civarında 240 km uzaklıktaki Galler'den taşındı."}},
+{en:{t:"Eiffel Tower Iron Rivet",l:"Paris, France",d:"Held together by 2.5 million rivets; grows 15 cm in summer."},tr:{t:"Eyfel Kulesi Demir Perçini",l:"Paris, Fransa",d:"2.5 milyon perçinle birleştirildi; yazın 15 cm uzar."}},
+{en:{t:"Grand Canyon Compass",l:"Arizona, USA",d:"Carved by the Colorado River over 6 million years."},tr:{t:"Büyük Kanyon Pusulası",l:"Arizona, ABD",d:"Colorado Nehri tarafından 6 milyon yılda oyuldu."}},
+{en:{t:"Acropolis Athena Coin",l:"Athens, Greece",d:"Served as the universal trade currency of the Mediterranean."},tr:{t:"Akropolis Athena Sikkesi",l:"Atina, Yunanistan",d:"Antik Akdeniz dünyasının ortak para birimiydi."}},
+{en:{t:"Apollo 11 Lunar Plaque",l:"Sea of Tranquility",d:"Left on the Moon in July 1969 by Neil Armstrong & Buzz Aldrin."},tr:{t:"Apollo 11 Ay Plaketi",l:"Sükunet Denizi, Ay",d:"Temmuz 1969'da Ay yüzeyine bırakıldı."}},
+{en:{t:"Golden Gate Steel Cable",l:"San Francisco, USA",d:"Contains 80,000 miles of steel wire—3x around Earth."},tr:{t:"Golden Gate Çelik Kablosu",l:"San Francisco, ABD",d:"Dünya'yı 3 kez saracak uzunlukta çelik tel içerir."}}
 ];
 
-const QUESTIONS = [
-  {
-    cat: { en: "UNSOLVED MYSTERIES", tr: "ÇÖZÜLMEMİŞ GİZEMLER" },
-    q: { en: "Which ghost ship was found drifting intact in 1872 with hot food on the table, yet the entire crew had vanished?", tr: "1872 yılında masasında sıcak yemekleri dururken sapasağlam bulunan ama mürettebatı tamamen kaybolmuş hayalet gemi hangisidir?" },
-    opts: { en: ["Mary Celeste", "HMS Terror", "USS Cyclops", "Flying Dutchman"], tr: ["Mary Celeste", "HMS Terror", "USS Cyclops", "Uçan Hollandalı"] },
-    ans: 0,
-    note: { en: "Not a single lifeboat was missing, and the captain's log ended abruptly 10 days earlier.", tr: "Tek bir filika bile eksilmemişti ve kaptanın seyir defteri 10 gün önce aniden kesilmişti." }
-  },
-  {
-    cat: { en: "HOLLYWOOD & POP CULTURE", tr: "SİNEMA & POPÜLER KÜLTÜR" },
-    q: { en: "Which actor turned down the lead role of Neo in 'The Matrix' to star in 'Wild Wild West' instead?", tr: "'Matrix' filmindeki Neo rolünü reddedip onun yerine 'Vahşi Vahşi Batı' filminde oynamayı seçen aktör kimdir?" },
-    opts: { en: ["Will Smith", "Brad Pitt", "Johnny Depp", "Tom Cruise"], tr: ["Will Smith", "Brad Pitt", "Johnny Depp", "Tom Cruise"] },
-    ans: 0,
-    note: { en: "He later joked that Keanu Reeves was brilliant and he might have messed it up anyway.", tr: "Yıllar sonra Keanu Reeves'in rolü harika oynadığını ve kendisinin muhtemelen batıracağını itiraf etti." }
-  },
-  {
-    cat: { en: "STRANGE HISTORY", tr: "TUHAF TARİH" },
-    q: { en: "In 1932, the Australian military famously went to war—and lost—against which flightless bird?", tr: "1932 yılında Avustralya ordusu hangi uçamayan kuşa karşı resmen savaş açıp başarısız olmuştur?" },
-    opts: { en: ["Emu", "Ostrich", "Cassowary", "Albatross"], tr: ["Emu", "Devekuşu", "Tepeli Devekuşu", "Albatros"] },
-    ans: 0,
-    note: { en: "Soldiers with machine guns couldn't outmaneuver 20,000 birds sprinting across the outback.", tr: "Makineli tüfekli askerler, çölde saatte 50 km hızla koşan 20.000 kuşla baş edemedi." }
-  },
-  {
-    cat: { en: "DEEP SPACE", tr: "DERİN UZAY" },
-    q: { en: "On which planets in our solar system does extreme pressure cause it to literally rain solid diamonds?", tr: "Güneş sistemimizdeki hangi gezegenlerde aşırı basınç nedeniyle gökyüzünden gerçek elmas yağar?" },
-    opts: { en: ["Neptune & Uranus", "Mars & Venus", "Mercury & Pluto", "Saturn & Mars"], tr: ["Neptün ve Uranüs", "Mars ve Venüs", "Merkür ve Plüton", "Satürn ve Mars"] },
-    ans: 0,
-    note: { en: "Intense heat and pressure crush methane gas into pure carbon crystals sinking toward the core.", tr: "Muazzam sıcaklık ve basınç metan gazını saf karbon kristallerine dönüştürerek çekirdeğe yağdırır." }
-  },
-  {
-    cat: { en: "ANCIENT SECRETS", tr: "ANTİK SIRLAR" },
-    q: { en: "Why did ancient Roman concrete structures like the Pantheon grow stronger over 2,000 years instead of crumbling?", tr: "Pantheon gibi antik Roma beton yapıları 2.000 yıl boyunca dağılmak yerine neden giderek daha sağlam hale geldi?" },
-    opts: { en: ["Volcanic ash & seawater reaction", "Hidden iron rods", "Tree resin coating", "Granite dust"], tr: ["Volkanik kül ve deniz suyu tepkimesi", "Gizli demir çubuklar", "Ağaç reçinesi kaplaması", "Granit tozu"] },
-    ans: 0,
-    note: { en: "Seawater seeping into volcanic ash grew interlocking mineral crystals that healed cracks automatically.", tr: "Volkanik küle sızan deniz suyu, çatlakları kendi kendine onaran mineral kristaller oluşturdu." }
-  },
-  {
-    cat: { en: "SILK ROAD LEGACY", tr: "İPEK YOLU MİRASI" },
-    q: { en: "What were the fortified roadside inns built by the Seljuk Empire every 30–40 km to protect Silk Road merchants free of charge?", tr: "Selçuklu Devleti'nin İpek Yolu tüccarlarını ücretsiz korumak için her 30-40 km'de bir inşa ettiği kaleli konaklama yapılarına ne denir?" },
-    opts: { en: ["Caravanserais", "Aqueducts", "Ziggurats", "Citadels"], tr: ["Kervansaray", "Su Kemeri", "Ziggurat", "İç Kale"] },
-    ans: 0,
-    note: { en: "Travelers received free food, baths, medical care, and even shoe repairs for three days regardless of background.", tr: "Yolcular kim olursa olsun 3 gün boyunca ücretsiz yemek, hamam, sağlık ve hatta ayakkabı tamiri hizmeti alırdı." }
-  }
+const QS=[
+{c:"geo",en:"Which US state has the longest coastline?",tr:"ABD'de en uzun kıyı şeridine sahip eyalet hangisidir?",oe:Array.of("Florida","California","Alaska","Hawaii"),ot:Array.of("Florida","Kaliforniya","Alaska","Hawaii"),a:2,ne:"Alaska has over 6,600 miles of coastline.",nt:"Alaska'nın kıyı şeridi 10.600 km'yi aşar."},
+{c:"geo",en:"Which European capital is built across 14 islands?",tr:"14 ada üzerine kurulu Avrupa başkenti hangisidir?",oe:Array.of("Amsterdam","Stockholm","Venice","Copenhagen"),ot:Array.of("Amsterdam","Stockholm","Venedik","Kopenhag"),a:1,ne:"Stockholm is connected by 57 bridges.",nt:"Stockholm 57 köprüyle birbirine bağlanır."},
+{c:"geo",en:"Which river flows through Vienna, Budapest, and Belgrade?",tr:"Viyana, Budapeşte ve Belgrad'dan geçen nehir hangisidir?",oe:Array.of("Rhine","Danube","Elbe","Seine"),ot:Array.of("Ren","Tuna","Elbe","Sen"),a:1,ne:"The Danube passes through 10 countries.",nt:"Tuna Nehri 10 ülkeden geçer."},
+{c:"geo",en:"What is the smallest independent state in the world?",tr:"Dünyanın en küçük bağımsız devleti hangisidir?",oe:Array.of("Monaco","San Marino","Vatican City","Malta"),ot:Array.of("Monako","San Marino","Vatikan","Malta"),a:2,ne:"Vatican City covers just 0.49 sq km.",nt:"Vatikan yalnızca 0.49 km² alan kaplar."},
+{c:"history",en:"Which country gifted the Statue of Liberty to the USA?",tr:"Özgürlük Heykeli'ni ABD'ye hangi ülke hediye etti?",oe:Array.of("UK","France","Spain","Italy"),ot:Array.of("İngiltere","Fransa","İspanya","İtalya"),a:1,ne:"Gifted by France in 1886.",nt:"1886'da Fransa tarafından hediye edildi."},
+{c:"history",en:"In which year did the Berlin Wall fall?",tr:"Berlin Duvarı hangi yılda yıkıldı?",oe:Array.of("1987","1989","1991","1985"),ot:Array.of("1987","1989","1991","1985"),a:1,ne:"It fell on November 9, 1989.",nt:"9 Kasım 1989'da yıkıldı."},
+{c:"history",en:"From which country did the USA buy Alaska in 1867?",tr:"ABD, 1867'de Alaska'yı hangi ülkeden satın aldı?",oe:Array.of("Canada","Russia","UK","Denmark"),ot:Array.of("Kanada","Rusya","İngiltere","Danimarka"),a:1,ne:"Purchased from Russia for $7.2 million.",nt:"Rusya'dan 7.2 milyon dolara satın alındı."},
+{c:"science",en:"What is the only metal liquid at room temperature?",tr:"Oda sıcaklığında sıvı olan tek metal hangisidir?",oe:Array.of("Gallium","Mercury","Lead","Zinc"),ot:Array.of("Galyum","Cıva","Kurşun","Çinko"),a:1,ne:"Mercury freezes at -38.8°C.",nt:"Cıva -38.8°C'de donar."},
+{c:"science",en:"How long does sunlight take to reach Earth?",tr:"Güneş ışığı Dünya'ya ne kadar sürede ulaşır?",oe:Array.of("8 min 20 sec","1 min","45 min","2 sec"),ot:Array.of("8 dk 20 sn","1 dk","45 dk","2 sn"),a:0,ne:"Light travels across 150 million km.",nt:"Işık 150 milyon km mesafe kat eder."},
+{c:"science",en:"What is the chemical symbol for Gold?",tr:"Altın elementinin kimyasal sembolü nedir?",oe:Array.of("Ag","Gd","Au","Go"),ot:Array.of("Ag","Gd","Au","Go"),a:2,ne:"Comes from the Latin word Aurum.",nt:"Latince Aurum kelimesinden gelir."},
+{c:"culture",en:"In which museum is the Mona Lisa displayed?",tr:"Mona Lisa tablosu hangi müzededir?",oe:Array.of("Prado","The Louvre","Uffizi","MoMA"),ot:Array.of("Prado","Louvre","Uffizi","MoMA"),a:1,ne:"Housed in Paris, France.",nt:"Paris'teki Louvre Müzesi'ndedir."},
+{c:"culture",en:"Who painted the ceiling of the Sistine Chapel?",tr:"Sistina Şapeli'nin tavanını kim boyadı?",oe:Array.of("Raphael","Donatello","Michelangelo","Da Vinci"),ot:Array.of("Raphael","Donatello","Michelangelo","Da Vinci"),a:2,ne:"Painted between 1508 and 1512.",nt:"1508-1512 yılları arasında yapıldı."},
+{c:"sports",en:"Which country won the most FIFA World Cups?",tr:"FIFA Dünya Kupası'nı en çok kazanan ülke hangisidir?",oe:Array.of("Germany","Argentina","Brazil","Italy"),ot:Array.of("Almanya","Arjantin","Brezilya","İtalya"),a:2,ne:"Brazil won 5 World Cup titles.",nt:"Brezilya kupayı 5 kez kazandı."},
+{c:"sports",en:"Which Grand Slam is played on grass in London?",tr:"Londra'da çim kortta oynanan Grand Slam hangisidir?",oe:Array.of("Roland Garros","US Open","Wimbledon","Aus Open"),ot:Array.of("Roland Garros","ABD Açık","Wimbledon","Avustralya Açık"),a:2,ne:"Founded in 1877.",nt:"1877 yılında başladı."}
 ];
-let currentStreak = 0;
-let chestStep = 0;
-let timerVal = 20;
-let timerInt = null;
-let currentQ = null;
-let usedIndices = new Array();
-let pendingScrollRelicId = -1;
 
-function setLang(l) {
-  state.lang = l;
-  saveState();
+let st=JSON.parse(localStorage.getItem('n42_rq'))||{lang:(navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en',coins:100,hp:3,sol:0,str:0,jk:{'50':1,time:1,skip:1},rel:Array(RELICS.length).fill(0),seen:Array.of()};
+let cat='all',curQ=null,cStr=0,cStep=0,tVal=20,tInt=null,pendRel=-1,wDeg=0,pz=Array.of(1,2,3,4,5,6,7,8,0);
+
+function save(){localStorage.setItem('n42_rq',JSON.stringify(st));ui();}
+function toggleLang(){st.lang=st.lang==='en'?'tr':'en';save();renderCats();if(document.getElementById('scr-map').classList.contains('active'))renderMap();}
+function show(id){clearInterval(tInt);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');ui();}
+function goHome(){show('scr-home');}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300);}
+
+function ui(){
+const tr=st.lang==='tr';
+document.getElementById('u-hp').textContent=st.hp+'/3';
+document.getElementById('g-hp').textContent=st.hp;
+document.getElementById('u-coin').textContent=st.coins;
+document.getElementById('g-cn').textContent=st.coins;
+document.getElementById('mp-cn').textContent=st.coins;
+document.getElementById('wh-cn').textContent=st.coins;
+document.getElementById('pz-cn').textContent=st.coins;
+document.getElementById('u-str').textContent=st.str;
+document.getElementById('s-rel').textContent=st.rel.filter(x=>x===2).length+'/'+RELICS.length;
+document.getElementById('s-sol').textContent=st.sol;
+document.getElementById('s-rnk').textContent='#'+Math.max(1,500-st.sol*3);
+document.getElementById('s-dot').style.display=st.rel.includes(1)?'block':'none';
+document.getElementById('t-sub').textContent=tr?'Her 3 doğru cevapta Gizemli Sandık kazan!':'Answer 3 questions to unlock Mystery Chests!';
+document.getElementById('b-play').textContent=tr?'▶ OYNA VE SANDIK KAZAN':'▶ PLAY & WIN CHESTS';
+document.getElementById('m-map').textContent=tr?'Gizli Kasalar':'Secret Vaults';
+document.getElementById('m-whl').textContent=tr?'Şans Çarkı':'Fortune Wheel';
+document.getElementById('m-puz').textContent=tr?'3x3 Yapboz':'Wonder Puzzle';
+document.getElementById('m-gft').textContent=tr?'Günlük 2X Kutu':'Daily 2X Box';
+document.getElementById('g-clbl').textContent=tr?'🧰 Gizemli Sandık':'🧰 Mystery Chest';
+Array.of('50','time','skip').forEach(k=>{const el=document.getElementById('j-'+k);if(st.jk[k]>0){el.textContent=st.jk[k];el.classList.remove('ad');}else{el.textContent='🎬';el.classList.add('ad');}});
 }
 
-function updateUI() {
-  const t = I18N[state.lang];
-  document.getElementById('btn-en').classList.toggle('act', state.lang === 'en');
-  document.getElementById('btn-tr').classList.toggle('act', state.lang === 'tr');
-
-  document.getElementById('ui-title').textContent = t.title;
-  document.getElementById('ui-hook').textContent = t.hook;
-  document.getElementById('lbl-streak').textContent = t.streak;
-  document.getElementById('lbl-relics').textContent = t.relics;
-  document.getElementById('lbl-iq').textContent = t.iq;
-  document.getElementById('btn-play').textContent = t.play;
-  document.getElementById('btn-map-txt').textContent = t.mapBtn;
-  document.getElementById('btn-free-txt').textContent = t.freeBtn;
-  document.getElementById('btn-exit').textContent = t.exit;
-  document.getElementById('btn-back').textContent = t.back;
-  document.getElementById('lbl-chest-prog').textContent = t.chestProg;
-  document.getElementById('map-header-title').textContent = t.mapHeader;
-  document.getElementById('map-sub').textContent = t.mapSub;
-
-  document.getElementById('ui-coins').textContent = state.coins;
-  document.getElementById('ui-streak').textContent = state.bestStreak;
-
-  const unlockedCount = state.relics.filter(r => r === 2).length;
-  const sealedCount = state.relics.filter(r => r === 1).length;
-  document.getElementById('ui-relics').textContent = `${unlockedCount} / 6`;
-
-  const iqRanks = ["Top 18%", "Top 12%", "Top 7%", "Top 4%", "Top 2%", "Top 1%", "Grandmaster"];
-  document.getElementById('ui-iq').textContent = iqRanks[unlockedCount] || "Top 1%";
-
-  const badge = document.getElementById('seal-badge');
-  if (sealedCount > 0) {
-    badge.style.display = 'inline-block';
-    badge.textContent = `${sealedCount} ${t.sealedBadge}`;
-  } else {
-    badge.style.display = 'none';
-  }
-
-  ['50', 'time', 'skip'].forEach(k => {
-    const cnt = state.jokers[k];
-    document.getElementById(`cnt-${k}`).textContent = cnt;
-    const btn = document.getElementById(`jk-${k}`);
-    const adLbl = document.getElementById(`ad-${k}`);
-    if (cnt <= 0) {
-      btn.classList.add('empty');
-      adLbl.textContent = t.watchAd;
-    } else {
-      btn.classList.remove('empty');
-      adLbl.textContent = '';
-    }
-  });
+function renderCats(){
+const tr=st.lang==='tr';
+const list=tr?{all:'🌍 Tümü',geo:'🗽 ABD & Avrupa',history:'🏛️ Tarih',science:'🔬 Bilim',culture:'🎭 Kültür',sports:'🏆 Spor'}:{all:'🌍 All',geo:'🗽 USA & Europe',history:'🏛️ History',science:'🔬 Science',culture:'🎭 Culture',sports:'🏆 Sports'};
+const bar=document.getElementById('cat-bar');bar.innerHTML='';
+Object.keys(list).forEach(k=>{const d=document.createElement('div');d.className='chip'+(cat===k?' on':'');d.textContent=list[k];d.onclick=()=>{cat=k;renderCats();};bar.appendChild(d);});
 }
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+function startGame(){
+if(st.hp<=0){refillHearts();return;}
+cStr=0;cStep=0;
+document.getElementById('g-ccnt').textContent='0 / 3';
+document.getElementById('g-cfill').style.width='0%';
+show('scr-game');nextQ();
 }
 
-function showToast(title, msg) {
-  const el = document.getElementById('toast');
-  document.getElementById('toast-t').textContent = title;
-  document.getElementById('toast-p').textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2600);
+function nextQ(){
+clearInterval(tInt);
+document.getElementById('g-note').classList.remove('show');
+let pool=QS.map((q,i)=>({q,i})).filter(x=>cat==='all'||x.q.c===cat);
+let avail=pool.filter(x=>!st.seen.includes(x.i));
+if(!avail.length){st.seen=Array.of();avail=pool;}
+const pick=avail[Math.floor(Math.random()*avail.length)];
+curQ=pick.q;st.seen.push(pick.i);save();
+const tr=st.lang==='tr';
+document.getElementById('g-cat').textContent=curQ.c.toUpperCase();
+document.getElementById('g-q').textContent=tr?curQ.tr:curQ.en;
+const wrap=document.getElementById('g-opts');wrap.innerHTML='';
+const L=Array.of('A','B','C','D');
+(tr?curQ.ot:curQ.oe).forEach((tx,ix)=>{
+const b=document.createElement('button');b.className='opt';
+b.innerHTML=`<b style="color:var(--gold)">${L[ix]}</b> <span>${tx}</span>`;
+b.onclick=()=>ans(ix,b);wrap.appendChild(b);
+});
+tVal=20;const te=document.getElementById('g-tm');te.textContent=tVal;te.classList.remove('bad');
+tInt=setInterval(()=>{tVal--;te.textContent=tVal;if(tVal<=5)te.classList.add('bad');if(tVal<=0){clearInterval(tInt);fail();}},1000);
 }
 
-function startGame() {
-  currentStreak = 0;
-  chestStep = 0;
-  showScreen('scr-game');
-  nextQuestion();
+function ans(ix,btn){
+clearInterval(tInt);
+const all=document.querySelectorAll('.opt');all.forEach(o=>o.style.pointerEvents='none');
+const tr=st.lang==='tr';
+if(ix===curQ.a){
+btn.classList.add('ok');cStr++;cStep++;st.sol++;st.coins+=15;
+if(cStr>st.str)st.str=cStr;save();
+const n=document.getElementById('g-note');n.textContent='💡 '+(tr?curQ.nt:curQ.ne);n.classList.add('show');
+document.getElementById('g-ccnt').textContent=cStep+' / 3';
+document.getElementById('g-cfill').style.width=(cStep/3*100)+'%';
+setTimeout(()=>{if(cStep>=3){cStep=0;document.getElementById('g-ccnt').textContent='0 / 3';document.getElementById('g-cfill').style.width='0%';openChest();}else nextQ();},1400);
+}else{btn.classList.add('no');all[curQ.a].classList.add('ok');setTimeout(fail,1000);}
 }
 
-function goHome() {
-  clearInterval(timerInt);
-  updateUI();
-  showScreen('scr-home');
+function fail(){if(st.hp>0)st.hp--;save();document.getElementById('mod-fail').classList.add('show');}
+function endRun(){document.getElementById('mod-fail').classList.remove('show');goHome();}
+
+function joker(k){
+if(st.jk[k]<=0){adReward(k);return;}
+st.jk[k]--;save();
+if(k==='50'){const o=Array.from(document.querySelectorAll('.opt'));let w=o.map((_,i)=>i).filter(i=>i!==curQ.a).sort(()=>Math.random()-.5);o[w.at(0)].classList.add('hide');o[w.at(1)].classList.add('hide');}
+else if(k==='time'){tVal+=15;document.getElementById('g-tm').textContent=tVal;document.getElementById('g-tm').classList.remove('bad');}
+else nextQ();
 }
 
-function nextQuestion() {
-  clearInterval(timerInt);
-  document.getElementById('g-note').classList.remove('show');
-  document.getElementById('g-streak').textContent = currentStreak;
-  document.getElementById('g-chest-count').textContent = `${chestStep} / 3`;
-  document.getElementById('g-chest-fill').style.width = `${(chestStep / 3) * 100}%`;
+function hintAd(){playAd(()=>{const n=document.getElementById('g-note');n.textContent='🔍 '+(st.lang==='tr'?curQ.nt:curQ.ne);n.classList.add('show');});}
 
-  if (usedIndices.length >= QUESTIONS.length) usedIndices = new Array();
-  let idx;
-  do { idx = Math.floor(Math.random() * QUESTIONS.length); } while (usedIndices.includes(idx));
-  usedIndices.push(idx);
-  currentQ = QUESTIONS[idx];
-
-  const l = state.lang;
-  document.getElementById('g-cat').textContent = currentQ.cat[l];
-  document.getElementById('g-q').textContent = currentQ.q[l];
-
-  const optsWrap = document.getElementById('g-opts');
-  optsWrap.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-  currentQ.opts[l].forEach((txt, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt';
-    b.innerHTML = `<b>${letters[i]}</b> <span>${txt}</span>`;
-    b.onclick = () => handleAnswer(i, b);
-    optsWrap.appendChild(b);
-  });
-
-  timerVal = 20;
-  const tEl = document.getElementById('g-timer');
-  tEl.textContent = timerVal;
-  tEl.classList.remove('danger');
-  timerInt = setInterval(() => {
-    timerVal--;
-    tEl.textContent = timerVal;
-    if (timerVal <= 5) tEl.classList.add('danger');
-    if (timerVal <= 0) {
-      clearInterval(timerInt);
-      triggerFail();
-    }
-  }, 1000);
-}
-function handleAnswer(idx, btnEl) {
-  clearInterval(timerInt);
-  const allOpts = document.querySelectorAll('.opt');
-  allOpts.forEach(o => o.style.pointerEvents = 'none');
-
-  const l = state.lang;
-  if (idx === currentQ.ans) {
-    btnEl.classList.add('ok');
-    currentStreak++;
-    chestStep++;
-    state.coins += 15;
-    if (currentStreak > state.bestStreak) state.bestStreak = currentStreak;
-    saveState();
-
-    const noteEl = document.getElementById('g-note');
-    noteEl.textContent = "💡 " + currentQ.note[l];
-    noteEl.classList.add('show');
-
-    document.getElementById('g-chest-count').textContent = `${chestStep} / 3`;
-    document.getElementById('g-chest-fill').style.width = `${(chestStep / 3) * 100}%`;
-
-    setTimeout(() => {
-      if (chestStep >= 3) {
-        chestStep = 0;
-        openMysteryChest();
-      } else {
-        nextQuestion();
-      }
-    }, 1500);
-  } else {
-    btnEl.classList.add('no');
-    allOpts[currentQ.ans].classList.add('ok');
-    setTimeout(() => triggerFail(), 1100);
-  }
+function openChest(){
+document.getElementById('ch-ico').textContent='🧰';document.getElementById('ch-msg').style.display='block';document.getElementById('ch-rew').style.display='none';
+document.getElementById('mod-chest').classList.add('show');
+setTimeout(()=>{
+document.getElementById('ch-ico').textContent='✨';document.getElementById('ch-msg').style.display='none';
+st.coins+=50;const nx=st.rel.indexOf(0);if(nx!==-1){st.rel[nx]=1;pendRel=nx;}else pendRel=-1;save();
+document.getElementById('ch-rew').style.display='block';
+},1500);
 }
 
-function useJoker(type) {
-  if (state.jokers[type] <= 0) {
-    watchAdReward(type);
-    return;
-  }
-  state.jokers[type]--;
-  saveState();
+function breakChestSeal(){
+document.getElementById('mod-chest').classList.remove('show');
+if(pendRel!==-1)breakSeal(pendRel,true);
+else playAd(()=>{st.coins+=100;save();toast('+100 🪙 Bonus!');nextQ();});
+}
+function closeChest(){document.getElementById('mod-chest').classList.remove('show');nextQ();}
 
-  if (type === '50') {
-    const opts = Array.from(document.querySelectorAll('.opt'));
-    let wrong = opts.map((_, i) => i).filter(i => i !== currentQ.ans);
-    wrong.sort(() => Math.random() - 0.5);
-    opts[wrong.at(0)].classList.add('hide');
-    opts[wrong.at(1)].classList.add('hide');
-  } else if (type === 'time') {
-    timerVal += 15;
-    document.getElementById('g-timer').textContent = timerVal;
-    document.getElementById('g-timer').classList.remove('danger');
-  } else if (type === 'skip') {
-    nextQuestion();
-  }
+function openMap(){renderMap();show('scr-map');}
+function renderMap(){
+const l=st.lang,box=document.getElementById('map-list');box.innerHTML='';
+RELICS.forEach((r,i)=>{
+const v=st.rel[i],d=document.createElement('div');d.className='relic '+(v===2?'open':v===1?'sealed':'');
+if(v===2)d.innerHTML=`<b>🏛️ ${r[l].t}</b><div style="font-size:11px;color:var(--gold)">${r[l].l}</div><p style="font-size:12px;color:#cbd5e1;margin-top:4px">${r[l].d}</p>`;
+else if(v===1)d.innerHTML=`<b>📜 ??? (SEALED)</b><div style="font-size:11px;color:var(--gold)">${r[l].l}</div><button class="btn-ad" onclick="breakSeal(${i},false)">🎬 WATCH VIDEO TO UNLOCK (+100 🪙)</button>`;
+else d.innerHTML=`<b style="color:var(--muted)">🔒 Hidden Vault #${i+1}</b><div style="font-size:11px;color:var(--muted)">Win Mystery Chests to discover</div>`;
+box.appendChild(d);
+});
 }
 
-function openMysteryChest() {
-  const t = I18N[state.lang];
-  document.getElementById('ch-sub').textContent = t.chSub;
-  document.getElementById('ch-title').textContent = t.chTitle;
-  document.getElementById('ch-desc').textContent = t.chWait;
-  document.getElementById('ch-icon').textContent = "🧰";
-  document.getElementById('ch-icon').classList.add('chest-tremble');
-  document.getElementById('ch-reward-box').style.display = 'none';
-  document.getElementById('mod-chest').classList.add('show');
+function playAd(cb){toast(st.lang==='tr'?'🎬 Ödüllü Video Oynatılıyor...':'🎬 Playing Rewarded Video...');setTimeout(cb,1400);}
+function breakSeal(i,res){playAd(()=>{st.rel[i]=2;st.coins+=100;save();toast('🏛️ '+RELICS[i][st.lang].t+' (+100 🪙)');if(res)nextQ();else renderMap();});}
+function refillHearts(){playAd(()=>{st.hp=3;save();toast('❤️ 3/3 Hearts Refilled!');});}
+function adReward(k){playAd(()=>{if(k==='revive'){st.hp=Math.max(1,st.hp);save();document.getElementById('mod-fail').classList.remove('show');nextQ();}else{st.jk[k]++;save();toast('🎁 +1 Joker!');}});}
+function dailyGift(){playAd(()=>{st.coins+=200;st.jk['50']++;st.jk.time++;st.jk.skip++;save();toast('🎁 +200 🪙 & +3 Jokers!');});}
 
-  setTimeout(() => {
-    document.getElementById('ch-icon').classList.remove('chest-tremble');
-    document.getElementById('ch-icon').textContent = "✨";
-    document.getElementById('ch-desc').style.display = 'none';
-
-    state.coins += 50;
-    const nextLocked = state.relics.findIndex(r => r === 0);
-    if (nextLocked !== -1) {
-      state.relics[nextLocked] = 1;
-      pendingScrollRelicId = nextLocked;
-    } else {
-      pendingScrollRelicId = -1;
-    }
-    saveState();
-
-    document.getElementById('ch-rew-name').textContent = t.chFound;
-    document.getElementById('ch-rew-desc').textContent = t.chFoundDesc;
-    document.getElementById('ch-action-btn').textContent = t.chBreak;
-    document.getElementById('ch-later-btn').textContent = t.chLater;
-    document.getElementById('ch-reward-box').style.display = 'block';
-  }, 2600);
+function openWheel(){show('scr-wheel');}
+function spinWheel(){
+const b=document.getElementById('whl-btn');b.disabled=true;
+playAd(()=>{
+const rew=Array.of(100,250,75,150,200,125);const ix=Math.floor(Math.random()*6);wDeg+=1440+ix*60;document.getElementById('whl-disc').style.transform=`rotate(${wDeg}deg)`;
+setTimeout(()=>{st.coins+=rew[ix];save();toast('🎉 WON +'+rew[ix]+' 🪙');b.disabled=false;},3100);
+});
 }
 
-function claimChestScroll() {
-  document.getElementById('mod-chest').classList.remove('show');
-  document.getElementById('ch-desc').style.display = 'block';
-  if (pendingScrollRelicId !== -1) {
-    breakSealWithAd(pendingScrollRelicId, true);
-  } else {
-    nextQuestion();
-  }
+function openPuzzle(){initPz();show('scr-puzzle');}
+function initPz(){
+pz=Array.of(1,2,3,4,5,6,7,8,0);
+for(let i=0;i<30;i++){const e=pz.indexOf(0),m=moves(e),r=m[Math.floor(Math.random()*m.length)];[pz[e],pz[r]]=[pz[r],pz[e]];}
+renderPz();
 }
-
-function closeChestModal() {
-  document.getElementById('mod-chest').classList.remove('show');
-  document.getElementById('ch-desc').style.display = 'block';
-  nextQuestion();
+function moves(e){const m=Array.of(),r=Math.floor(e/3),c=e%3;if(r>0)m.push(e-3);if(r<2)m.push(e+3);if(c>0)m.push(e-1);if(c<2)m.push(e+1);return m;}
+function renderPz(){
+const g=document.getElementById('pz-grid');g.innerHTML='';
+const ic=Array.of('','🗽','🗼','🏛️','🏰','🌉','🗿','⛩️','🎡');
+pz.forEach((v,i)=>{const t=document.createElement('div');t.className='tile'+(v===0?' empty':'');if(v){t.innerHTML=`<span>${ic[v]}</span><small style="font-size:11px;color:var(--gold)">${v}</small>`;t.onclick=()=>mvPz(i);}g.appendChild(t);});
 }
+function mvPz(i){const e=pz.indexOf(0);if(moves(e).includes(i)){[pz[e],pz[i]]=[pz[i],pz[e]];renderPz();if(pz.join(',')==='1,2,3,4,5,6,7,8,0'){st.coins+=150;save();toast('🧩 SOLVED +150 🪙');}}}
+function autoPuzzle(){playAd(()=>{pz=Array.of(1,2,3,4,5,6,7,8,0);renderPz();st.coins+=150;save();toast('🧩 AUTO-SOLVED +150 🪙');});}
 
-function openMap() {
-  renderMap();
-  showScreen('scr-map');
-}
-
-function renderMap() {
-  const l = state.lang;
-  const t = I18N[l];
-  const list = document.getElementById('map-list');
-  list.innerHTML = '';
-
-  RELICS_DATA.forEach((item, idx) => {
-    const status = state.relics[idx];
-    const card = document.createElement('div');
-    card.className = 'relic-card ' + (status === 2 ? 'unlocked' : (status === 1 ? 'sealed' : ''));
-
-    if (status === 2) {
-      card.innerHTML = `<div class="relic-head"><span class="relic-title">🏛️ ${item[l].title}</span><span style="font-size:11px;color:#4ade80;font-weight:800">✓ UNLOCKED</span></div><div class="relic-loc">${item[l].loc}</div><div class="relic-desc">${item[l].desc}</div>`;
-    } else if (status === 1) {
-      card.innerHTML = `<div class="relic-head"><span class="relic-title">📜 ??? (${t.sealedBadge})</span><span style="font-size:11px;color:#fbbf24;font-weight:800">WAX SEALED</span></div><div class="relic-loc">${item[l].loc}</div><button class="btn-ad" onclick="breakSealWithAd(${idx}, false)">${t.chBreak}</button>`;
-    } else {
-      card.innerHTML = `<div class="relic-head"><span class="relic-title" style="color:#64748b">🔒 ${l === 'en' ? 'Hidden Chamber #' + (idx+1) : 'Gizli Oda #' + (idx+1)}</span></div><div class="relic-loc">${t.lockedHint}</div>`;
-    }
-    list.appendChild(card);
-  });
-}
-
-function showRewardedAd(onComplete) {
-  const msg = state.lang === 'en' ? "Playing Rewarded Video..." : "Ödüllü Video Oynatılıyor...";
-  showToast("🎬 AD", msg);
-  setTimeout(() => {
-    onComplete();
-  }, 1400);
-}
-
-function breakSealWithAd(relicIdx, returnToGame) {
-  showRewardedAd(() => {
-    state.relics[relicIdx] = 2;
-    state.coins += 100;
-    saveState();
-    const relic = RELICS_DATA[relicIdx][state.lang];
-    showToast("🏛️ " + relic.title, "+100 🪙");
-    if (returnToGame) {
-      openMap();
-    } else {
-      renderMap();
-    }
-  });
-}
-
-function watchAdReward(rewardType) {
-  showRewardedAd(() => {
-    if (rewardType === 'revive') {
-      document.getElementById('mod-fail').classList.remove('show');
-      nextQuestion();
-    } else {
-      state.jokers[rewardType]++;
-      saveState();
-      showToast("🎁 +1 Joker", state.lang === 'en' ? "Lifeline restored!" : "Joker eklendi!");
-    }
-  });
-}
-
-function openStore() {
-  showRewardedAd(() => {
-    state.jokers['50']++;
-    state.jokers['time']++;
-    state.jokers['skip']++;
-    saveState();
-    showToast("🎁 +3 Jokers", state.lang === 'en' ? "All lifelines refilled!" : "Tüm jokerler yenilendi!");
-  });
-}
-
-function triggerFail() {
-  const t = I18N[state.lang];
-  document.getElementById('fl-title').textContent = t.flTitle;
-  document.getElementById('fl-desc').textContent = t.flDesc;
-  document.getElementById('fl-revive').textContent = t.flRevive;
-  document.getElementById('fl-end').textContent = t.flEnd;
-  document.getElementById('mod-fail').classList.add('show');
-}
-
-function endRun() {
-  document.getElementById('mod-fail').classList.remove('show');
-  goHome();
-}
-
-updateUI();
+renderCats();ui();
+setTimeout(()=>show('scr-home'),1400);
 </script>
 </body>
 </html>
