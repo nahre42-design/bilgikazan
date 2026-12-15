@@ -575,7 +575,8 @@ function startGame(cat){
   if(st.hp<=0){showModal('❤️','Canın Kalmadı!','Canını ücretsiz yenileyip hemen devam edebilirsin.',()=>refillHp());return;}
   curCat=cat||'ALL';showScr('s-game');nextQ();
 }
-function nextQ(){
+function nextQ(){try{
+
   locked=false;dblActive=false;
   document.getElementById('g-note').style.display='none';
   let pool=DB.map((x,i)=>({...x,id:i})).filter(x=>curCat==='ALL'||x.c===curCat);
@@ -602,7 +603,8 @@ function nextQ(){
   timer=setInterval(()=>{
     sec--;document.getElementById('g-tm').textContent='⏱️ '+sec;
     if(sec<=0){clearInterval(timer);timeOut();}
-  },1000);
+  },1000);}catch(err){alert("Hata: "+err.message);}
+
 }
 
 function answer(btn,isOk){
