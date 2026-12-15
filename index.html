@@ -494,6 +494,7 @@ let st=JSON.parse(localStorage.getItem('bk_nahre42'))||{
   coin:250,hp:5,pts:0,ok:0,tot:0,streak:0,best:0,chest:0,snd:true,
   jk:{'50':2,tm:2,dbl:1,sk:1}
 };
+if(!st.jk)st.jk={'50':2,tm:2,dbl:1,sk:1};if(typeof st.hp!=='number'||isNaN(st.hp))st.hp=5;if(typeof st.coin!=='number'||isNaN(st.coin))st.coin=250;if(typeof st.pts!=='number'||isNaN(st.pts))st.pts=0;if(typeof st.best!=='number'||isNaN(st.best))st.best=0;if(typeof st.chest!=='number'||isNaN(st.chest))st.chest=0;
 
 let curCat='ALL',curQ=null,timer=null,sec=20,locked=false,usedIds=[],deg=0,dblActive=false,puzArr=[],puzSel=null;
 
