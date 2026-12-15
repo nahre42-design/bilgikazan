@@ -753,5 +753,215 @@ function closeMod(){document.getElementById('modal').classList.remove('on');}
 
 renderUI();
 </script>
+<script>
+const INFO_CARDS_50=[
+  "🏛️ Anadolu Selçuklu Devleti'ne 200 yılı aşkın süre başkentlik yapan Konya, tarihte 'Darü'l-Mülk' (Başkentler Şehri) unvanıyla anılırdı.",
+  "🌍 Dünya üzerindeki oksijenin yaklaşık %70'i yağmur ormanlarından değil, okyanuslardaki mikroskobik planktonlardan üretilir.",
+  "🔬 İnsan beyninde yaklaşık 86 milyar sinir hücresi vardır ve bu hücrelerin oluşturduğu bağlantı sayısı Samanyolu'ndaki yıldızlardan fazladır.",
+  "🕌 Mimar Sinan'ın 'ustalık eserim' dediği Edirne Selimiye Camii'nin 31,25 metrelik devasa kubbesi tek bir merkezi destekle ayakta durur.",
+  "🐝 Bir bal arısı hayatı boyunca yalnızca bir çay kaşığının 12'de 1'i kadar bal üretebilir; 1 kavanoz bal için binlerce arı milyonlarca çiçeğe konar.",
+  "🌌 Güneş ışınlarının Dünya'ya ulaşması ortalama 8 dakika 20 saniye sürer; yani Güneş'e baktığımızda onun 8 dakika önceki halini görürüz.",
+  "📜 Tarihte bilinen ilk yazılı barış antlaşması olan Kadeş Antlaşması'nın orijinal kil tableti İstanbul Arkeoloji Müzesi'nde sergilenmektedir.",
+  "🏔️ Dünyanın en derin noktası olan Mariana Çukuru 11.034 metre derinliğindedir; Everest Dağı'nı içine koysanız zirvesi 2 km su altında kalır.",
+  "🐙 Ahtapotların üç kalbi, dokuz beyni ve demir yerine bakır bazlı olduğu için mavi renkte akan kanı vardır.",
+  "⚔️ Sultan Alparslan'ın 1071 Malazgirt Zaferi'nde uyguladığı 'Turan Taktiği' (Sahte Ricat), kendisinden katbekat büyük orduları kuşatıp yenmesini sağlamıştır.",
+  "🧭 Piri Reis'in 1513 yılında ceylan derisi üzerine çizdiği dünya haritası, Amerika kıtasının kıyılarını o dönemdeki en yüksek doğrulukla gösteren eserdir.",
+  "💎 Satürn ve Jüpiter gezegenlerinin atmosferindeki yüksek basınç ve şimşekler, karbon gazını sıkıştırarak gökyüzünden elmas yağmurları yağdırır.",
+  "🌺 Dünyanın en büyük çiçeği olan Rafflesia Arnoldii, 1 metre çapa ve 11 kilogram ağırlığa ulaşabilir.",
+  "🦅 Altın kartallar saatte 320 kilometre hıza ulaşarak dalış yapabilir ve 3 kilometre uzaktaki bir tavşanı net olarak görebilir.",
+  "🏰 Göbeklitepe, Mısır Piramitleri'nden tam 7.500 yıl, İngiltere'deki Stonehenge'den ise 7.000 yıl daha eskidir.",
+  "🌊 Ölü Deniz (Lut Gölü) o kadar tuzludur ki insanlar hiçbir çaba harcamadan suyun üzerinde kitap okuyarak batmadan durabilir.",
+  "🧠 İnsan vücudundaki tüm kan damarları uç uca eklense Dünya'nın etrafını yaklaşık 2,5 kez dolanacak uzunluğa (100.000 km) ulaşır.",
+  "❄️ Kar tanelerinin hiçbirinin şekli diğerine benzemez; her bir kristal havadaki sıcaklık ve neme göre 6 köşeli eşsiz bir sanat eseri gibi oluşur.",
+  "🕰️ El-Cezeri'nin 12. yüzyılda Artuklu Sarayı için yaptığı suyla çalışan 'Filli Saat', modern robotik ve sibernetiğin atası kabul edilir.",
+  "🐋 Mavi balinanın kalbi küçük bir otomobil büyüklüğündedir ve kalp atışları 3 kilometre uzaklıktan bile duyulabilir.",
+  "🍯 Gerçek doğal bal asla bozulmaz; Mısır piramitlerinde bulunan 3.000 yıllık bal kavanozlarının hâlâ yenilebilir durumda olduğu görülmüştür.",
+  "🌋 Venüs gezegeni Güneş'e ikinci sırada olmasına rağmen kalın karbondioksit bulutları yüzünden 465 °C sıcaklıkla Güneş sisteminin en sıcak gezegenidir.",
+  "🦉 Baykuşların göz küreleri hareket etmez; bu yüzden çevrelerini görebilmek için kafalarını 270 derece döndürebilirler.",
+  "📚 İskenderiye Kütüphanesi antik dünyanın en büyük bilgi merkeziydi; şehre gelen her gemideki kitaplara el konulup kopyası çıkarılırdı.",
+  "⚡ Bir yıldırım çaktığında çevresindeki havayı yaklaşık 30.000 °C'ye kadar ısıtır; bu sıcaklık Güneş'in yüzey sıcaklığının 5 katıdır.",
+  "🐬 Yunuslar uyurken beyinlerinin sadece yarısını kapatır; diğer yarısı nefes almalarını ve tehlikelere karşı uyanık kalmalarını sağlar.",
+  "🎨 Mona Lisa tablosunun kaşları ve kirpikleri yoktur; Rönesans döneminde kaşları tamamen almak soyluluk ve güzellik göstergesi sayılırdı.",
+  "🌵 Saguaro kaktüsleri çölde 200 yıla kadar yaşayabilir ve yağmur yağdığında gövdelerinde 3.000 litreye kadar su depolayabilir.",
+  "🧲 Dünya'nın çekirdeğindeki erimiş demir ve nikel hareketleri devasa bir manyetik alan oluşturarak bizi Güneş'in ölümcül radyasyonundan korur.",
+  "🐎 Atlar ayakta uyuyabilir çünkü bacak kemiklerinde eklemlerini kilitleyen ve kas gücü harcamadan ayakta durmalarını sağlayan özel bağlar vardır.",
+  "🏛️ Roma'daki Kolezyum'un inşası 8 yıl sürmüş ve açılışında arenanın içi suyla doldurularak gerçek gemilerle deniz savaşları canlandırılmıştır.",
+  "🦋 Kelebekler tat alma duyularını ayaklarının altındaki alıcılarla kullanır; bir yaprağa konduklarında onun yenilebilir olup olmadığını hemen anlarlar.",
+  "🌙 Ay her yıl Dünya'dan yaklaşık 3,8 santimetre uzaklaşmaktadır; milyarlarca yıl önce Ay gökyüzünde şimdikinden çok daha büyük görünüyordu.",
+  "🍵 Dünyada sudan sonra en çok tüketilen içecek çaydır ve Türkiye kişi başına düşen çay tüketiminde dünya birincisidir.",
+  "🦒 Zürafaların boyunları 2 metreyi bulsa da tıpkı insanlar gibi boyunlarında sadece 7 adet omur kemiği bulunur.",
+  "🔭 Hubble Uzay Teleskobu'nun çektiği 'Derin Uzay' fotoğrafında, gökyüzünde bir toplu iğne başı kadar küçük bir alanda bile 10.000 galaksi görülmüştür.",
+  "🎻 Stradivarius kemanlarının eşsiz ses sırrının, 17. yüzyıldaki 'Küçük Buzul Çağı'nda yavaş büyüyen ağaçların sıkı lif yapısından geldiği düşünülmektedir.",
+  "🐧 İmparator penguenler dondurucu Antarktika kışında yumurtalarını ayaklarının üzerinde taşır ve vücut ısılarıyla 65 gün boyunca korur.",
+  "🗝️ Osmanlı mimarisinde cami ve han duvarlarına yapılan 'Kuş Evleri', ecdadın hayvanlara duyduğu merhametin taşlara işlenmiş halidir.",
+  "🚀 Uluslararası Uzay İstasyonu (ISS) saatte 28.000 km hızla Dünya etrafında döner; astronotlar 24 saat içinde 16 kez gün doğumu görür.",
+  "🐘 Filler birbirlerini kilometrelerce uzaktan ayak tabanlarıyla yerdeki titreşimleri hissederek duyabilir ve iletişim kurabilirler.",
+  "📜 Kağıdın mucidi Çinli Cai Lun, MS 105 yılında ağaç kabuğu, kenevir ve balık ağlarını ezerek modern kağıdın temelini atmıştır.",
+  "🌊 Bermuda Şeytan Üçgeni bölgesindeki ani gemi ve uçak kayıplarının en büyük bilimsel nedeninin deniz tabanından yükselen metan gazı patlamaları olduğu düşünülmektedir.",
+  "🦎 Bukalemunlar renklerini sadece gizlenmek için değil, ruh hallerini, vücut ısılarını ve diğer bukalemunlara mesaj vermek için de değiştirir.",
+  "👑 Fatih Sultan Mehmet 21 yaşında İstanbul'u fethettiğinde Türkçe, Arapça, Farsça, Latince, Yunanca ve Sırpça olmak üzere 6 dili akıcı konuşabiliyordu.",
+  "🪐 Satürn gezegeninin yoğunluğu sudan bile düşüktür; gezegeni sığdırabilecek dev bir okyanus olsaydı Satürn suyun üzerinde yüzerdi.",
+  "🎵 Mozart ilk bestesini henüz 5 yaşındayken yapmış, 600'den fazla ölümsüz esere imza atmıştır.",
+  "🌿 Bambu bitkisi dünyanın en hızlı büyüyen bitkisidir; bazı türleri uygun şartlarda günde 90 santimetreye kadar uzayabilir.",
+  "🧭 Vikingler pusula icat edilmeden önce bulutlu havalarda bile Güneş'in yerini bulabilmek için ışığı kıran 'Güneş Taşı' (İzlanda spatı) kullanırlardı.",
+  "🏆 BilgiKazan Sırrı: Düzenli bilgi yarışması çözen ve yeni bilgiler öğrenen beyinlerde hafıza kapasitesi %35'e kadar artış gösterir!"
+];
+</script>
+ <script>
+// 1. 50 ADET TEK TEK AÇILAN SIR & BİLGİ KARTLARI
+let cardIdx=0,readCards=JSON.parse(localStorage.getItem('bk_rcards'))||[];
+openCards=function(){
+  showScr('s-cards');
+  const box=document.getElementById('s-cards');
+  box.innerHTML=`
+    <div class="top-nav"><button class="mini-btn" onclick="goHome()">← Menü</button><b style="color:#fde047">GİZEMLİ SIR KARTLARI</b><span style="color:#38bdf8;font-weight:900" id="c-cnt">1 / 50</span></div>
+    <div class="q-card" style="margin:auto 0;padding:22px 16px;min-height:250px;display:flex;flex-direction:column;justify-content:center;border:2px solid #38bdf8;box-shadow:0 0 22px rgba(56,189,248,.3);position:relative">
+      <div style="font-size:42px;margin-bottom:10px" id="c-ic">📜</div>
+      <div style="font-size:12px;color:#fde047;font-weight:900;letter-spacing:1px;margin-bottom:8px" id="c-tag">SIR KARTI #1</div>
+      <div style="font-size:15px;line-height:1.55;color:#f8fafc;font-weight:600" id="c-txt"></div>
+      <div style="font-size:11px;color:#22c55e;margin-top:12px;font-weight:800" id="c-rew"></div>
+    </div>
+    <div class="row2" style="margin-top:auto">
+      <button class="g-btn" onclick="moveCard(-1)">◀ ÖNCEKİ</button>
+      <button class="g-btn main" onclick="moveCard(1)">SONRAKİ KART ▶</button>
+    </div>`;
+  renderCard();
+};
+function moveCard(d){
+  beep(550,70);
+  cardIdx=(cardIdx+d+INFO_CARDS_50.length)%INFO_CARDS_50.length;
+  renderCard();
+}
+function renderCard(){
+  document.getElementById('c-cnt').textContent=(cardIdx+1)+' / '+INFO_CARDS_50.length;
+  document.getElementById('c-tag').textContent='GİZEMLİ BİLGİ KARTI #'+(cardIdx+1);
+  document.getElementById('c-txt').textContent=INFO_CARDS_50[cardIdx];
+  if(!readCards.includes(cardIdx)){
+    readCards.push(cardIdx);
+    localStorage.setItem('bk_rcards',JSON.stringify(readCards));
+    st.coin+=10;save();
+    document.getElementById('c-rew').textContent='✨ İlk Kez Keşfedildi: +10 Altın Kazandın!';
+  }else{
+    document.getElementById('c-rew').textContent='✅ Keşfedilmiş Bilgi Kartı';
+  }
+}
+
+// 2. KADEMELİ SULTAN HAZİNESİ & SÜRPRİZLİ SANDIKLAR
+let claimedTiers=JSON.parse(localStorage.getItem('bk_tiers'))||[];
+const SULTAN_TIERS=[
+  {id:1,pts:300,name:"🥈 Gümüş Kese",desc:"+250 Altın & +1 Adet 50/50",fn:()=>{st.coin+=250;st.jk['50']++;}},
+  {id:2,pts:1000,name:"💚 Zümrüt Sandık",desc:"+600 Altın & +2 Can",fn:()=>{st.coin+=600;st.hp+=2;}},
+  {id:3,pts:2500,name:"👑 Kraliyet Tacı",desc:"+1200 Altın & +2 Adet 2x Puan",fn:()=>{st.coin+=1200;st.jk.dbl+=2;}},
+  {id:4,pts:5000,name:"🔥 Efsanevi Sultan Hazinesi",desc:"+3000 Altın & Tüm Jokerlerden +3",fn:()=>{st.coin+=3000;st.jk['50']+=3;st.jk.tm+=3;st.jk.dbl+=3;st.jk.sk+=3;}}
+];
+
+const oldOpenVault=openVault;
+openVault=function(){
+  oldOpenVault();
+  const vScr=document.getElementById('s-vault');
+  if(!document.getElementById('sultan-box')){
+    const div=document.createElement('div');
+    div.id='sultan-box';div.className='q-card';div.style.padding='11px';div.style.borderColor='#fbbf24';
+    vScr.insertBefore(div,vScr.children[1]);
+  }
+  renderSultanTiers();
+};
+function renderSultanTiers(){
+  const box=document.getElementById('sultan-box');
+  if(!box)return;
+  box.innerHTML=`<div style="font-size:13px;font-weight:900;margin-bottom:7px;color:#fde047">👑 SULTAN HAZİNESİ (PUANIN: ${st.pts})</div>`+
+  SULTAN_TIERS.map(t=>{
+    let done=claimedTiers.includes(t.id);
+    let ready=st.pts>=t.pts&&!done;
+    let btn=done?`<span style="color:#22c55e;font-weight:800;font-size:12px">✅ Alındı</span>`:
+      ready?`<button class="mini-btn" style="background:#16a34a;color:#fff;border-color:#22c55e" onclick="claimTier(${t.id})">🎁 AÇ!</button>`:
+      `<span style="color:#94a3b8;font-size:11.5px">🔒 ${t.pts} Puan</span>`;
+    return `<div class="vault-item"><div><b>${t.name}</b><br><small style="color:#cbd5e1">${t.desc}</small></div>${btn}</div>`;
+  }).join('');
+}
+function claimTier(id){
+  const t=SULTAN_TIERS.find(x=>x.id===id);
+  if(!t||claimedTiers.includes(id)||st.pts<t.pts)return;
+  claimedTiers.push(id);localStorage.setItem('bk_tiers',JSON.stringify(claimedTiers));
+  t.fn();save();beep(900,300);renderSultanTiers();
+  showModal('👑',t.name+' Açıldı!',`Tebrikler! Puan hedefine ulaştın ve ${t.desc} kazandın!`);
+}
+
+openSecretChest=function(type,cost){
+  if(st.coin<cost){toast('Yetersiz Altın!');return;}
+  st.coin-=cost;save();
+  const pool=type==='bronz'?[
+    {ic:'💰',t:'Bronz Sürpriz: Altın Kesesi!',d:'Şansına tam +300 Altın çıktı!',fn:()=>{st.coin+=300;}},
+    {ic:'🃏',t:'Bronz Sürpriz: Usta Joker!',d:'+2 Adet 50/50 ve +1 Adet +15sn Jokeri çıktı!',fn:()=>{st.jk['50']+=2;st.jk.tm++;}},
+    {ic:'❤️',t:'Bronz Sürpriz: Can İksiri!',d:'+3 Can ve +100 Altın çıktı!',fn:()=>{st.hp+=3;st.coin+=100;}}
+  ]:[
+    {ic:'💎',t:'BÜYÜK İKRAMİYE!',d:'Sandıktan tam +1.000 ALTIN fışkırdı!',fn:()=>{st.coin+=1000;}},
+    {ic:'🔥',t:'SULTAN JOKER SETİ!',d:'Bütün jokerlerden +2 adet ve +300 Altın çıktı!',fn:()=>{st.jk['50']+=2;st.jk.tm+=2;st.jk.dbl+=2;st.jk.sk+=2;st.coin+=300;}},
+    {ic:'👑',t:'EFSANE SANDIK!',d:'+5 Can ve +500 Altın çıktı!',fn:()=>{st.hp+=5;st.coin+=500;}}
+  ];
+  const win=pool[Math.floor(Math.random()*pool.length)];
+  win.fn();save();beep(880,300);
+  showModal(win.ic,win.t,win.d);
+};
+
+// 3. GERÇEK TABLOLU 3x3 DOĞA YAPBOZU (NASIL OYNANIR REHBERLİ)
+const PUZ_SCENES=[
+  {name:"Selçuklu Yıldızı & Gece",bg:"radial-gradient(circle at 50% 30%,#fde047 0%,#d97706 25%,#0f5156 58%,#04070d 95%)"},
+  {name:"Gün Batımı & Okyanus",bg:"linear-gradient(180deg,#f43f5e 0%,#f59e0b 42%,#0284c7 65%,#082f49 100%)"},
+  {name:"Zümrüt Orman & Kuzey Işıkları",bg:"linear-gradient(135deg,#020617 0%,#10b981 45%,#065f46 75%,#022c22 100%)"}
+];
+let curScene=0;
+
+openPuzzle=function(){
+  showScr('s-puz');
+  const pScr=document.getElementById('s-puz');
+  pScr.innerHTML=`
+    <div class="top-nav"><button class="mini-btn" onclick="goHome()">← Menü</button><b style="color:#fde047">DOĞA TABLOSU YAPBOZU</b><span>🪙 <b id="p-cn">${st.coin}</b></span></div>
+    <div class="q-card" style="margin:auto 0">
+      <div style="font-size:12px;color:#fde047;font-weight:900;margin-bottom:4px">📖 NASIL OYNANIR?</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-bottom:8px;line-height:1.4">1. Parçaya dokun (mavi yanar), sonra yer değiştirmek istediğin 2. parçaya dokun. Tabloyu <b>1'den 9'a</b> tamamla, <b>+250 Altın</b> kazan!</div>
+      <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:6px" id="puz-title">Tablo: ${PUZ_SCENES[curScene].name}</div>
+      <div id="puz-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:258px;height:258px;margin:0 auto;border:2.5px solid #fbbf24;border-radius:14px;padding:3px;background:#090b10"></div>
+      <div class="row2" style="margin-top:12px">
+        <button class="mini-btn" style="padding:10px" onclick="curScene=(curScene+1)%PUZ_SCENES.length;initPuzzle()">🖼️ Tabloyu Değiştir</button>
+        <button class="mini-btn" style="padding:10px" onclick="initPuzzle()">🔄 Karıştır</button>
+      </div>
+    </div>`;
+  initPuzzle();
+};
+
+initPuzzle=function(){
+  const tEl=document.getElementById('puz-title');
+  if(tEl)tEl.textContent='Tablo: '+PUZ_SCENES[curScene].name;
+  puzArr=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-0.5);
+  puzSel=null;renderPuzzle();
+};
+
+renderPuzzle=function(){
+  const g=document.getElementById('puz-grid');if(!g)return;
+  g.innerHTML='';
+  const sc=PUZ_SCENES[curScene];
+  puzArr.forEach((pieceIdx,pos)=>{
+    const col=pieceIdx%3,row=Math.floor(pieceIdx/3);
+    const d=document.createElement('div');
+    d.style.cssText=`width:80px;height:80px;border-radius:8px;cursor:pointer;position:relative;background:${sc.bg};background-size:240px 240px;background-position:-${col*80}px -${row*80}px;border:${puzSel===pos?'2.5px solid #22d3ee':'1px solid rgba(255,255,255,.25)'};box-shadow:${puzSel===pos?'0 0 12px #22d3ee':'none'}`;
+    d.innerHTML=`<span style="position:absolute;bottom:3px;right:5px;background:rgba(0,0,0,.65);color:#fde047;font-size:11px;font-weight:900;padding:1px 5px;border-radius:6px">${pieceIdx+1}</span>`;
+    d.onclick=()=>{
+      beep(520,60);
+      if(puzSel===null){puzSel=pos;renderPuzzle();}
+      else{
+        [puzArr[puzSel],puzArr[pos]]=[puzArr[pos],puzArr[puzSel]];
+        puzSel=null;renderPuzzle();
+        if(puzArr.every((val,idx)=>val===idx)){
+          beep(880,300);st.coin+=250;save();
+          showModal('🖼️','Tablo Tamamlandı!',`"${sc.name}" tablosunu kusursuz birleştirdin ve +250 Altın kazandın!`,()=>initPuzzle());
+        }
+      }
+    };
+    g.appendChild(d);
+  });
+};
+</script>
+ 
 </body>
 </html>
