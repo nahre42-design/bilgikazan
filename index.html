@@ -6,23 +6,22 @@
 <title>BilgiKazan — NAHRE42 STÜDYO ORGANİZASYON</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',Roboto,sans-serif}
-body{background:#020408;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:8px;user-select:none}
-.frame{width:100%;max-width:450px;min-height:96vh;background:radial-gradient(circle at top,#141720 0%,#050608 75%);border:2.5px solid #22d3ee;border-radius:26px;box-shadow:0 0 24px rgba(34,211,238,.5),inset 0 0 20px rgba(212,175,55,.25);padding:15px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+body{background:#020408;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:6px;user-select:none}
+.frame{width:100%;max-width:450px;min-height:97vh;background:radial-gradient(circle at top,#11141c 0%,#040507 80%);border:2.5px solid #22d3ee;border-radius:24px;box-shadow:0 0 24px rgba(34,211,238,.5),inset 0 0 18px rgba(212,175,55,.25);padding:12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .scr{display:none;flex-direction:column;flex:1}
 .scr.on{display:flex}
-.arch-wrap{text-align:center;margin-top:2px;margin-bottom:6px}
-.studio{font-size:11px;letter-spacing:2.5px;color:#e5c158;font-weight:700;margin-top:-4px}
-.brand{font-size:33px;font-weight:900;color:#0ea5e9;text-shadow:0 0 18px rgba(14,165,233,.65);letter-spacing:.5px;margin-bottom:10px}
-.gold-bar{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #c59b27;border-radius:16px;padding:10px 14px;background:rgba(15,15,20,.9);box-shadow:0 0 12px rgba(197,155,39,.25);margin-bottom:10px;font-size:13.5px;font-weight:800}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid #c59b27;border-radius:16px;background:rgba(15,15,20,.9);padding:10px 4px;text-align:center;margin-bottom:14px;box-shadow:0 0 12px rgba(197,155,39,.25)}
+.hero-banner{width:100%;border-radius:16px;overflow:hidden;margin-bottom:10px;border:1.5px solid #d4af37;box-shadow:0 0 18px rgba(34,211,238,.35)}
+.hero-banner img{width:100%;height:auto;display:block}
+.gold-bar{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #c59b27;border-radius:16px;padding:9px 14px;background:rgba(15,15,20,.92);box-shadow:0 0 12px rgba(197,155,39,.25);margin-bottom:9px;font-size:13.5px;font-weight:800}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid #c59b27;border-radius:16px;background:rgba(15,15,20,.92);padding:9px 4px;text-align:center;margin-bottom:12px;box-shadow:0 0 12px rgba(197,155,39,.25)}
 .stat-item{border-right:1px solid rgba(197,155,39,.3)}
 .stat-item:last-child{border-right:none}
 .stat-item small{font-size:9.5px;color:#d4af37;font-weight:800;letter-spacing:.5px;display:block}
-.stat-item b{font-size:18px;color:#fff;margin-top:3px;display:block}
-.g-btn{width:100%;padding:15px 12px;border:1.8px solid #d4af37;border-radius:18px;background:linear-gradient(180deg,#1a1c23 0%,#0b0c10 100%);color:#f8fafc;font-size:14.5px;font-weight:800;letter-spacing:.5px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.65),inset 0 0 10px rgba(212,175,55,.2);margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.stat-item b{font-size:17.5px;color:#fff;margin-top:2px;display:block}
+.g-btn{width:100%;padding:14px 10px;border:1.8px solid #d4af37;border-radius:16px;background:linear-gradient(180deg,#1a1c23 0%,#0b0c10 100%);color:#f8fafc;font-size:14px;font-weight:800;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.65),inset 0 0 10px rgba(212,175,55,.2);margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:7px;position:relative}
 .g-btn:active{transform:scale(.97);border-color:#fde047}
-.g-btn.main{padding:17px;font-size:15.5px;border-color:#fbbf24;box-shadow:0 0 20px rgba(251,191,36,.3)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-btn.main{padding:16px;font-size:15px;border-color:#fbbf24;box-shadow:0 0 20px rgba(251,191,36,.32)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .badge-new{position:absolute;top:-7px;right:10px;background:#ef4444;color:#fff;font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -59,18 +58,8 @@ body{background:#020408;color:#fff;min-height:100vh;display:flex;justify-content
 <div class="frame">
 
 <div id="s-home" class="scr on">
-  <div class="arch-wrap">
-    <svg width="215" height="118" viewBox="0 0 210 115">
-      <defs>
-        <linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
-      </defs>
-      <path d="M105 3 Q108 9 113 10 Q107 12 105 17 Q103 12 97 10 Q102 9 105 3 Z" fill="#fde047"/>
-      <path d="M35 112 L35 65 Q35 42 70 32 Q95 24 105 16 Q115 24 140 32 Q175 42 175 65 L175 112 L156 112 L156 68 Q156 50 130 42 Q112 36 105 30 Q98 36 80 42 Q54 50 54 68 L54 112 Z" fill="#0f5156" stroke="url(#gld)" stroke-width="3"/>
-      <polygon points="105,54 112,68 127,68 117,80 125,94 105,86 85,94 93,80 83,68 98,68" fill="#134e4a" stroke="#fde047" stroke-width="2"/>
-      <circle cx="105" cy="76" r="7" fill="#fbbf24"/>
-    </svg>
-    <div class="studio">NAHRE42 STÜDYO ORGANİZASYON</div>
-    <div class="brand">BilgiKazan</div>
+  <div class="hero-banner">
+    <img src="image_5da88782.jpg" alt="BilgiKazan — NAHRE42 STÜDYO ORGANİZASYON">
   </div>
   <div class="gold-bar">
     <span id="u-rank">🎖️ Çaylak</span>
@@ -205,8 +194,6 @@ const INFO_CARDS=[
   "🧠 Ahtapotların üç kalbi, dokuz beyni ve mavi renkli kanı vardır.",
   "⚽ Dünya Kupası tarihinin en çok şampiyon olan ülkesi 5 kez ile Brezilya'dır."
 ];
-
-/* === 150 SORU BURAYA EKLENECEK === */
 const DB=[
   // === TARİH (25 SORU) ===
   {c:"TARİH",q:"İstanbul hangi yılda fethedilmiştir?",o:["1453","1071","1299","1517"],a:0,h:"Fatih Sultan Mehmet dönemindedir."},
@@ -271,7 +258,185 @@ const DB=[
   {c:"BİLİM",q:"Periyodik tabloda 'Au' sembolü hangi elementi gösterir?",o:["Altın","Gümüş","Bakır","Alüminyum"],a:0,h:"Latince 'Aurum' kelimesinden gelir."},
   {c:"BİLİM",q:"Yerçekimi kanununu keşfeden bilim insanı kimdir?",o:["Isaac Newton","Albert Einstein","Nikola Tesla","Thomas Edison"],a:0,h:"Başına düşen elma hikayesiyle meşhurdur."},
   {c:"BİLİM",q:"Ses dalgaları aşağıdaki ortamlardan hangisinde yayılmaz?",o:["Uzay boşluğu","Su","Hava","Demir"],a:0,h:"Sesin yayılması için maddesel ortam gerekir."},
+  {c:"BİLİM",q:"DNA'nın yapısını keşfeden bilim insanları kimlerdir?",o:["Watson ve Crick","Curie ve Becquerel","Tesla ve Edison","Newton ve Leibniz"],a:0,h:"1953 yılında çift sarmal yapıyı açıklamışlardır."},
+  {c:"BİLİM",q:"Radyoaktivite üzerine çalışmalarıyla iki Nobel Ödülü kazanan kadın bilim insanı kimdir?",o:["Marie Curie","Rosalind Franklin","Ada Lovelace","Jane Goodall"],a:0,h:"Polonyum ve radyum elementlerini keşfetmiştir."},
+  {c:"BİLİM",q:"Yetişkin bir insanın ağzında normalde kaç diş bulunur?",o:["32","28","30","36"],a:0,h:"Yirmilik dişler de dahildir."},
+  {c:"BİLİM",q:"Halkalarıyla en çok tanınan gezegen hangisidir?",o:["Satürn","Uranüs","Mars","Merkür"],a:0,h:"Güneş'e yakınlık bakımından 6. sıradadır."},
+  {c:"BİLİM",q:"Bitkilerin güneş ışığını kullanarak besin üretmesi olayına ne ad verilir?",o:["Fotosentez","Solunum","Terleme","Mayoz"],a:0,h:"Klorofil pigmenti bu olayda görev alır."},
+  {c:"BİLİM",q:"Elektrik akım birimi nedir?",o:["Amper","Volt","Watt","Ohm"],a:0,h:"A harfi ile gösterilir."},
+  {c:"BİLİM",q:"İnsan kalbi kaç odacıktan oluşur?",o:["4","2","3","5"],a:0,h:"İki kulakçık ve iki karıncıktan oluşur."},
+  {c:"BİLİM",q:"Güneş'e en yakın gezegen hangisidir?",o:["Merkür","Venüs","Dünya","Mars"],a:0,h:"Güneş sisteminin en küçük gezegenidir."},
+  {c:"BİLİM",q:"Telefonu icat eden bilim insanı kimdir?",o:["Alexander Graham Bell","Guglielmo Marconi","Nikola Tesla","John Logie Baird"],a:0,h:"1876 yılında patentini almıştır."},
+  {c:"BİLİM",q:"Penisilini keşfederek tıp tarihinde devrim yaratan bilim insanı kimdir?",o:["Alexander Fleming","Louis Pasteur","Robert Koch","İbn-i Sina"],a:0,h:"İlk antibiyotiği bulmuştur."},
+  {c:"BİLİM",q:"Hangi kan grubu 'genel alıcı' olarak bilinir?",o:["AB Rh+","0 Rh-","A Rh+","B Rh-"],a:0,h:"Tüm gruplardan kan alabilir."},
+  {c:"BİLİM",q:"Elmas hangi elementten oluşur?",o:["Karbon","Silisyum","Kuvars","Titanyum"],a:0,h:"Kömür ile aynı elementten oluşur fakat kristal yapısı farklıdır."},
+  {c:"BİLİM",q:"Görelilik (İzafiyet) teorisini geliştiren fizikçi kimdir?",o:["Albert Einstein","Max Planck","Niels Bohr","Stephen Hawking"],a:0,h:"E=mc² formülüyle tanınır."},
+  {c:"BİLİM",q:"Dünya'nın tek doğal uydusu nedir?",o:["Ay","Titan","Europa","Phobos"],a:0,h:"Geceleri gökyüzünde en parlak görünen gök cismidir."},
+  {c:"BİLİM",q:"Saf su deniz seviyesinde kaç santigrat derecede kaynar?",o:["100 °C","90 °C","80 °C","120 °C"],a:0,h:"Santigrat ölçeğinin üst referans noktasıdır."},
+  {c:"BİLİM",q:"Atomun çekirdeğinde hangi parçacıklar bulunur?",o:["Proton ve Nötron","Sadece Elektron","Elektron ve Proton","Sadece Nötron"],a:0,h:"Elektronlar çekirdeğin etrafında döner."},
+  {c:"BİLİM",q:"Sıfır rakamını ve cebir bilimini sistemleştiren ünlü İslam bilgini kimdir?",o:["Harezmi","Biruni","Farabi","Cezeri"],a:0,h:"'Algoritma' kelimesi onun adından türemiştir."},
 
+  // === GENEL KÜLTÜR (25 SORU) ===
+  {c:"GENEL KÜLTÜR",q:"İstiklal Marşı'nın şairi kimdir?",o:["Mehmet Akif Ersoy","Ziya Gökalp","Namık Kemal","Yahya Kemal Beyatlı"],a:0,h:"Safahat adlı eserin de yazarıdır."},
+  {c:"GENEL KÜLTÜR",q:"Bir yılda kaç hafta vardır?",o:["52","48","50","54"],a:0,h:"365 günün 7'ye bölümüdür."},
+  {c:"GENEL KÜLTÜR",q:"Mona Lisa tablosu hangi ünlü ressama aittir?",o:["Leonardo da Vinci","Pablo Picasso","Vincent van Gogh","Michelangelo"],a:0,h:"Paris'teki Louvre Müzesi'nde sergilenmektedir."},
+  {c:"GENEL KÜLTÜR",q:"Satranç tahtasında toplam kaç kare vardır?",o:["64","32","48","81"],a:0,h:"8x8 boyutundadır."},
+  {c:"GENEL KÜLTÜR",q:"İstiklal Marşı'nın bestecisi kimdir?",o:["Osman Zeki Üngör","Ali Rıfat Çağatay","Münir Nurettin Selçuk","Cemal Reşit Rey"],a:0,h:"1930 yılında kabul edilen marşın bestesidir."},
+  {c:"GENEL KÜLTÜR",q:"Suç ve Ceza romanının yazarı kimdir?",o:["Fyodor Dostoyevski","Lev Tolstoy","Anton Çehov","Nikolay Gogol"],a:0,h:"Başkahramanı Raskolnikov'dur."},
+  {c:"GENEL KÜLTÜR",q:"Nobel Ödülleri hangi ülkede verilmektedir?",o:["İsveç ve Norveç","İsviçre","ABD","İngiltere"],a:0,h:"Alfred Nobel'in vasiyeti üzerine düzenlenir."},
+  {c:"GENEL KÜLTÜR",q:"Kürk Mantolu Madonna kitabının yazarı kimdir?",o:["Sabahattin Ali","Reşat Nuri Güntekin","Yakup Kadri","Peyami Safa"],a:0,h:"Raif Efendi ve Maria Puder karakterleriyle tanınır."},
+  {c:"GENEL KÜLTÜR",q:"Bir satranç oyununda her oyuncunun başlangıçta kaç piyonu vardır?",o:["8","6","10","4"],a:0,h:"İkinci sıranın tamamını kaplarlar."},
+  {c:"GENEL KÜLTÜR",q:"UNESCO Dünya Mirası Listesi'ne Türkiye'den giren ilk yerlerden biri olan Divriği Ulu Camii hangi ilimizdedir?",o:["Sivas","Erzurum","Konya","Kayseri"],a:0,h:"Taş işçiliğiyle dünyaca ünlüdür."},
+  {c:"GENEL KÜLTÜR",q:"Romen rakamlarında 'L' harfi hangi sayıyı ifade eder?",o:["50","100","500","1000"],a:0,h:"X'in 5 katıdır."},
+  {c:"GENEL KÜLTÜR",q:"Çalıkuşu romanının başkahramanı olan öğretmenin adı nedir?",o:["Feride","Bihter","Zehra","Nermin"],a:0,h:"Reşat Nuri Güntekin'in ölümsüz eseridir."},
+  {c:"GENEL KÜLTÜR",q:"Dünyanın yedi harikasından günümüze kadar ayakta kalan tek yapı hangisidir?",o:["Keops Piramidi","Babil'in Asma Bahçeleri","Artemis Tapınağı","Rodos Heykeli"],a:0,h:"Mısır'da Gize bölgesindedir."},
+  {c:"GENEL KÜLTÜR",q:"Türkçe sözlükte en çok harfe sahip kelimelerden biri olan 'Muvaffakiyetsizleştiricileştiriveremeyebileceklerimizdenmişsinizcesine' kelimesi kaç harflidir?",o:["70","50","60","80"],a:0,h:"Tam 70 harften oluşur."},
+  {c:"GENEL KÜLTÜR",q:"Güneş saati, su saati ve mekanik robotlarıyla ünlü Artuklu bilgini kimdir?",o:["El-Cezeri","İbn-i Haldun","Katip Çelebi","Evliya Çelebi"],a:0,h:"Sibernetiğin ilk adımlarını atmıştır."},
+  {c:"GENEL KÜLTÜR",q:"Seyahatname adlı 10 ciltlik dev eserin yazarı kimdir?",o:["Evliya Çelebi","Piri Reis","Katip Çelebi","Seydi Ali Reis"],a:0,h:"'Şefaat ya Resulallah' yerine 'Seyahat ya Resulallah' dediği rivayet edilir."},
+  {c:"GENEL KÜLTÜR",q:"Bir düzine kaç adettir?",o:["12","10","20","6"],a:0,h:"Deste 10, düzine ise 2 fazlasıdır."},
+  {c:"GENEL KÜLTÜR",q:"Trafik ışıklarında en üstte hangi renk bulunur?",o:["Kırmızı","Sarı","Yeşil","Mavi"],a:0,h:"Dur anlamına gelen renktir."},
+  {c:"GENEL KÜLTÜR",q:"Sherlock Holmes karakterinin yaratıcısı olan yazar kimdir?",o:["Arthur Conan Doyle","Agatha Christie","Jules Verne","Charles Dickens"],a:0,h:"Baker Sokağı 221B adresinde yaşar."},
+  {c:"GENEL KÜLTÜR",q:"Hangi hayvan ayakta uyuyabilir?",o:["At","Köpek","Kedi","Aslan"],a:0,h:"Bacaklarındaki özel kilitleme mekanizması sayesinde düşmeden uyur."},
+  {c:"GENEL KÜLTÜR",q:"Türkiye'nin ilk yerli otomobili Togg'un fabrikası hangi ilimizdedir?",o:["Bursa","Kocaeli","Sakarya","İstanbul"],a:0,h:"Gemlik ilçesinde kurulmuştur."},
+  {c:"GENEL KÜLTÜR",q:"Bir günde kaç saniye vardır?",o:["86.400","3.600","43.200","100.000"],a:0,h:"24 saat x 60 dakika x 60 saniye."},
+  {c:"GENEL KÜLTÜR",q:"Nutuk adlı eser hangi yıllar arasındaki olayları anlatır?",o:["1919 - 1927","1914 - 1918","1923 - 1938","1908 - 1920"],a:0,h:"Samsun'a çıkıştan Gençliğe Hitabe'ye kadar olan dönemi kapsar."},
+  {c:"GENEL KÜLTÜR",q:"Klasik bir gitarda kaç tel bulunur?",o:["6","4","5","7"],a:0,h:"Mi, La, Re, Sol, Si, Mi notalarına akortlanır."},
+  {c:"GENEL KÜLTÜR",q:"İnce Memed romanının yazarı kimdir?",o:["Yaşar Kemal","Orhan Kemal","Kemal Tahir","Aziz Nesin"],a:0,h:"Çukurova'yı anlatan ünlü yazarımızdır."},
+
+  // === İSLAM TARİHİ (25 SORU) ===
+  {c:"İSLAM TARİHİ",q:"Hicret hangi iki şehir arasında gerçekleşmiştir?",o:["Mekke - Medine","Mekke - Kudüs","Medine - Şam","Mekke - Taif"],a:0,h:"622 yılında gerçekleşmiştir."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim'de kaç sure vardır?",o:["114","110","120","99"],a:0,h:"Fatiha ile başlar, Nas ile biter."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim'in en uzun suresi hangisidir?",o:["Bakara Suresi","Al-i İmran Suresi","Nisa Suresi","Yasin Suresi"],a:0,h:"286 ayetten oluşur."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim'in en kısa suresi hangisidir?",o:["Kevser Suresi","İhlas Suresi","Asr Suresi","Nasr Suresi"],a:0,h:"Üç kısa ayetten oluşur."},
+  {c:"İSLAM TARİHİ",q:"İslam tarihinde yapılan ilk büyük savaş hangisidir?",o:["Bedir Savaşı","Uhud Savaşı","Hendek Savaşı","Mute Savaşı"],a:0,h:"624 yılında Müslümanların zaferiyle sonuçlanmıştır."},
+  {c:"İSLAM TARİHİ",q:"Peygamber Efendimiz'in (s.a.v.) kabri hangi şehirdedir?",o:["Medine","Mekke","Kudüs","Şam"],a:0,h:"Mescid-i Nebevi içerisindeki Ravza-i Mutahhara'dadır."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim hangi halife döneminde kitap (Mushaf) haline getirilmiştir?",o:["Hz. Ebubekir","Hz. Ömer","Hz. Osman","Hz. Ali"],a:0,h:"İlk halife dönemindedir."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim hangi halife döneminde çoğaltılarak önemli merkezlere gönderilmiştir?",o:["Hz. Osman","Hz. Ebubekir","Hz. Ömer","Hz. Ali"],a:0,h:"Üçüncü halife dönemindedir."},
+  {c:"İSLAM TARİHİ",q:"Hicri takvimi başlatan halife kimdir?",o:["Hz. Ömer","Hz. Ebubekir","Hz. Osman","Hz. Ali"],a:0,h:"Adaletiyle tanınan ikinci halifedir."},
+  {c:"İSLAM TARİHİ",q:"Kudüs'ü Haçlılardan geri alan ünlü İslam komutanı kimdir?",o:["Selahaddin Eyyubi","Nureddin Zengi","Baybars","Kılıçarslan"],a:0,h:"1187 Hıttin Savaşı sonrası şehri fethetmiştir."},
+  {c:"İSLAM TARİHİ",q:"İlk ezanı okuyan sahabe kimdir?",o:["Bilal-i Habeşi","Zeyd bin Harise","Mus'ab bin Umeyr","Selman-ı Farisi"],a:0,h:"Güzel sesiyle İslam'ın ilk müezzini olmuştur."},
+  {c:"İSLAM TARİHİ",q:"Hendek Savaşı'nda Medine etrafına hendek kazılması fikrini veren sahabe kimdir?",o:["Selman-ı Farisi","Ebu Ubeyde","Halid bin Velid","Ammar bin Yasir"],a:0,h:"İran asıllı sahabedir."},
+  {c:"İSLAM TARİHİ",q:"'Allah'ın Kılıcı' (Seyfullah) unvanıyla bilinen ünlü sahabe komutan kimdir?",o:["Halid bin Velid","Sa'd bin Ebi Vakkas","Tarık bin Ziyad","Amr bin As"],a:0,h:"Katıldığı hiçbir savaşı kaybetmemiştir."},
+  {c:"İSLAM TARİHİ",q:"İspanya'ya (Endülüs) geçerek Cebelitarık'a adını veren İslam komutanı kimdir?",o:["Tarık bin Ziyad","Musa bin Nusayr","Ukbe bin Nafi","Kuteybe bin Müslim"],a:0,h:"711 yılında gemileri yaktırmasıyla bilinir."},
+  ,
+  // === TARİH (26 - 50) ===
+  {c:"TARİH",q:"Kurtuluş Savaşı'nı fiilen sona erdiren ateşkes antlaşması hangisidir?",o:["Mudanya Ateşkes Antlaşması","Mondros Ateşkes Antlaşması","Lozan Barış Antlaşması","Ankara Antlaşması"],a:0,h:"11 Ekim 1922 tarihinde imzalanmıştır."},
+  {c:"TARİH",q:"Mısır Seferi sonucunda halifeliği Osmanlı Devleti'ne getiren padişah kimdir?",o:["Yavuz Sultan Selim","Kanuni Sultan Süleyman","Fatih Sultan Mehmet","II. Bayezid"],a:0,h:"8 yıla 80 yıllık iş sığdıran padişah olarak bilinir."},
+  {c:"TARİH",q:"Osmanlı Devleti'nde ilk matbaayı kuran İbrahim Müteferrika hangi padişah döneminde yaşamıştır?",o:["III. Ahmed","I. Mahmud","III. Selim","II. Mahmud"],a:0,h:"Lale Devri padişahıdır."},
+  {c:"TARİH",q:"Tarihte 'Güneş Batmayan İmparatorluk' olarak anılan devlet hangisidir?",o:["Britanya İmparatorluğu","İspanya İmparatorluğu","Roma İmparatorluğu","Osmanlı İmparatorluğu"],a:0,h:"Dünyanın dört bir yanında sömürgeleri bulunuyordu."},
+  {c:"TARİH",q:"Dünyanın ilk üniversitelerinden biri kabul edilen Karaviyyin Üniversitesi hangi ülkededir?",o:["Fas","Mısır","Irak","İspanya"],a:0,h:"859 yılında Fatıma el-Fihri tarafından kurulmuştur."},
+  {c:"TARİH",q:"Çin Seddi'nin yapımına hangi amaçla başlanmıştır?",o:["Kuzeyden gelen akınları durdurmak","Ticaret yollarını aydınlatmak","Su kanalı açmak","Sınırları süslemek"],a:0,h:"Hun ve Moğol akınlarına karşı savunma hattıdır."},
+  {c:"TARİH",q:"Osmanlı Devleti'nde ilk anayasa olan Kanun-i Esasi hangi yıl ilan edilmiştir?",o:["1876","1839","1856","1908"],a:0,h:"I. Meşrutiyet'in ilanı ile yürürlüğe girmiştir."},
+  {c:"TARİH",q:"1071 Malazgirt Savaşı'nda Bizans İmparatoru kimdi?",o:["Romen Diyojen","I. Aleksios","Justinianus","Konstantin"],a:0,h:"Savaş sonunda Sultan Alparslan'a esir düşmüştür."},
+  {c:"TARİH",q:"Tarihte 'Kızıl Sultan' veya 'Ulu Hakan' sıfatlarıyla anılan 34. Osmanlı padişahı kimdir?",o:["II. Abdülhamid","Abdülaziz","V. Murad","Mehmed Reşad"],a:0,h:"33 yıl tahtta kalmış ve Hicaz Demiryolu'nu yaptırmıştır."},
+  {c:"TARİH",q:"İlk Türk kadın tiyatro sanatçısı kimdir?",o:["Afife Jale","Bedia Muvahhit","Halide Edip Adıvar","Sabiha Gökçen"],a:0,h:"Adına her yıl tiyatro ödülleri verilmektedir."},
+  {c:"TARİH",q:"Dünyanın ilk kadın savaş pilotu olan Türk kadını kimdir?",o:["Sabiha Gökçen","Vecihi Hürkuş","Nene Hatun","Şerife Bacı"],a:0,h:"İstanbul'daki ikinci havalimanına adı verilmiştir."},
+  {c:"TARİH",q:"Kutadgu Bilig adlı ünlü siyasetname eserinin yazarı kimdir?",o:["Yusuf Has Hacib","Kaşgarlı Mahmud","Edip Ahmed Yükneki","Hoca Ahmed Yesevi"],a:0,h:"'Mutluluk Veren Bilgi' anlamına gelir."},
+  {c:"TARİH",q:"Divanü Lügati't-Türk adlı ilk Türkçe sözlüğün yazarı kimdir?",o:["Kaşgarlı Mahmud","Ali Şir Nevai","Yusuf Has Hacib","Fuzuli"],a:0,h:"Araplara Türkçeyi öğretmek amacıyla yazılmıştır."},
+  {c:"TARİH",q:"Osmanlı Devleti'nde yeniçeri ocağını kaldıran (Vaka-i Hayriye) padişah kimdir?",o:["II. Mahmud","III. Selim","Abdülmecid","IV. Murad"],a:0,h:"1826 yılında gerçekleştirmiştir."},
+  {c:"TARİH",q:"Plevne Kahramanı olarak tarihe geçen Osmanlı komutanı kimdir?",o:["Gazi Osman Paşa","Enver Paşa","Kazım Karabekir","Fevzi Çakmak"],a:0,h:"93 Harbi'nde Plevne'yi aylarca savunmuştur."},
+  {c:"TARİH",q:"Amerika kıtasına 1492 yılında ulaşan ünlü denizci kimdir?",o:["Kristof Kolomb","Vasco da Gama","Macellan","Amerigo Vespucci"],a:0,h:"Hindistan'a ulaştığını zannetmiştir."},
+  {c:"TARİH",q:"Osmanlı'da denizcilik tarihinde 'Türk Gölü' haline getirilen deniz hangisidir?",o:["Akdeniz","Karadeniz","Kızıldeniz","Hazar Denizi"],a:0,h:"1538 Preveze Deniz Zaferi ile sağlanmıştır."},
+  {c:"TARİH",q:"İkinci Dünya Savaşı hangi yıllar arasında yaşanmıştır?",o:["1939 - 1945","1914 - 1918","1950 - 1953","1929 - 1933"],a:0,h:"6 yıl süren tarihin en kanlı savaşıdır."},
+  {c:"TARİH",q:"Ay'a ayak basan ilk insan kimdir?",o:["Neil Armstrong","Yuri Gagarin","Buzz Aldrin","Michael Collins"],a:0,h:"1969 yılında Apollo 11 göreviyle gerçekleşmiştir."},
+  {c:"TARİH",q:"Uzaya çıkan ilk insan kimdir?",o:["Yuri Gagarin","Neil Armstrong","Alan Shepard","John Glenn"],a:0,h:"1961 yılında Vostok 1 aracıyla uzaya çıkmıştır."},
+  {c:"TARİH",q:"Mimar Sinan'ın 'ustalık eserim' dediği Edirne'deki ünlü cami hangisidir?",o:["Selimiye Camii","Süleymaniye Camii","Üç Şerefeli Camii","Eski Camii"],a:0,h:"II. Selim adına inşa edilmiştir."},
+  {c:"TARİH",q:"İpek Yolu'nun başlangıç noktası hangi ülkedir?",o:["Çin","Türkiye","Hindistan","İran"],a:0,h:"Uzak Doğu'dan Avrupa'ya uzanan tarihi ticaret yoludur."},
+  {c:"TARİH",q:"Türkiye'de soyadı kanunu hangi yılda kabul edilmiştir?",o:["1934","1928","1926","1930"],a:0,h:"Mustafa Kemal'e 'Atatürk' soyadı bu yıl verilmiştir."},
+  {c:"TARİH",q:"Harf İnkılabı hangi yılda gerçekleştirilmiştir?",o:["1928","1923","1924","1932"],a:0,h:"Latin alfabesine geçiş yapılmıştır."},
+  {c:"TARİH",q:"Göbeklitepe hangi ilimiz sınırları içerisinde yer almaktadır?",o:["Şanlıurfa","Mardin","Gaziantep","Adıyaman"],a:0,h:"Tarihin sıfır noktası olarak adlandırılır."},
+
+  // === COĞRAFYA (26 - 50) ===
+  {c:"COĞRAFYA",q:"Dünyanın en derin gölü hangisidir?",o:["Baykal Gölü","Hazar Denizi","Victoria Gölü","Tanganika Gölü"],a:0,h:"Sibirya'da yer alır ve 1.642 metre derinliğindedir."},
+  {c:"COĞRAFYA",q:"Ekvator çizgisi üzerinde gece ve gündüz süresi her zaman kaç saattir?",o:["12 saat","10 saat","14 saat","8 saat"],a:0,h:"Yıl boyunca hiç değişmez."},
+  {c:"COĞRAFYA",q:"Türkiye'nin en fazla yağış alan ili hangisidir?",o:["Rize","Trabzon","Artvin","Zonguldak"],a:0,h:"Çay üretiminin merkezidir."},
+  {c:"COĞRAFYA",q:"Dünyanın en büyük adası hangisidir?",o:["Grönland","Madagaskar","Borneo","Yeni Gine"],a:0,h:"Kuzey Atlantik'te yer alır ve Danimarka'ya bağlıdır."},
+  {c:"COĞRAFYA",q:"Hangi ülkenin bayrağında akçaağaç yaprağı bulunur?",o:["Kanada","İsviçre","Avusturya","Lübnan"],a:0,h:"Kırmızı ve beyaz renklerden oluşur."},
+  {c:"COĞRAFYA",q:"İstanbul Boğazı hangi iki denizi birbirine bağlar?",o:["Karadeniz - Marmara Denizi","Ege - Marmara Denizi","Akdeniz - Ege Denizi","Karadeniz - Ege Denizi"],a:0,h:"Asya ile Avrupa kıtalarını ayırır."},
+  {c:"COĞRAFYA",q:"İtalya haritası şekil olarak neye benzetilir?",o:["Çizme","Yıldız","Üçgen","Kalp"],a:0,h:"Akdeniz'e uzanan bir yarımadadır."},
+  {c:"COĞRAFYA",q:"Dünyanın en küçük ülkesi hangisidir?",o:["Vatikan","Monako","San Marino","Malta"],a:0,h:"Roma şehri sınırları içinde yer alır."},
+  {c:"COĞRAFYA",q:"Türkiye'nin üç tarafı denizlerle çevrilidir; kuzeyimizde hangi deniz yer alır?",o:["Karadeniz","Akdeniz","Ege Denizi","Marmara Denizi"],a:0,h:"Sinop, Samsun ve Trabzon bu denize kıyısı olan illerdir."},
+  {c:"COĞRAFYA",q:"Sahra Çölü hangi kıtada yer alır?",o:["Afrika","Asya","Avustralya","Güney Amerika"],a:0,h:"Dünyanın en büyük sıcak çölüdür."},
+  {c:"COĞRAFYA",q:"Mısır'ın başkenti neresidir?",o:["Kahire","İskenderiye","Luksor","Gize"],a:0,h:"Nil Nehri kıyısında kurulmuştur."},
+  {c:"COĞRAFYA",q:"Türkiye'nin en batı ucu hangi ilimizdedir?",o:["Çanakkale (Gökçeada)","İzmir","Muğla","Edirne"],a:0,h:"İnceburun bu noktadadır."},
+  {c:"COĞRAFYA",q:"Dünyanın en yüksek şelalesi olan Angel Şelalesi hangi ülkededir?",o:["Venezuela","Brezilya","Kanada","Norveç"],a:0,h:"979 metre yükseklikten dökülür."},
+  {c:"COĞRAFYA",q:"Kuzey Kutbu ile Güney Kutbu'nu birleştiren hayali çizgilere ne ad verilir?",o:["Meridyen","Paralel","Ekvator","Dönence"],a:0,h:"Toplam 360 tanedir."},
+  {c:"COĞRAFYA",q:"Nemrut Dağı heykelleri hangi ilimizdedir?",o:["Adıyaman","Malatya","Şanlıurfa","Kahramanmaraş"],a:0,h:"Kommagene Krallığı'na aittir."},
+  {c:"COĞRAFYA",q:"İspanya ile Fas'ı birbirinden ayıran boğaz hangisidir?",o:["Cebelitarık Boğazı","Hürmüz Boğazı","Bering Boğazı","Macellan Boğazı"],a:0,h:"Atlas Okyanusu ile Akdeniz'i birleştirir."},
+  {c:"COĞRAFYA",q:"Türkiye'nin en kalabalık ikinci şehri hangisidir?",o:["Ankara","İzmir","Bursa","Antalya"],a:0,h:"Türkiye Cumhuriyeti'nin başkentidir."},
+  {c:"COĞRAFYA",q:"Kuzey Amerika ile Asya kıtasını birbirinden ayıran boğaz hangisidir?",o:["Bering Boğazı","Dover Boğazı","Malakka Boğazı","Babülmendep Boğazı"],a:0,h:"Rusya ile Alaska arasındadır."},
+  {c:"COĞRAFYA",q:"Beyşehir Gölü hangi iki ilimiz sınırları içinde yer alır?",o:["Konya - Isparta","Konya - Antalya","Burdur - Isparta","Afyon - Konya"],a:0,h:"Türkiye'nin en büyük tatlı su gölüdür."},
+  {c:"COĞRAFYA",q:"Pisa Kulesi hangi ülkededir?",o:["İtalya","Fransa","İspanya","Yunanistan"],a:0,h:"Eğik yapısıyla dünyaca ünlüdür."},
+  {c:"COĞRAFYA",q:"Dünyada en çok konuşulan ana dil hangisidir?",o:["Çince (Mandarin)","İngilizce","İspanyolca","Hintçe"],a:0,h:"1 milyardan fazla insanın ana dilidir."},
+  {c:"COĞRAFYA",q:"Türkiye'nin ilk milli parkı hangisidir?",o:["Yozgat Çamlığı","Uludağ","Yedigöller","Kuşcenneti"],a:0,h:"1958 yılında milli park ilan edilmiştir."},
+  {c:"COĞRAFYA",q:"Tac Mahal hangi ülkede yer almaktadır?",o:["Hindistan","Pakistan","İran","Özbekistan"],a:0,h:"Agra şehrinde Babür İmparatoru Şah Cihan tarafından yaptırılmıştır."},
+  {c:"COĞRAFYA",q:"Akdeniz ikliminin tipik bitki örtüsü nedir?",o:["Maki","Bozkır","Tayga","Tundra"],a:0,h:"Zeytin, defne ve zakkum bu gruba girer."},
+  {c:"COĞRAFYA",q:"Fırat ve Dicle nehirleri hangi deniz/körfeze dökülür?",o:["Basra Körfezi","Akdeniz","Karadeniz","Kızıldeniz"],a:0,h:"Irak topraklarında birleşerek Şattülarap adını alırlar."},
+
+  // === BİLİM (26 - 50) ===
+  {c:"BİLİM",q:"Güneş sistemindeki en sıcak gezegen hangisidir?",o:["Venüs","Merkür","Mars","Jüpiter"],a:0,h:"Yoğun karbondioksit atmosferi sera etkisi yaratır."},
+  {c:"BİLİM",q:"İnsan vücudundaki en sert madde nedir?",o:["Diş minesi","Uyluk kemiği","Tırnak","Kıkırdak"],a:0,h:"Dişlerin dış yüzeyini kaplar."},
+  {c:"BİLİM",q:"Periyodik tabloda 'Fe' sembolü hangi elementi temsil eder?",o:["Demir","Flor","Fosfor","Fermiyum"],a:0,h:"Latince 'Ferrum' kelimesinden gelir."},
+  {c:"BİLİM",q:"Bilgisayarların beyni olarak kabul edilen parça hangisidir?",o:["İşlemci (CPU)","RAM","Sabit Disk","Ekran Kartı"],a:0,h:"Merkezi İşlem Birimi anlamına gelir."},
+  {c:"BİLİM",q:"Kuduz aşısını bulan ünlü Fransız bilim insanı kimdir?",o:["Louis Pasteur","Alexander Fleming","Edward Jenner","Robert Koch"],a:0,h:"Pastörizasyon yöntemine de adını vermiştir."},
+  {c:"BİLİM",q:"Hangi vitamin güneş ışığı yardımıyla deride sentezlenir?",o:["D Vitamini","C Vitamini","A Vitamini","B12 Vitamini"],a:0,h:"Kemik sağlığı için çok önemlidir."},
+  {c:"BİLİM",q:"Ampulü ticari olarak kullanılabilir hale getiren mucit kimdir?",o:["Thomas Edison","Nikola Tesla","Benjamin Franklin","Michael Faraday"],a:0,h:"Binlerce deneme sonucunda karbon filamanı bulmuştur."},
+  {c:"BİLİM",q:"Dünya'nın kendi ekseni etrafındaki dönüşünü tamamlama süresi nedir?",o:["24 saat","365 gün","12 saat","30 gün"],a:0,h:"Bu hareket gece ve gündüzü oluşturur."},
+  {c:"BİLİM",q:"İnsan vücudunda kanı süzerek idrar oluşturan organ hangisidir?",o:["Böbrek","Karaciğer","Mide","Dalak"],a:0,h:"Fasulye şeklindedir ve iki tanedir."},
+  {c:"BİLİM",q:"Atmosferde en yüksek oranda bulunan gaz hangisidir?",o:["Azot (%78)","Oksijen (%21)","Karbondioksit","Hidrojen"],a:0,h:"N harfi ile gösterilir."},
+  {c:"BİLİM",q:"Teleskobu astronomik gözlemlerde ilk kullanan bilim insanı kimdir?",o:["Galileo Galilei","Johannes Kepler","Nicolaus Copernicus","Tycho Brahe"],a:0,h:"Jüpiter'in dört büyük uydusunu keşfetmiştir."},
+  {c:"BİLİM",q:"Hangi gezegen kendi ekseni etrafında yan yatmış bir varil gibi döner?",o:["Uranüs","Neptün","Satürn","Venüs"],a:0,h:"Eksen eğikliği yaklaşık 98 derecedir."},
+  {c:"BİLİM",q:"İnsan gözünün renkli kısmına ne ad verilir?",o:["İris","Retina","Kornea","Göz bebeği"],a:0,h:"Göze rengini veren tabakadır."},
+  {c:"BİLİM",q:"Ses şiddeti birimi nedir?",o:["Desibel","Hertz","Volt","Newton"],a:0,h:"dB kısaltmasıyla gösterilir."},
+  {c:"BİLİM",q:"Mıknatıs aşağıdaki metallerden hangisini çekmez?",o:["Alüminyum","Demir","Nikel","Kobalt"],a:0,h:"Mutfak folyosu yapımında da kullanılır."},
+  {c:"BİLİM",q:"Kan şekerini düzenleyen insülin hormonu hangi organdan salgılanır?",o:["Pankreas","Tiroit","Böbrek üstü bezi","Hipofiz"],a:0,h:"Midenin arka alt kısmında bulunur."},
+  {c:"BİLİM",q:"İlk programlanabilir mekanik bilgisayar tasarımını yapan bilim insanı kimdir?",o:["Charles Babbage","Alan Turing","Bill Gates","Steve Jobs"],a:0,h:"Bilgisayarın babası olarak anılır."},
+  {c:"BİLİM",q:"Ozon tabakası atmosferin hangi katmanında bulunur?",o:["Stratosfer","Troposfer","Mezosfer","Termosfer"],a:0,h:"Zararlı UV ışınlarını süzer."},
+  {c:"BİLİM",q:"Hangi hayvan memeli olmasına rağmen uçabilir?",o:["Yarasa","Penguen","Devekuşu","Uçan balık"],a:0,h:"Ses dalgalarıyla yönünü bulur."},
+  {c:"BİLİM",q:"Suyun donma noktası deniz seviyesinde kaç santigrat derecedir?",o:["0 °C","-10 °C","4 °C","10 °C"],a:0,h:"Buz haline geçtiği sıcaklıktır."},
+  {c:"BİLİM",q:"Alternatif akım (AC) sistemini geliştiren dahi mucit kimdir?",o:["Nikola Tesla","Thomas Edison","Graham Bell","Guglielmo Marconi"],a:0,h:"Elektrikli otomobil markasına da soyadı verilmiştir."},
+  {c:"BİLİM",q:"İnsan vücudundaki en uzun kemik hangisidir?",o:["Uyluk kemiği (Femur)","Kaval kemiği","Kol kemiği","Kaburga"],a:0,h:"Bacak üst kısmında yer alır."},
+  {c:"BİLİM",q:"Gökkuşağında kaç ana renk görülür?",o:["7","5","6","8"],a:0,h:"Kırmızı ile başlar, mor ile biter."},
+  {c:"BİLİM",q:"Evrendeki en bol element hangisidir?",o:["Hidrojen","Helyum","Oksijen","Karbon"],a:0,h:"Periyodik tablonun ilk elementidir."},
+  {c:"BİLİM",q:"Tıp tarihinde 'El-Kanun fi't-Tıb' adlı eseri Avrupa'da yüzyıllarca ders kitabı okutulan alim kimdir?",o:["İbn-i Sina","Farabi","Razi","Zehravi"],a:0,h:"Batı'da 'Avicenna' adıyla tanınır."},
+
+  // === GENEL KÜLTÜR (26 - 50) ===
+  {c:"GENEL KÜLTÜR",q:"Yıldızlı Gece (The Starry Night) tablosu hangi ressama aittir?",o:["Vincent van Gogh","Claude Monet","Salvador Dali","Rembrandt"],a:0,h:"Hollandalı ünlü ressamdır."},
+  {c:"GENEL KÜLTÜR",q:"Türk lirasından 6 sıfır hangi yılda atılmıştır?",o:["2005","2001","2009","2003"],a:0,h:"1 Ocak 2005'te YTL'ye geçilmiştir."},
+  {c:"GENEL KÜLTÜR",q:"Pinokyo masalında yalan söyledikçe neresi uzar?",o:["Burnu","Kulakları","Kolları","Saçları"],a:0,h:"Tahtadan yapılmış bir kukladır."},
+  {c:"GENEL KÜLTÜR",q:"Dünyanın en çok satılan kitap serilerinden Harry Potter'ın yazarı kimdir?",o:["J.K. Rowling","J.R.R. Tolkien","George R.R. Martin","Stephen King"],a:0,h:"İngiliz yazardır."},
+  {c:"GENEL KÜLTÜR",q:"Bir küpün kaç yüzeyi vardır?",o:["6","4","8","12"],a:0,h:"Oyun zarları küp şeklindedir."},
+  {c:"GENEL KÜLTÜR",q:"Türk kahvesinin yanında geleneksel olarak ne ikram edilir?",o:["Su ve lokum","Çay","Ayran","Şerbet"],a:0,h:"Ağız tadını temizlemek için önce su içilir."},
+  {c:"GENEL KÜLTÜR",q:"Sefiller (Les Misérables) romanının yazarı kimdir?",o:["Victor Hugo","Emile Zola","Alexandre Dumas","Honore de Balzac"],a:0,h:"Jean Valjean karakteriyle bilinir."},
+  {c:"GENEL KÜLTÜR",q:"Hangi renkler karıştırılırsa yeşil renk elde edilir?",o:["Mavi ve Sarı","Kırmızı ve Sarı","Mavi ve Kırmızı","Siyah ve Beyaz"],a:0,h:"Ara renklerden biridir."},
+  {c:"GENEL KÜLTÜR",q:"Keloğlan masallarında Keloğlan'ın en sevdiği hayvan hangisidir?",o:["Eşek","At","Köpek","Kedi"],a:0,h:"Masallarda hep onunla yolculuk eder."},
+  {c:"GENEL KÜLTÜR",q:"Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazar kimdir?",o:["Orhan Pamuk","Yaşar Kemal","Aziz Nesin","Elif Şafak"],a:0,h:"2006 yılında bu ödülü almıştır."},
+  {c:"GENEL KÜLTÜR",q:"Aşık Veysel'in en ünlü eserlerinden biri olan 'Uzun İnce Bir Yoldayım' türküsünde yol ne zaman biter?",o:["Gündüz gece","Sabah akşam","Yaz kış","Dün bugün"],a:0,h:"'Gidiyorum gündüz gece' sözleriyle devam eder."},
+  {c:"GENEL KÜLTÜR",q:"Bir üçgenin iç açıları toplamı kaç derecedir?",o:["180","360","90","270"],a:0,h:"Karenin iç açıları toplamının yarısıdır."},
+  {c:"GENEL KÜLTÜR",q:"Küçük Prens kitabının yazarı kimdir?",o:["Antoine de Saint-Exupéry","Jules Verne","Albert Camus","Victor Hugo"],a:0,h:"Fransız pilot ve yazardır."},
+  {c:"GENEL KÜLTÜR",q:"Hangi meyve C vitamini deposu olarak bilinir ve kış aylarında sık tüketilir?",o:["Portakal","Muz","Elma","Üzüm"],a:0,h:"Turunçgiller ailesindendir."},
+  {c:"GENEL KÜLTÜR",q:"Türkiye'nin telefon alan kodu kaçtır?",o:["+90","+49","+44","+1"],a:0,h:"Uluslararası aramalarda numaranın başına yazılır."},
+  {c:"GENEL KÜLTÜR",q:"Dünyaca ünlü 'Don Kişot' romanının yazarı kimdir?",o:["Miguel de Cervantes","Gabriel Garcia Marquez","Pablo Neruda","Lope de Vega"],a:0,h:"Yel değirmenlerine karşı savaşmasıyla ünlüdür."},
+  {c:"GENEL KÜLTÜR",q:"Bir olimpiyat altın madalyası ağırlıklı olarak hangi madenden yapılır?",o:["Gümüş","Saf Altın","Bronz","Platin"],a:0,h:"Üzeri en az 6 gram saf altın ile kaplanır."},
+  {c:"GENEL KÜLTÜR",q:"Tiyatroda oyuncuların sahnede unuttukları sözleri fısıldayarak hatırlatan görevliye ne denir?",o:["Suflör","Kondüvit","Rejisör","Dekoratör"],a:0,h:"Sahne kenarında gizli bir bölmede bulunur."},
+  {c:"GENEL KÜLTÜR",q:"Osmanlı döneminde ilk Türkçe gazete hangisidir?",o:["Takvim-i Vekayi","Tercüman-ı Ahval","Tasvir-i Efkar","Ceride-i Havadis"],a:0,h:"1831 yılında resmi gazete olarak çıkarılmıştır."},
+  {c:"GENEL KÜLTÜR",q:"Hangisi bir müzik enstrümanı değildir?",o:["Tuval","Kanun","Ney","Ud"],a:0,h:"Ressamların üzerine resim yaptığı bezdir."},
+  {c:"GENEL KÜLTÜR",q:"Romen rakamlarında 'M' harfi hangi sayıyı temsil eder?",o:["1000","500","100","50"],a:0,h:"Latince 'Mille' kelimesinden gelir."},
+  {c:"GENEL KÜLTÜR",q:"Dede Korkut Hikayeleri kaç hikayeden ve bir önsözden oluşur?",o:["12","10","7","15"],a:0,h:"Oğuz Türklerinin destansı hikayeleridir."},
+  {c:"GENEL KÜLTÜR",q:"Arıların bal yapmak için çiçeklerden topladığı tatlı sıvıya ne ad verilir?",o:["Nektar","Polen","Propolis","Balmumu"],a:0,h:"Çiçek özü olarak da bilinir."},
+  {c:"GENEL KÜLTÜR",q:"Simyacı romanının dünyaca ünlü Brezilyalı yazarı kimdir?",o:["Paulo Coelho","Jorge Amado","Machado de Assis","Clarice Lispector"],a:0,h:"Santiago adlı çobanın hikayesini anlatır."},
+  {c:"GENEL KÜLTÜR",q:"Satrançta 'L' harfi çizerek hareket eden ve diğer taşların üzerinden atlayabilen taş hangisidir?",o:["At","Fil","Kale","Vezir"],a:0,h:"Oyunun başında her oyuncuda 2 adet bulunur."},
+
+  // === İSLAM TARİHİ (26 - 50) ===
+  {c:"İSLAM TARİHİ",q:"İslam'ın beş şartından biri olan zekat malın kaçta kaçı oranında verilir?",o:["40'ta 1 (%2.5)","10'da 1","20'de 1","50'de 1"],a:0,h:"Nisap miktarı mala sahip olanlara farzdır."},
+  {c:"İSLAM TARİHİ",q:"Peygamber Efendimiz'in (s.a.v.) annesinin adı nedir?",o:["Hz. Amine","Hz. Halime","Hz. Hatice","Hz. Fatıma"],a:0,h:"Babasının adı ise Hz. Abdullah'tır."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim'de 'Besmele' ile başlamayan tek sure hangisidir?",o:["Tevbe Suresi","Fatiha Suresi","Enfal Suresi","Kehf Suresi"],a:0,h:"9. suredir."},
+  {c:"İSLAM TARİHİ",q:"Kur'an-ı Kerim'de iki kez Besmele geçen sure hangisidir?",o:["Neml Suresi","Bakara Suresi","Yasin Suresi","Rahman Suresi"],a:0,h:"Hz. Süleyman'ın mektubunda da Besmele geçer."},
+  {c:"İSLAM TARİHİ",q:"Mescid-i Aksa hangi şehirde yer almaktadır?",o:["Kudüs","Mekke","Medine","Şam"],a:0,h:"Müslümanların ilk kıblesidir."},
+  {c:"İSLAM TARİHİ",q:"Peygamber Efendimiz'in (s.a.v.) sütannesinin adı nedir?",o:["Hz. Halime","Hz. Süveybe","Hz. Ümmü Eymen","Hz. Safiyye"],a:0,h:"Beni Sa'd kabilesindendir."},
+  {c:"İSLAM TARİHİ",q:"İslam tarihinde 'Hüzün Yılı' olarak anılan yılda Peygamberimiz hangi iki yakınını kaybetmiştir?",o:["Hz. Hatice ve Ebu Talip","Hz. Amine ve Abdulmuttalip","Hz. Hamza ve Hz. Cafer","Hz. Zeyd ve Hz. Osman"],a:0,h:"Eşi ve amcası vefat etmiştir."},
+  {c:"İSLAM TARİHİ",q:"Uhud Savaşı'nda şehit düşen ve 'Allah'ın Aslanı' lakabıyla bilinen sahabe kimdir?",o:["Hz. Hamza","Mus'ab bin Umeyr","Abdullah bin Cahş","Sa'd bin Rebi"],a:0,h:"Peygamber Efendimiz'in amcasıdır."},
+  {c:"İSLAM TARİHİ",q:"Kabe'nin etrafında 7 kez dönmeye ne ad verilir?",o:["Tavaf","Say","İhram","Vakfe"],a:0,h:"Hacerü'l-Esved hizasından başlar."},
 let st=JSON.parse(localStorage.getItem('bk_nahre42'))||{
   coin:250,hp:5,pts:0,ok:0,tot:0,streak:0,best:0,chest:0,snd:true,
   jk:{'50':2,tm:2,dbl:1,sk:1}
@@ -366,7 +531,6 @@ function startGame(cat){
   if(st.hp<=0){showModal('❤️','Canın Kalmadı!','Canını ücretsiz yenileyip hemen devam edebilirsin.',()=>refillHp());return;}
   curCat=cat||'ALL';showScr('s-game');nextQ();
 }
-
 function nextQ(){
   locked=false;dblActive=false;
   document.getElementById('g-note').style.display='none';
